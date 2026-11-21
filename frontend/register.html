@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create account — AushadhiSetu</title><link rel="stylesheet" href="/css/style.css"></head>
+<body class="auth-page"><main class="auth-shell register-shell">
+<section class="auth-brand"><div class="brand-mark">A<span>S</span></div><p class="eyebrow">GET STARTED</p><h1>Your clinic, organised.</h1><p class="muted-light">Create your doctor profile and get a unique clinic ID.</p><div class="brand-note">Built for a simpler Ayurvedic practice.</div></section>
+<section class="auth-card"><p class="eyebrow">DOCTOR ONBOARDING</p><h2>Create account</h2><p class="muted">Fields marked * are required.</p>
+<div id="alert" class="alert hidden"></div>
+<form id="registerForm" class="form-grid">
+<label class="span-2">Doctor name *<input name="name" required maxlength="100" placeholder="Dr. Your Name"></label>
+<label>Email address *<input name="email" type="email" required placeholder="doctor@example.com"></label>
+<label>Mobile number *<input name="mobile" required placeholder="Mobile number"></label>
+<label>Clinic / hospital name *<input name="clinicName" required placeholder="Clinic name"></label>
+<label>Qualification<input name="qualification" placeholder="BAMS, MD (Ayurveda)"></label>
+<label class="span-2">Specialization<input name="specialization" placeholder="e.g. Panchakarma"></label>
+<label class="span-2">Password *<input name="password" type="password" minlength="8" required placeholder="At least 8 characters"></label>
+<button class="btn primary full span-2" type="submit">Create account <span>→</span></button>
+</form><p class="auth-foot">Already registered? <a href="/">Sign in</a></p>
+</section></main><script src="/js/common.js"></script><script src="/js/register.js"></script></body></html>
