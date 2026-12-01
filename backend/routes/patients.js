@@ -17,9 +17,16 @@ router.get("/", async (req, res) => {
 
 router.post("/", async (req, res) => {
   try {
-    const { name, patientNumber, age, gender, mobile, address, notes } = req.body || {};
+    const {
+      name, patientNumber, age, gender, mobile = "", address = "",
+      pastHistoryDisease = "", pastHistory = "", familyHistoryDisease = "",
+      familyHistory = "", notes = ""
+    } = req.body || {};
     if (typeof name !== "string" || !name.trim()) {
       return res.status(400).json({ message: "Patient name is required." });
+    }
+    if ([pastHistoryDisease, pastHistory, familyHistoryDisease, familyHistory].some(value => typeof value !== "string")) {
+      return res.status(400).json({ message: "Patient history fields must be text." });
     }
     if (patientNumber != null && typeof patientNumber !== "string") {
       return res.status(400).json({ message: "Patient ID must be text." });
@@ -43,13 +50,18 @@ router.post("/", async (req, res) => {
       name: name.trim(),
       age: age === "" || age == null ? null : Number(age),
       gender: gender || "",
-      mobile: mobile || "",
-      address: address || "",
-      notes: notes || ""
+      mobile,
+      address,
+      pastHistoryDisease,
+      pastHistory,
+      familyHistoryDisease,
+      familyHistory,
+      notes
     });
     res.status(201).json(patient);
   } catch (error) {
     if (error.code === 11000) return res.status(409).json({ message: "That patient ID is already in use in your clinic." });
+    if (error.name === "ValidationError") return res.status(400).json({ message: "Patient details exceed the allowed limits." });
     console.error("Patient create error:", error);
     res.status(500).json({ message: "Could not save patient." });
   }
@@ -58,7 +70,11 @@ router.post("/", async (req, res) => {
 router.put("/:id", async (req, res) => {
   try {
     const body = req.body || {};
-    const { name, patientNumber, age, gender = "", mobile = "", address = "", notes = "" } = body;
+    const {
+      name, patientNumber, age, gender = "", mobile = "", address = "",
+      pastHistoryDisease = "", pastHistory = "", familyHistoryDisease = "",
+      familyHistory = "", notes = ""
+    } = body;
     if (typeof name !== "string" || !name.trim()) {
       return res.status(400).json({ message: "Patient name is required." });
     }
@@ -73,7 +89,7 @@ router.put("/:id", async (req, res) => {
         return res.status(400).json({ message: "Patient ID cannot exceed 50 characters." });
       }
     }
-    if ([gender, mobile, address, notes].some(value => typeof value !== "string")) {
+    if ([gender, mobile, address, pastHistoryDisease, pastHistory, familyHistoryDisease, familyHistory, notes].some(value => typeof value !== "string")) {
       return res.status(400).json({ message: "Invalid patient details." });
     }
     const ageValue = typeof age === "string" ? age.trim() : age;
@@ -88,7 +104,18 @@ router.put("/:id", async (req, res) => {
       return res.status(400).json({ message: "Select a valid gender." });
     }
 
-    const changes = { name: name.trim(), age: parsedAge, gender, mobile, address, notes };
+    const changes = {
+      name: name.trim(),
+      age: parsedAge,
+      gender,
+      mobile,
+      address,
+      pastHistoryDisease,
+      pastHistory,
+      familyHistoryDisease,
+      familyHistory,
+      notes
+    };
     if (patientNumberProvided) changes.patientNumber = normalizedPatientNumber;
     const patient = await Patient.findOneAndUpdate(
       { _id: req.params.id, clinicId: req.doctor.clinicId },

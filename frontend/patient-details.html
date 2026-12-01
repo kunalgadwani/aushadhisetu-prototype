@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient details — AushadhiSetu</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="side-brand" href="/dashboard.html"><span class="brand-mark small">A<span>S</span></span><span>AushadhiSetu<small>CLINIC PORTAL</small></span></a>
+      <nav>
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav-link" href="/dashboard.html">▦ <span>Dashboard</span></a>
+        <a class="nav-link active" href="/patients.html">♙ <span>Patients</span></a>
+        <a class="nav-link" href="/prescriptions.html">▤ <span>Prescriptions</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-doctor"><div class="avatar" id="sideAvatar">D</div><div><strong id="sideName">Doctor</strong><small id="sideClinic">Clinic</small></div></div>
+        <button class="logout" data-logout>↪ Sign out</button>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">CLINIC RECORDS</p><h1>Patient details</h1></div>
+        <a class="btn secondary patient-back-link" href="/patients.html">← Patients</a>
+      </header>
+      <div id="alert" class="alert hidden"></div>
+      <section id="patientProfile" class="panel patient-profile-panel"><p class="muted">Loading patient details…</p></section>
+      <section class="panel">
+        <div class="panel-head"><div><h3>Past visits</h3><p class="muted">Prescription and visit history</p></div></div>
+        <div id="patientVisits" class="patient-visits"><p class="muted">Loading visits…</p></div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/patient-details.js"></script>
+</body>
+</html>

@@ -11,7 +11,6 @@ let allUnits = [];
 let allDurations = [];
 let allComponents = [];
 let allInstructions = [];
-let allPatients = [];
 let allPrescriptions = [];
 let editingPrescriptionId = null;
 let catalogsLoaded = false;
@@ -479,7 +478,6 @@ function renderMedicineOptions(dropdown, query, nameInput) {
 async function initPrescriptions() {
   try {
     const [patients, prescriptions] = await Promise.all([api("/patients"), api("/prescriptions")]);
-    allPatients = patients;
     allPrescriptions = prescriptions;
     const select = document.getElementById("patientSelect");
     select.innerHTML = '<option value="">Choose a patient</option>' + patients.map(p => `<option value="${p._id}">${escapeHTML(p.name)} — ${escapeHTML(p.patientNumber)}</option>`).join("");
@@ -660,6 +658,7 @@ function populatePrescriptionForm(prescription) {
         slot.dataset.value = value;
         slot.querySelector(".duration-trigger").textContent = value;
       });
+      updateDurationControls(durationSlots, addDurationButton);
     }
 
     const instructionPicker = row.querySelector(".instructions-picker");

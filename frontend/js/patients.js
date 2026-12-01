@@ -1,5 +1,8 @@
 let allPatients = [];
 let editingPatientId = null;
+const diseasePickerLanguages = ["english", "hindi", "marathi", "sanskrit"];
+let diseaseCatalogue = [];
+const diseasePickers = [];
 const addPanel = document.getElementById("addPanel");
 const patientForm = document.getElementById("patientForm");
 const patientRows = document.getElementById("patientRows");
@@ -10,8 +13,157 @@ patientRows.addEventListener("click", handlePatientAction);
 if (requireLogin()) initPatients();
 
 async function initPatients() {
+  try {
+    await loadDiseaseCatalogue();
+  } catch (error) {
+    showAlert("alert", error.message);
+    document.querySelectorAll(".disease-picker-toggle").forEach(button => {
+      button.disabled = true;
+    });
+  }
   if (location.hash === "#add") openAddPatient();
   await loadPatients();
+}
+
+async function loadDiseaseCatalogue() {
+  const response = await fetch("/data/diseases.json");
+  if (!response.ok) throw new Error("Could not load disease options for patient history.");
+  const data = await response.json();
+  if (!Array.isArray(data)) throw new Error("Disease options are not in a valid list format.");
+  diseaseCatalogue = data.filter(entry =>
+    entry &&
+    typeof entry.name === "string" &&
+    diseasePickerLanguages.includes(entry.sub_category)
+  );
+  if (!diseaseCatalogue.length) throw new Error("No usable disease options were found.");
+  initializeDiseasePickers();
+}
+
+function initializeDiseasePickers() {
+  document.querySelectorAll("[data-disease-picker]").forEach(picker => {
+    const fieldName = picker.dataset.diseasePicker;
+    const control = {
+      fieldName,
+      field: patientForm.elements[fieldName],
+      toggle: picker.querySelector(".disease-picker-toggle"),
+      panel: picker.querySelector(".disease-picker-panel"),
+      search: picker.querySelector(".disease-picker-search"),
+      languageTabs: picker.querySelector(".disease-picker-languages"),
+      options: picker.querySelector(".disease-picker-options"),
+      activeLanguage: "english"
+    };
+    if (!control.field || !control.toggle || !control.panel || !control.search ||
+        !control.languageTabs || !control.options) {
+      throw new Error(`The ${fieldName} disease selector is incomplete.`);
+    }
+
+    control.languageTabs.innerHTML = diseasePickerLanguages.map(language => `
+      <button type="button" class="catalog-category${language === control.activeLanguage ? " active" : ""}"
+        role="tab" aria-selected="${language === control.activeLanguage}" data-language="${language}">
+        ${language[0].toUpperCase()}${language.slice(1)}
+      </button>
+    `).join("");
+    control.languageTabs.addEventListener("click", event => {
+      const tab = event.target.closest("[data-language]");
+      if (!tab) return;
+      control.activeLanguage = tab.dataset.language;
+      control.languageTabs.querySelectorAll("[data-language]").forEach(button => {
+        const isActive = button === tab;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-selected", String(isActive));
+      });
+      renderDiseaseOptions(control);
+    });
+    control.search.addEventListener("input", () => renderDiseaseOptions(control));
+    control.toggle.addEventListener("click", () => {
+      const shouldOpen = control.panel.classList.contains("hidden");
+      closeDiseasePickers();
+      control.panel.classList.toggle("hidden", !shouldOpen);
+      control.toggle.setAttribute("aria-expanded", String(shouldOpen));
+      if (shouldOpen) {
+        renderDiseaseOptions(control);
+        control.search.focus();
+      }
+    });
+    control.options.addEventListener("click", event => {
+      const option = event.target.closest("[data-disease]");
+      if (!option) return;
+      control.field.value = option.dataset.disease;
+      control.toggle.textContent = option.dataset.disease || "Select disease";
+      control.search.value = "";
+      control.panel.classList.add("hidden");
+      control.toggle.setAttribute("aria-expanded", "false");
+    });
+
+    diseasePickers.push({ picker, ...control });
+    renderDiseaseOptions(control);
+  });
+  document.addEventListener("click", event => {
+    diseasePickers.forEach(control => {
+      if (!control.picker.contains(event.target)) {
+        control.panel.classList.add("hidden");
+        control.toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+}
+
+function renderDiseaseOptions(control) {
+  const query = control.search.value.trim().toLocaleLowerCase();
+  const matchingDiseases = diseaseCatalogue.filter(entry =>
+    entry.sub_category === control.activeLanguage &&
+    entry.name.toLocaleLowerCase().includes(query)
+  );
+  control.options.replaceChildren();
+  if (control.field.value) {
+    const clearOption = document.createElement("button");
+    clearOption.type = "button";
+    clearOption.className = "disease-picker-option";
+    clearOption.setAttribute("role", "option");
+    clearOption.dataset.disease = "";
+    clearOption.textContent = "Clear selection";
+    control.options.appendChild(clearOption);
+  }
+  if (!matchingDiseases.length) {
+    const empty = document.createElement("p");
+    empty.className = "disease-picker-empty";
+    empty.textContent = "No matching diseases.";
+    control.options.appendChild(empty);
+    return;
+  }
+  matchingDiseases.forEach(entry => {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "disease-picker-option";
+    option.setAttribute("role", "option");
+    option.dataset.disease = entry.name;
+    option.textContent = entry.name;
+    control.options.appendChild(option);
+  });
+}
+
+function closeDiseasePickers() {
+  diseasePickers.forEach(control => {
+    control.panel.classList.add("hidden");
+    control.toggle.setAttribute("aria-expanded", "false");
+  });
+}
+
+function setDiseasePickerValue(fieldName, value) {
+  const control = diseasePickers.find(picker => picker.fieldName === fieldName);
+  if (!control) return;
+  control.field.value = value || "";
+  control.toggle.textContent = value || "Select disease";
+}
+
+function resetDiseasePickers() {
+  diseasePickers.forEach(control => {
+    control.field.value = "";
+    control.toggle.textContent = "Select disease";
+    control.search.value = "";
+    control.panel.classList.add("hidden");
+    control.toggle.setAttribute("aria-expanded", "false");
+  });
 }
 
 function setPatientFormMode(editing) {
@@ -29,6 +181,7 @@ function setPatientFormMode(editing) {
 function openAddPatient() {
   editingPatientId = null;
   patientForm.reset();
+  resetDiseasePickers();
   setPatientFormMode(false);
   addPanel.classList.remove("hidden");
 }
@@ -41,6 +194,10 @@ function openEditPatient(patient) {
   patientForm.elements.gender.value = patient.gender || "";
   patientForm.elements.mobile.value = patient.mobile || "";
   patientForm.elements.address.value = patient.address || "";
+  setDiseasePickerValue("pastHistoryDisease", patient.pastHistoryDisease);
+  patientForm.elements.pastHistory.value = patient.pastHistory || "";
+  setDiseasePickerValue("familyHistoryDisease", patient.familyHistoryDisease);
+  patientForm.elements.familyHistory.value = patient.familyHistory || "";
   patientForm.elements.notes.value = patient.notes || "";
   setPatientFormMode(true);
   addPanel.classList.remove("hidden");
@@ -50,6 +207,7 @@ function openEditPatient(patient) {
 function closePatientForm() {
   editingPatientId = null;
   patientForm.reset();
+  resetDiseasePickers();
   setPatientFormMode(false);
   addPanel.classList.add("hidden");
 }
@@ -65,7 +223,7 @@ function renderPatients() {
   const query = document.getElementById("searchPatients").value.trim().toLowerCase();
   const rows = allPatients.filter(p => [p.name, p.patientNumber, p.mobile].join(" ").toLowerCase().includes(query));
   patientRows.innerHTML = rows.length ? rows.map(p => `
-    <tr><td><strong>${escapeHTML(p.name)}</strong></td><td>${escapeHTML(p.patientNumber)}</td><td>${p.age ?? "—"} / ${escapeHTML(p.gender || "—")}</td><td>${escapeHTML(p.mobile || "—")}</td><td>${formatDate(p.createdAt)}</td><td><button type="button" class="logout" data-edit-patient="${escapeHTML(p._id)}" aria-label="Edit ${escapeHTML(p.name)}">Edit</button><button type="button" class="logout" data-delete-patient="${escapeHTML(p._id)}" aria-label="Delete ${escapeHTML(p.name)}">Delete</button></td></tr>
+    <tr><td><strong>${escapeHTML(p.name)}</strong></td><td>${escapeHTML(p.patientNumber)}</td><td>${p.age ?? "—"} / ${escapeHTML(p.gender || "—")}</td><td>${escapeHTML(p.mobile || "—")}</td><td>${formatDate(p.createdAt)}</td><td><div class="patient-actions"><a class="patient-view-action" href="/patient-details.html?id=${encodeURIComponent(p._id)}" aria-label="View ${escapeHTML(p.name)}">View</a><button type="button" class="logout" data-edit-patient="${escapeHTML(p._id)}" aria-label="Edit ${escapeHTML(p.name)}">Edit</button><button type="button" class="logout" data-delete-patient="${escapeHTML(p._id)}" aria-label="Delete ${escapeHTML(p.name)}">Delete</button></div></td></tr>
   `).join("") : '<tr><td colspan="6" class="empty">No matching patients found.</td></tr>';
 }
 
@@ -102,6 +260,7 @@ patientForm.addEventListener("submit", async event => {
     const path = wasEditing ? `/patients/${encodeURIComponent(editingPatientId)}` : "/patients";
     await api(path, { method: wasEditing ? "PUT" : "POST", body: JSON.stringify(values) });
     form.reset();
+    resetDiseasePickers();
     editingPatientId = null;
     setPatientFormMode(false);
     addPanel.classList.add("hidden");

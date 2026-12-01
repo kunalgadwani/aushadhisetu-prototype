@@ -43,6 +43,7 @@ function formatDate(value) {
 }
 const referenceLinks = [
   { label: "Medicines", dataset: "medicines", icon: "✚" },
+  { label: "Diseases", dataset: "diseases", icon: "⚕" },
   { label: "Symptoms", dataset: "symptoms", icon: "⌕" },
   { label: "Tests", dataset: "tests", icon: "▣" }
 ];

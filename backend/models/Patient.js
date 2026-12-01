@@ -8,6 +8,10 @@ const patientSchema = new mongoose.Schema({
   gender: { type: String, enum: ["Male", "Female", "Other", ""], default: "" },
   mobile: { type: String, trim: true, default: "" },
   address: { type: String, trim: true, maxlength: 500, default: "" },
+  pastHistoryDisease: { type: String, trim: true, maxlength: 200, default: "" },
+  pastHistory: { type: String, trim: true, maxlength: 2000, default: "" },
+  familyHistoryDisease: { type: String, trim: true, maxlength: 200, default: "" },
+  familyHistory: { type: String, trim: true, maxlength: 2000, default: "" },
   notes: { type: String, trim: true, maxlength: 2000, default: "" }
 }, { timestamps: true });
 

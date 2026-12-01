@@ -1,13 +1,18 @@
 const catalogues = {
   medicines: { title: "Medicines", file: "medicines" },
+  diseases: { title: "Diseases", file: "diseases" },
   symptoms: { title: "Symptoms", file: "symptoms" },
   tests: { title: "Tests", file: "tests" }
 };
+const catalogueLanguages = ["english", "hindi", "marathi", "sanskrit"];
+const languageCatalogues = ["diseases", "symptoms"];
 const dataset = new URLSearchParams(location.search).get("dataset");
 const catalogue = catalogues[dataset];
 const catalogRows = document.getElementById("catalogRows");
+const catalogCategories = document.getElementById("catalogCategories");
 let entries = [];
 let columns = [];
+let activeSubcategory = "english";
 
 if (requireLogin()) initCatalogue();
 
@@ -27,15 +32,70 @@ async function initCatalogue() {
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error(`The ${catalogue.title.toLowerCase()} data is not a list.`);
     if (catalogue.file === "symptoms") {
-      entries = data.filter(entry => !["Degree", "Date", "Address"].includes(entry.name));
+      entries = data.map(entry => ({
+        ...entry,
+        sub_category: entry.sub_category || "sanskrit"
+      }));
     } else if (catalogue.file === "medicines") {
       entries = data.map(({ name, category }) => ({ name, category }));
     } else {
       entries = data;
     }
-    columns = catalogue.file === "medicines"
-      ? ["name", "category"]
-      : [...new Set(entries.flatMap(entry => Object.keys(entry)))];
+    const usesLanguageTabs = languageCatalogues.includes(catalogue.file);
+    const usesMedicineCategoryTabs = catalogue.file === "medicines";
+    if (usesLanguageTabs || usesMedicineCategoryTabs) {
+      const tabCategories = usesLanguageTabs
+        ? catalogueLanguages
+        : [...new Set(entries.map(entry => entry.category).filter(Boolean))]
+          .sort((left, right) => left.localeCompare(right));
+      if (usesLanguageTabs) {
+        entries = entries.filter(entry =>
+          entry && typeof entry.name === "string" && catalogueLanguages.includes(entry.sub_category)
+        );
+        const catalogNote = document.getElementById("catalogNote");
+        if (catalogue.file === "symptoms") {
+          catalogNote.textContent = "Independently curated common symptom terms; this list is not exhaustive. Translations, especially Sanskrit equivalents, should be reviewed locally. Twenty pre-existing non-symptom records are retained in the Sanskrit category as requested.";
+        }
+        catalogNote.classList.remove("hidden");
+      }
+      columns = ["name"];
+      document.getElementById("catalogSearch").placeholder = `Search ${catalogue.file}…`;
+      activeSubcategory = tabCategories.includes(activeSubcategory)
+        ? activeSubcategory
+        : tabCategories[0] || "";
+      catalogCategories.classList.remove("hidden");
+      catalogCategories.setAttribute(
+        "aria-label",
+        usesMedicineCategoryTabs ? "Medicine category" : `${catalogue.title} language`
+      );
+      catalogCategories.innerHTML = tabCategories.map(category => {
+        const label = usesLanguageTabs
+          ? `${category[0].toUpperCase()}${category.slice(1)}`
+          : category;
+        const escapedCategory = escapeHTML(category);
+        return `
+          <button type="button" class="catalog-category${category === activeSubcategory ? " active" : ""}"
+            role="tab" aria-selected="${category === activeSubcategory}" data-subcategory="${escapedCategory}">
+            ${escapeHTML(label)}
+          </button>
+        `;
+      }).join("");
+      catalogCategories.addEventListener("click", event => {
+        const tab = event.target.closest("[data-subcategory]");
+        if (!tab) return;
+        activeSubcategory = tab.dataset.subcategory;
+        catalogCategories.querySelectorAll(".catalog-category").forEach(button => {
+          const isActive = button === tab;
+          button.classList.toggle("active", isActive);
+          button.setAttribute("aria-selected", String(isActive));
+        });
+        renderCatalogue();
+      });
+    } else {
+      columns = catalogue.file === "medicines"
+        ? ["name", "category"]
+        : [...new Set(entries.flatMap(entry => Object.keys(entry)))];
+    }
     document.getElementById("catalogSearch").addEventListener("input", renderCatalogue);
     renderCatalogue();
   } catch (error) {
@@ -52,16 +112,21 @@ function displayValue(value) {
 
 function renderCatalogue() {
   const query = document.getElementById("catalogSearch").value.trim().toLowerCase();
-  const filtered = entries.filter(entry => columns
+  const categoryEntries = languageCatalogues.includes(catalogue.file)
+    ? entries.filter(entry => entry.sub_category === activeSubcategory)
+    : catalogue.file === "medicines"
+      ? entries.filter(entry => entry.category === activeSubcategory)
+      : entries;
+  const filtered = categoryEntries.filter(entry => columns
     .map(key => displayValue(entry[key]))
     .join(" ")
     .toLowerCase()
     .includes(query));
 
   document.getElementById("catalogSubtitle").textContent =
-    `${filtered.length} of ${entries.length} ${catalogue.title.toLowerCase()}`;
+    `${filtered.length} of ${categoryEntries.length} ${catalogue.title.toLowerCase()}${languageCatalogues.includes(catalogue.file) || catalogue.file === "medicines" ? ` · ${activeSubcategory}` : ""}`;
   document.getElementById("catalogHeaders").innerHTML =
-    `<tr>${columns.map(column => `<th>${escapeHTML(column.replace(/([A-Z])/g, " $1"))}</th>`).join("")}</tr>`;
+    `<tr>${columns.map(column => `<th>${escapeHTML(column === "name" && (languageCatalogues.includes(catalogue.file) || catalogue.file === "medicines") ? (catalogue.file === "diseases" ? "Disease" : catalogue.file === "symptoms" ? "Symptom" : "Medicine") : column.replace(/([A-Z])/g, " $1"))}</th>`).join("")}</tr>`;
   catalogRows.innerHTML = filtered.length
     ? filtered.map(entry => `<tr>${columns.map(column => `<td>${escapeHTML(displayValue(entry[column]))}</td>`).join("")}</tr>`).join("")
     : `<tr><td colspan="${columns.length || 1}" class="empty">No matching ${escapeHTML(catalogue.title.toLowerCase())} found.</td></tr>`;

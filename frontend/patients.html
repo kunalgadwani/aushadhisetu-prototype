@@ -2,6 +2,47 @@
 <div class="app-layout"><aside class="sidebar"><a class="side-brand" href="/dashboard.html"><span class="brand-mark small">A<span>S</span></span><span>AushadhiSetu<small>CLINIC PORTAL</small></span></a><nav><p class="nav-label">WORKSPACE</p><a class="nav-link" href="/dashboard.html">▦ <span>Dashboard</span></a><a class="nav-link active" href="/patients.html">♙ <span>Patients</span></a><a class="nav-link" href="/prescriptions.html">▤ <span>Prescriptions</span></a></nav><div class="sidebar-bottom"><div class="side-doctor"><div class="avatar" id="sideAvatar">D</div><div><strong id="sideName">Doctor</strong><small id="sideClinic">Clinic</small></div></div><button class="logout" data-logout>↪ Sign out</button></div></aside>
 <main class="main-content"><header class="topbar"><div><p class="eyebrow">CLINIC RECORDS</p><h1>Patients</h1></div><button class="btn primary" id="showAdd">＋ Add patient</button></header>
 <div id="alert" class="alert hidden"></div><section class="panel form-panel hidden" id="addPanel"><div class="panel-head"><div><h3>Add a patient</h3><p class="muted">Patient details are saved to your clinic.</p></div><button class="icon-btn" id="closeAdd" aria-label="Close">✕</button></div>
-<form id="patientForm" class="form-grid"><label>Patient name *<input name="name" required maxlength="100" placeholder="Full name"></label><label>Patient ID<input name="patientNumber" maxlength="50" placeholder="Leave blank to auto-generate"><small class="muted" id="patientIdHint">Leave blank to assign an ID automatically.</small></label><label>Age<input name="age" type="number" min="0" max="120" step="1" placeholder="Age"></label><label>Gender<select name="gender"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Other</option></select></label><label>Mobile number<input name="mobile" placeholder="Mobile number"></label><label class="span-2">Address<textarea name="address" rows="2" maxlength="500" placeholder="Patient address"></textarea></label><label class="span-2">Notes<textarea name="notes" rows="2" maxlength="2000" placeholder="Relevant notes (optional)"></textarea></label><button class="btn primary span-2" type="submit">Save patient</button></form></section>
+<form id="patientForm" class="form-grid">
+  <label>Patient name *<input name="name" required maxlength="100" placeholder="Full name"></label>
+  <label>Patient ID<input name="patientNumber" maxlength="50" placeholder="Leave blank to auto-generate"><small class="muted" id="patientIdHint">Leave blank to assign an ID automatically.</small></label>
+  <label>Age<input name="age" type="number" min="0" max="120" step="1" placeholder="Age"></label>
+  <label>Gender<select name="gender"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+  <label>Mobile number<input name="mobile" placeholder="Mobile number"></label>
+  <label class="span-2">Address<textarea name="address" rows="2" maxlength="500" placeholder="Patient address"></textarea></label>
+  <div class="span-2 history-entry-field">
+    <span class="history-field-label">Past history</span>
+    <div class="history-input-row">
+      <div class="disease-picker" data-disease-picker="pastHistoryDisease">
+        <input type="hidden" name="pastHistoryDisease">
+        <button type="button" class="disease-picker-toggle" aria-label="Select past history disease" aria-haspopup="listbox" aria-expanded="false" aria-controls="pastHistoryDiseaseOptions">Select disease</button>
+        <div class="disease-picker-panel hidden">
+          <input id="pastHistorySearch" class="disease-picker-search" type="search" placeholder="Search diseases…" aria-label="Search past history diseases">
+          <div class="disease-picker-languages" role="tablist" aria-label="Disease language"></div>
+          <div id="pastHistoryDiseaseOptions" class="disease-picker-options" role="listbox" aria-label="Past history disease options"></div>
+        </div>
+      </div>
+      <span class="history-colon" aria-hidden="true">:</span>
+      <input class="history-description-input" name="pastHistory" maxlength="2000" aria-label="Past history description" placeholder="Optional description">
+    </div>
+  </div>
+  <div class="span-2 history-entry-field">
+    <span class="history-field-label">Family history</span>
+    <div class="history-input-row">
+      <div class="disease-picker" data-disease-picker="familyHistoryDisease">
+        <input type="hidden" name="familyHistoryDisease">
+        <button type="button" class="disease-picker-toggle" aria-label="Select family history disease" aria-haspopup="listbox" aria-expanded="false" aria-controls="familyHistoryDiseaseOptions">Select disease</button>
+        <div class="disease-picker-panel hidden">
+          <input id="familyHistorySearch" class="disease-picker-search" type="search" placeholder="Search diseases…" aria-label="Search family history diseases">
+          <div class="disease-picker-languages" role="tablist" aria-label="Disease language"></div>
+          <div id="familyHistoryDiseaseOptions" class="disease-picker-options" role="listbox" aria-label="Family history disease options"></div>
+        </div>
+      </div>
+      <span class="history-colon" aria-hidden="true">:</span>
+      <input class="history-description-input" name="familyHistory" maxlength="2000" aria-label="Family history description" placeholder="Optional description">
+    </div>
+  </div>
+  <label class="span-2">Relevant notes<textarea name="notes" rows="2" maxlength="2000" placeholder="Relevant notes (optional)"></textarea></label>
+  <button class="btn primary span-2" type="submit">Save patient</button>
+</form></section>
 <section class="panel"><div class="panel-head"><div><h3>Patient directory</h3><p class="muted" id="patientSubtitle">Your clinic’s patient records</p></div><input id="searchPatients" class="search-input" placeholder="Search patients…"></div><div class="table-wrap"><table><thead><tr><th>Patient</th><th>Patient ID</th><th>Age / Gender</th><th>Mobile</th><th>Added</th><th>Actions</th></tr></thead><tbody id="patientRows"><tr><td colspan="6" class="empty">Loading patients…</td></tr></tbody></table></div></section>
 </main></div><script src="/js/common.js"></script><script src="/js/patients.js"></script></body></html>

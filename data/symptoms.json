@@ -1,727 +1,3654 @@
 [
   {
-    "name": "Degree",
-    "description": "BAMS MD",
-    "category": "Lakshana"
+    "name": "शोथः",
+    "description": "शरीरे शोथः अथवा शोफः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Date",
-    "description": "15/08/2026",
-    "category": "Lakshana"
+    "name": "रागः",
+    "description": "त्वचायाः अथवा प्रभावितप्रदेशस्य रक्तिमा।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Address",
-    "description": "Wardha",
-    "category": "Lakshana"
+    "name": "उष्णता",
+    "description": "शरीरे सामान्यतया अथवा स्थानिकरूपेण तापवृद्धिः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Shotha",
-    "description": "Swelling or inflammation in the body.",
-    "category": "Lakshana"
+    "name": "ज्वरः",
+    "description": "ज्वरावस्था।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Raga",
-    "description": "Redness of the skin or affected area.",
-    "category": "Lakshana"
+    "name": "शूलः",
+    "description": "तीक्ष्णः अथवा भेदकः शूलः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Ushnata",
-    "description": "Localized or general rise in body temperature.",
-    "category": "Lakshana"
+    "name": "दाहः",
+    "description": "दाहानुभवः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Jwara",
-    "description": "Fever condition",
-    "category": "Lakshana"
+    "name": "तोदः",
+    "description": "सूचिभेदनवत् अथवा स्फोटवत् शूलः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Shoola",
-    "description": "Piercing or sharp pain.",
-    "category": "Lakshana"
+    "name": "स्पन्दनम्",
+    "description": "स्पन्दनवत् अथवा कम्पनवत् अनुभूतिः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Daha",
-    "description": "Burning sensation.",
-    "category": "Lakshana"
+    "name": "रोमहर्षः",
+    "description": "रोमाञ्चः अथवा रोमणाम् उत्थानम्।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Toda",
-    "description": "Pricking or bursting pain.",
-    "category": "Lakshana"
+    "name": "स्तम्भः",
+    "description": "अङ्गेषु अथवा सन्धिषु स्तम्भः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Spandana",
-    "description": "Throbbing or vibrating sensation",
-    "category": "Lakshana"
+    "name": "अरोचकः",
+    "description": "रसज्ञानस्य हानिः अथवा आहारस्य अरुचिः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Romaharsha",
-    "description": "Goosebumps or hair standing on end.",
-    "category": "Lakshana"
+    "name": "अग्निमान्द्यम्",
+    "description": "दुर्बलपाचनात् भोजनानन्तरं गुरुत्वानुभवः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Stambha",
-    "description": "Stiffness in the body parts or joints.",
-    "category": "Lakshana"
+    "name": "अम्लपित्तम्",
+    "description": "अम्लोद्गारः, अम्लप्रतिवर्तनम्, उरःप्रदेशे दाहश्च।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Arochaka",
-    "description": "Loss of taste or aversion to food.",
-    "category": "Lakshana"
+    "name": "आध्मानम्",
+    "description": "उदरे आध्मानम्, विस्तारः, वायुसञ्चयश्च।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Agnimandya",
-    "description": "Weak digestion causing heavy feelings after eating.",
-    "category": "Lakshana"
+    "name": "विबन्धः",
+    "description": "मलावरोधः अथवा अनियमिता मलप्रवृत्तिः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Amlapitta",
-    "description": "Sour belching, acid reflux, and a burning chest sensation (Amlapitta).",
-    "category": "Lakshana"
+    "name": "वातप्रधानज्वरः",
+    "description": "शीतकम्पः, शरीरकम्पः, त्वचाशुष्कता, तीव्रभेदनवेदना, अनियमितता च।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Adhmana",
-    "description": "Abdominal bloating, distension, and trapped gas (Vata imbalance).",
-    "category": "Lakshana"
+    "name": "पित्तप्रधानज्वरः",
+    "description": "उच्चज्वरः, तीव्रदाहः, अतितृष्णा, भ्रमः इत्यादयः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vibandha",
-    "description": "Constipation or irregular bowel movements.",
-    "category": "Lakshana"
+    "name": "कफप्रधानज्वरः",
+    "description": "शरीरगौरवम्, अरुचिः, अतिनिद्रा, घनश्लेष्मा च।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vata-dominant Jwara",
-    "description": "Chills, body tremors, dry skin, severe piercing pain, and irregular",
-    "category": "Lakshana"
+    "name": "उभयमार्गिरक्तस्रावः",
+    "description": "ऊर्ध्वाधोमार्गाभ्यां युगपत् रक्तस्रावः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Pitta-dominant Jwara",
-    "description": "High fever, intense burning sensations, extreme thirst, dizziness, and",
-    "category": "Lakshana"
+    "name": "वातप्रधानरक्तलक्षणम्",
+    "description": "रक्तं तनु, फेनिलं, कृष्णारुणं वा धूसरारुणं दृश्यते।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Kapha-dominant Jwara",
-    "description": "Heavy body feeling, nausea, excessive sleepiness, thick mucus, and a",
-    "category": "Lakshana"
+    "name": "पित्तप्रधानरक्तलक्षणम्",
+    "description": "रक्तं गाढं, धूम्रवर्णं वा पाटलपुष्पसदृशं दृश्यते।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Ubhayamaargi",
-    "description": "Bleeding from both upper and lower tracts simultaneously",
-    "category": "Lakshana"
+    "name": "कफप्रधानरक्तलक्षणम्",
+    "description": "रक्तं घनं, पाण्डुवर्णं, स्निग्धं, पिच्छिलं च भवति।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vata-dominated",
-    "description": "Blood appears thin, frothy, blackish-red, or grayish (aruna/syava)",
-    "category": "Lakshana"
+    "name": "नखभेदः",
+    "description": "नखानां स्फुटनम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Pitta-dominated",
-    "description": "Blood appears dark, pink-red like a patala flower, smoky, or resembling cow",
-    "category": "Lakshana"
+    "name": "विपादिका",
+    "description": "पादतलयोः विदारणम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Kapha-dominated",
-    "description": "Blood is dense, pale (pandu), unctuous, slimy, and thick",
-    "category": "Lakshana"
+    "name": "पादशूलः",
+    "description": "पादे शूलः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Nakhabheda",
-    "description": "Cracking of nails",
-    "category": "Vata nanatmaja"
+    "name": "पादभ्रंशः",
+    "description": "पादस्य पतनम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vipadika",
-    "description": "Cracking of soles",
-    "category": "Vata nanatmaja"
+    "name": "पादसुप्तता",
+    "description": "पादयोः सुप्तता अथवा संवेदनाहानिः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Pada shula",
-    "description": "Pain in foot",
-    "category": "Vata nanatmaja"
+    "name": "वातखुड्डता",
+    "description": "गुल्फप्रदेशे वेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Pada bhramsha",
-    "description": "Foot drop",
-    "category": "Vata nanatmaja"
+    "name": "गुल्फग्रहः",
+    "description": "गुल्फप्रदेशे स्तम्भः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Pada suptata",
-    "description": "Numbness in feet",
-    "category": "Vata nanatmaja"
+    "name": "पिण्डिकोद्वेष्टनम्",
+    "description": "जङ्घापिण्डिकासु आकुञ्चनम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vata khuddata",
-    "description": "Pain in ankle region",
-    "category": "Vata nanatmaja"
+    "name": "गृध्रसी",
+    "description": "कटिप्रदेशात् पादं यावत् प्रसरणशीलः शूलः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Gulphagraha",
-    "description": "Stiffness in ankle region",
-    "category": "Vata nanatmaja"
+    "name": "जानुभेदः",
+    "description": "जानौ विदारणवत् वेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Pindikodveshtana",
-    "description": "Cramps in calf muscles",
-    "category": "Vata nanatmaja"
+    "name": "जानुविश्लेषः",
+    "description": "जानुसन्धेः विस्थापनम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Gridhrasi",
-    "description": "Sciatica",
-    "category": "Vata nanatmaja"
+    "name": "ऊरुस्तम्भः",
+    "description": "ऊरौ स्तम्भः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Janubheda",
-    "description": "Tearing pain in knee",
-    "category": "Vata nanatmaja"
+    "name": "ऊरुसादः",
+    "description": "ऊरौ गतिहानिः अथवा दौर्बल्यम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Janu Vishlesha",
-    "description": "Dislocation in knee joint",
-    "category": "Vata nanatmaja"
+    "name": "पाङ्गुल्यम्",
+    "description": "अधोऽङ्गयोः पक्षाघातः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Urustambha",
-    "description": "Stiffness in thigh",
-    "category": "Vata nanatmaja"
+    "name": "गुदभ्रंशः",
+    "description": "गुदस्य बहिर्निर्गमनम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Urusada",
-    "description": "Loss of movement in thigh",
-    "category": "Vata nanatmaja"
+    "name": "गुदार्तिः",
+    "description": "गुदप्रदेशे वेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Pangulya",
-    "description": "Paraplegia",
-    "category": "Vata nanatmaja"
+    "name": "वृषणक्षेपः",
+    "description": "वृषणयोः वेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Guda bhrama",
-    "description": "Rectum prolapse",
-    "category": "Vata nanatmaja"
+    "name": "शेफस्तम्भः",
+    "description": "शिश्ने स्तम्भः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Gudarti",
-    "description": "Pain in anus",
-    "category": "Vata nanatmaja"
+    "name": "वङ्क्षणानाहः",
+    "description": "वङ्क्षणप्रदेशे मर्दः अथवा तनावः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vrushana Kshepa",
-    "description": "Pain in scroatum",
-    "category": "Vata nanatmaja"
+    "name": "श्रोणिभेदः",
+    "description": "श्रोणिमेखलायां वेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Shephastambha",
-    "description": "stiffness in penis",
-    "category": "Vata nanatmaja"
+    "name": "विड्भेदः",
+    "description": "अतिसारः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vankshananaha",
-    "description": "sprain in groin",
-    "category": "Vata nanatmaja"
+    "name": "उदावर्तः",
+    "description": "वातस्य प्रतिलोमगमनम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Shronibheda",
-    "description": "Pain in pelvis girdle",
-    "category": "Vata nanatmaja"
+    "name": "खञ्जत्वम्",
+    "description": "खञ्जता अथवा लङ्गनम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vid bheda",
-    "description": "Diarrhoea",
-    "category": "Vata nanatmaja"
+    "name": "कुब्जत्वम्",
+    "description": "पृष्ठस्य वक्रता।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Udavarta",
-    "description": "reverse direction of vata",
-    "category": "Vata nanatmaja"
+    "name": "वामनत्वम्",
+    "description": "अल्पकायता।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Khanjatva",
-    "description": "Limping",
-    "category": "Vata nanatmaja"
+    "name": "त्रिकग्रहः",
+    "description": "त्रिकप्रदेशे स्तम्भः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Kubjatva",
-    "description": "Kyphosis",
-    "category": "Vata nanatmaja"
+    "name": "पृष्ठग्रहः",
+    "description": "पृष्ठे स्तम्भः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vamanatva",
-    "description": "Dwarfism",
-    "category": "Vata nanatmaja"
+    "name": "पार्श्ववमर्दः",
+    "description": "पार्श्वयोः पीडनम् अथवा वेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Trikgraha",
-    "description": "Stiffness in sacral region",
-    "category": "Vata nanatmaja"
+    "name": "उदरावेष्टः",
+    "description": "उदरे आवेष्टनवत् वेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Prusthagraha",
-    "description": "Stiffness in back",
-    "category": "Vata nanatmaja"
+    "name": "हृन्मोहः",
+    "description": "हृदयकार्यस्य विकारः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Parshvavamarda",
-    "description": "Compression in sides",
-    "category": "Vata nanatmaja"
+    "name": "हृद्द्रवः",
+    "description": "हृदयस्य तीव्रस्पन्दनम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Udaravesta",
-    "description": "Twisting pain in abdomen",
-    "category": "Vata nanatmaja"
+    "name": "वक्ष उद्धर्षः",
+    "description": "वक्षःप्रदेशे घर्षणवेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Hrinmoha",
-    "description": "Cardiac dysfunction",
-    "category": "Vata nanatmaja"
+    "name": "वक्ष उपरोधः",
+    "description": "वक्षःप्रदेशे संकोचः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Hriddrava",
-    "description": "Tachycardia",
-    "category": "Vata nanatmaja"
+    "name": "वक्षस्तोदः",
+    "description": "वक्षसि सूचिभेदनवत् वेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vaksha uddharsa",
-    "description": "Rubbing pain in chest",
-    "category": "Vata nanatmaja"
+    "name": "बाहुशोषः",
+    "description": "बाहोः मांसक्षयः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vaksha uparodha",
-    "description": "Constriction in chest",
-    "category": "Vata nanatmaja"
+    "name": "ग्रीवास्तम्भः",
+    "description": "ग्रीवायां स्तम्भः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vaksha toda",
-    "description": "Pricking pain in chest",
-    "category": "Vata nanatmaja"
+    "name": "मन्यास्तम्भः",
+    "description": "ग्रीवामांसपेशीनाम् आकुञ्चनं तथा पार्श्ववक्रता।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Bahu shosha",
-    "description": "Wasting of arm",
-    "category": "Vata nanatmaja"
+    "name": "कण्ठोद्ध्वंसः",
+    "description": "स्वरस्य कर्कशता।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Grivastambha",
-    "description": "Stiffness in neck",
-    "category": "Vata nanatmaja"
+    "name": "हनुभेदः",
+    "description": "हनौ स्फुटनयुक्ता वेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Manyastambha",
-    "description": "Torticollis",
-    "category": "Vata nanatmaja"
+    "name": "ओष्ठभेदः",
+    "description": "ओष्ठयोः विदारणम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Kanthoddhvamsa",
-    "description": "Hoarseness of voice",
-    "category": "Vata nanatmaja"
+    "name": "अक्षिभेदः",
+    "description": "नेत्रयोः स्फुटनवेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Hanubheda",
-    "description": "Cracking pain in jaw",
-    "category": "Vata nanatmaja"
+    "name": "दन्तभेदः",
+    "description": "दन्तेषु स्फुटनवेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Oshthabheda",
-    "description": "Cracking pain in lips",
-    "category": "Vata nanatmaja"
+    "name": "दन्तशैथिल्यम्",
+    "description": "दन्तानां शैथिल्यम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Aksibheda",
-    "description": "Cracking pain in eyes",
-    "category": "Vata nanatmaja"
+    "name": "मूकत्वम्",
+    "description": "वाक्शक्तेः हानिः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Dantabheda",
-    "description": "Cracking pain in teeth",
-    "category": "Vata nanatmaja"
+    "name": "वाक्सङ्गः",
+    "description": "वाक्स्खलनम् अथवा स्खलद्वाणी।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Danta Shaithilya",
-    "description": "Loose teeth",
-    "category": "Vata nanatmaja"
+    "name": "कषायास्यता",
+    "description": "मुखे कषायरसस्य अनुभूतिः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Mookatva",
-    "description": "Aphasia",
-    "category": "Vata nanatmaja"
+    "name": "मुखशोषः",
+    "description": "मुखस्य शुष्कता।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vaksanga",
-    "description": "Stammering speech",
-    "category": "Vata nanatmaja"
+    "name": "अरसज्ञता",
+    "description": "रसज्ञानशक्तेः हानिः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Kashayasyata",
-    "description": "Astringent taste in mouth",
-    "category": "Vata nanatmaja"
+    "name": "घ्राणनाशः",
+    "description": "घ्राणशक्तेः हानिः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Mukhashosha",
-    "description": "Dryness in mouth",
-    "category": "Vata nanatmaja"
+    "name": "कर्णशूलः",
+    "description": "कर्णे वेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Arasajnata",
-    "description": "Loss of taste sensation",
-    "category": "Vata nanatmaja"
+    "name": "अशब्दश्रवणम्",
+    "description": "कर्णे बाह्यस्रोतोरहितध्वनेः श्रवणम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Ghrana-nasha",
-    "description": "Loss of smell sensation",
-    "category": "Vata nanatmaja"
+    "name": "उच्चैःश्रुतिः",
+    "description": "श्रवणे कठिनता।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Karnashoola",
-    "description": "Ear ache",
-    "category": "Vata nanatmaja"
+    "name": "बाधिर्यम्",
+    "description": "श्रवणशक्तेः अभावः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Ashabdashravana",
-    "description": "Tinnitus",
-    "category": "Vata nanatmaja"
+    "name": "वर्त्मस्तम्भः",
+    "description": "नेत्रपुटयोः स्तम्भः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Ucchaishruti",
-    "description": "Hard of hearing",
-    "category": "Vata nanatmaja"
+    "name": "वर्त्मसङ्कोचः",
+    "description": "नेत्रपुटस्य अन्तर्मुखीवर्तनम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Badhirya",
-    "description": "Deafness",
-    "category": "Vata nanatmaja"
+    "name": "तिमिरम्",
+    "description": "दृष्टेः क्षयः अथवा दृष्टिदौर्बल्यम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vartmastambha",
-    "description": "Stiffness in eyelids",
-    "category": "Vata nanatmaja"
+    "name": "अक्षिशूलः",
+    "description": "नेत्रयोः वेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vartma sankocha",
-    "description": "Entropion",
-    "category": "Vata nanatmaja"
+    "name": "अक्षिव्युदासः",
+    "description": "नेत्रयोः तिर्यग्दृष्टिः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Timira",
-    "description": "Loss of vision",
-    "category": "Vata nanatmaja"
+    "name": "भ्रुव्युदासः",
+    "description": "भ्रुवोः आकुञ्चनम् अथवा वक्रता।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Akshishula",
-    "description": "Pain in eyes",
-    "category": "Vata nanatmaja"
+    "name": "शङ्खभेदः",
+    "description": "शङ्खप्रदेशे तीव्रवेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Akshivyudasa",
-    "description": "Squint eye",
-    "category": "Vata nanatmaja"
+    "name": "ललाटभेदः",
+    "description": "ललाटप्रदेशे तीव्रवेदना।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Bhruvyudasa",
-    "description": "Twisting in eye brows",
-    "category": "Vata nanatmaja"
+    "name": "शिरोरुक्",
+    "description": "शिरःशूलः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Shankhabheda",
-    "description": "Cracking pain in temporal region of head",
-    "category": "Vata nanatmaja"
+    "name": "केशभूमिस्फुटनम्",
+    "description": "शिरस्त्वचायाः स्फुटनम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Lalata bheda",
-    "description": "Cracking pain in frontal region of head",
-    "category": "Vata nanatmaja"
+    "name": "अर्दितम्",
+    "description": "मुखपक्षाघातः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Shiro ruk",
-    "description": "Headache",
-    "category": "Vata nanatmaja"
+    "name": "एकाङ्गरोगः",
+    "description": "एकस्मिन्नङ्गे पक्षाघातः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Keshabhoomisphutana",
-    "description": "Cracking of scalp",
-    "category": "Vata nanatmaja"
+    "name": "सर्वाङ्गरोगः",
+    "description": "चतुर्ष्वङ्गेषु पक्षाघातः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Ardita",
-    "description": "Facial paralysis",
-    "category": "Vata nanatmaja"
+    "name": "पक्षवधः",
+    "description": "शरीरस्य एकपार्श्वे पक्षाघातः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Ekanga roga",
-    "description": "Monoplegia",
-    "category": "Vata nanatmaja"
+    "name": "आक्षेपकः",
+    "description": "लयबद्धस्नायुसङ्कोचयुक्ताः आक्षेपाः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Sarvanga roga",
-    "description": "Quadriplegia",
-    "category": "Vata nanatmaja"
+    "name": "दण्डकः",
+    "description": "दीर्घस्थायिस्नायुसङ्कोचयुक्ताः आक्षेपाः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Pakshavadha",
-    "description": "Hemiplegia",
-    "category": "Vata nanatmaja"
+    "name": "तमः",
+    "description": "नेत्रयोः पुरतः अन्धकारस्य अनुभूतिः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Akshepaka",
-    "description": "Clonic convulsions",
-    "category": "Vata nanatmaja"
+    "name": "भ्रमः",
+    "description": "शिरोभ्रमः अथवा चक्करानुभवः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Dandaka",
-    "description": "Tonic convulsions",
-    "category": "Vata nanatmaja"
+    "name": "वेपथुः",
+    "description": "कम्पः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Tama",
-    "description": "Feeling of darkness in front of eye",
-    "category": "Vata nanatmaja"
+    "name": "जृम्भा",
+    "description": "जृम्भणम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Bhrama",
-    "description": "Giddiness",
-    "category": "Vata nanatmaja"
+    "name": "हिक्का",
+    "description": "हिक्का।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vepathu",
-    "description": "Tremor",
-    "category": "Vata nanatmaja"
+    "name": "विषादः",
+    "description": "दौर्बल्यम्।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Jrumbha",
-    "description": "Yawning",
-    "category": "Vata nanatmaja"
+    "name": "अतिप्रलापः",
+    "description": "अत्यधिकः प्रलापः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Hikka",
-    "description": "Hiccup",
-    "category": "Vata nanatmaja"
+    "name": "रौक्ष्यम्",
+    "description": "रूक्षता।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Vishada",
-    "description": "Asthenia",
-    "category": "Vata nanatmaja"
+    "name": "पारुष्यम्",
+    "description": "खरता अथवा पारुष्यं।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Atipralapa",
-    "description": "Excessive delirium",
-    "category": "Vata nanatmaja"
+    "name": "श्यामारुणावभासता",
+    "description": "कृष्णारुणवर्णस्य आभासः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Raukshya",
-    "description": "Roughness",
-    "category": "Vata nanatmaja"
+    "name": "अस्वप्नः",
+    "description": "निद्रानाशः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Parushya",
-    "description": "Coarseness",
-    "category": "Vata nanatmaja"
+    "name": "तृप्तिः",
+    "description": "शीघ्रतृप्तिः अथवा क्षुधामान्द्यम्।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Syavarunavabhasata",
-    "description": "Black reddish appearance",
-    "category": "Vata nanatmaja"
+    "name": "तन्द्रा",
+    "description": "तन्द्रा अथवा निद्रालुता।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Asvapna",
-    "description": "Insomnia",
-    "category": "Vata nanatmaja"
+    "name": "निद्राधिक्यम्",
+    "description": "अतिनिद्रा।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Tripti",
-    "description": "Early or lack of appetite/satisfaction feeling",
-    "category": "Lakshana"
+    "name": "स्तैमित्यम्",
+    "description": "आर्द्रवस्त्रेण आवृतमिव अनुभवनम्।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Tandra",
-    "description": "Drowsiness",
-    "category": "Lakshana"
+    "name": "गुरुगात्रता",
+    "description": "शरीरस्य गुरुत्वानुभवः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Nidradhikya",
-    "description": "Excessive sleep",
-    "category": "Lakshana"
+    "name": "आलस्यम्",
+    "description": "आलस्यं अथवा क्रियामान्द्यम्।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Staimitya",
-    "description": "Feeling of being covered with a wet cloth",
-    "category": "Lakshana"
+    "name": "मुखमाधुर्यम्",
+    "description": "मुखे मधुररसस्य अनुभूतिः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Guru Gatrata",
-    "description": "Heaviness of the body",
-    "category": "Lakshana"
+    "name": "मुखस्रावः",
+    "description": "अतिलालास्रावः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Alasya",
-    "description": "Laziness",
-    "category": "Lakshana"
+    "name": "श्लेष्मोद्गिरणम्",
+    "description": "कफश्लेष्मणोऽधिकं निःसरणम्।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Mukha Madhurya",
-    "description": "Sweet taste in the mouth",
-    "category": "Lakshana"
+    "name": "मलाधिक्यम्",
+    "description": "मलस्य अत्यधिकनिर्माणम्।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Mukha Srava",
-    "description": "Excessive salivation",
-    "category": "Lakshana"
+    "name": "बलासकः",
+    "description": "मन्दज्वरः अथवा बलक्षयः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Sleshma Udgirana",
-    "description": "Excessive expectoration of phlegm/mucus",
-    "category": "Lakshana"
+    "name": "अपक्तिः",
+    "description": "अपचनम्।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Mala Adhikya",
-    "description": "Excessive formation of waste/stool",
-    "category": "Lakshana"
+    "name": "हृदय उपलेपः",
+    "description": "हृदयप्रदेशे आवरणवत् अथवा श्लेष्मवत् अनुभूतिः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Balasaka",
-    "description": "Mild fever or weakness/loss of strength",
-    "category": "Lakshana"
+    "name": "कण्ठोपलेपः",
+    "description": "कण्ठे आवरणस्य अथवा अवरोधस्य अनुभूतिः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Apakti",
-    "description": "Indigestion",
-    "category": "Lakshana"
+    "name": "धमनिप्रतिचयः",
+    "description": "धमनिषु स्तम्भः अथवा गुरुत्वानुभवः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Hridaya Upalepa",
-    "description": "Feeling of a coating/slime over the heart region",
-    "category": "Lakshana"
+    "name": "गलगण्डः",
+    "description": "गलगण्डः अथवा ग्रीवायां शोथः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Kantha Upalepa",
-    "description": "Feeling of obstruction or coating in the throat",
-    "category": "Lakshana"
+    "name": "अतिस्थूलता",
+    "description": "अत्यधिकस्थूलता।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Dhamani Praticaya",
-    "description": "Stiffness or heaviness in blood vessels/arteries",
-    "category": "Lakshana"
+    "name": "मन्दाग्निः",
+    "description": "दुर्बला पाचनशक्तिः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Galaganda",
-    "description": "Goiter or neck swelling",
-    "category": "Lakshana"
+    "name": "उदर्दः",
+    "description": "त्वचायाम् उदर्दः अथवा विस्फोटाः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Atisthulata",
-    "description": "Extreme obesity",
-    "category": "Lakshana"
+    "name": "श्वेतावभासता",
+    "description": "त्वचायाः पाण्डुता अथवा श्वेतवर्णता।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Mandagni",
-    "description": "Weak digestive fire",
-    "category": "Lakshana"
+    "name": "पश्चादग्रदृश्यः",
+    "description": "पश्चाद्भागात् अग्रभागं प्रति क्ष-किरणप्रक्षेपः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Udaarda",
-    "description": "Hives or skin eruptions",
-    "category": "Lakshana"
+    "name": "अग्रपश्चाद्दृश्यः",
+    "description": "अग्रभागात् पश्चभागं प्रति क्ष-किरणप्रक्षेपः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Shveta Avabhasata",
-    "description": "Paleness or white discoloration of the skin [1]",
-    "category": "Lakshana"
+    "name": "टाउन्स्-अक्षीयदृश्यः",
+    "description": "टाउन्स् नाम्ना प्रसिद्धः एपी-अक्षीयः क्ष-किरणदृश्यः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "PA",
-    "description": "Posterior-Anterior",
-    "category": "Vata nanatmaja"
+    "name": "काल्डवेल्-पश्चादग्र-अक्षीयदृश्यः",
+    "description": "काल्डवेल्-विधिना कृतं पश्चादग्र-अक्षीयदृश्यः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "AP",
-    "description": "Anterior-Posterior",
-    "category": "Vata nanatmaja"
+    "name": "वॉटर्स्-पार्श्वमध्यदृश्यः",
+    "description": "वॉटर्स्-विधिना कृतं पार्श्वमध्यदृश्यः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Towne s View",
-    "description": "AP Axial",
-    "category": "Vata nanatmaja"
+    "name": "अधोहनुशिखरदृश्यः",
+    "description": "अधोहनुशिखरदृश्यः (एस्-एम्-वी)।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Caldwell s View",
-    "description": "PA Axial",
-    "category": "Vata nanatmaja"
+    "name": "मुखविवृत-ओडोन्टॉइड्-दृश्यः",
+    "description": "मुखं विवृत्य दन्तकशेरुकायाः अग्रपश्चाद्दृश्यः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Waters  View",
-    "description": "Parietomental",
-    "category": "Vata nanatmaja"
+    "name": "तिर्यग्दृश्यानि",
+    "description": "दक्षिणतः तथा वामतः तिर्यग्दृश्यानि।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Submentovertex",
-    "description": "SMV",
-    "category": "Vata nanatmaja"
+    "name": "स्विमर्स्-दृश्यः",
+    "description": "ट्वाइनिङ्ग्-दृश्य इति अपि ज्ञायते।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Open-Mouth Odontoid",
-    "description": "AP Open-Mouth",
-    "category": "Vata nanatmaja"
+    "name": "अग्रपश्चात्प्रक्षेपः",
+    "description": "अग्रभागात् पश्चभागं प्रति क्ष-किरणप्रक्षेपः।",
+    "category": "वातनानात्मजविकाराः",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Oblique Views",
-    "description": "Right and Left",
-    "category": "Vata nanatmaja"
+    "name": "सुरक्षा मूलभूता",
+    "description": "चिकित्सालयस्य दत्तांशः दत्तांशकोशे नियमेषु च पृथक् स्थापनीयः; केवलम् अन्तरफलकात् गोपनं पर्याप्तं नास्ति।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Swimmer s View",
-    "description": "Twining View",
-    "category": "Vata nanatmaja"
+    "name": "प्रपत्राणि",
+    "description": "स्वीकृतावश्यकतानुसारं पुनःप्रयोज्यानि चिकित्सकीयप्रपत्राणि व्यवस्थापयतु।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Anteroposterior",
-    "description": "AP",
-    "category": "Vata nanatmaja"
+    "name": "स्वागतकर्मचारिणः",
+    "description": "कर्मचारीखातानि, चिकित्सालयसम्बन्धः, भूमिकाः, अनुमतयश्च व्यवस्थापयतु।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Security is foundational",
-    "description": "clinic data must be isolated at the database/rules level, not merely hidden in the interface.",
-    "category": "Lakshana"
+    "name": "प्रतिवेदनानि",
+    "description": "चिकित्सालयस्तरीयाणि रोगी-दर्शन-शुल्कसम्बद्धानि प्रतिवेदनानि।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Forms",
-    "description": "manage reusable clinical forms based on agreed requirements",
-    "category": "Lakshana"
+    "name": "विन्यासाः",
+    "description": "चिकित्सालयस्य अभिरुचयः, भाषा, विषयशैली, मुद्रणविन्यासश्च।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Receptionists",
-    "description": "staff accounts, clinic association, roles and permissions",
-    "category": "Lakshana"
+    "name": "चिकित्सालयदत्तांशपृथक्करणम्",
+    "description": "चिकित्सालयः A कदापि चिकित्सालयस्य B रोगिणः, चिकित्सापत्राणि, औषधानि, परीक्षणानि, बीजकानि अथवा अन्यान् गोपनीयदत्तांशान् प्राप्तुं न शक्नुयात्।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Reports",
-    "description": "clinic-level patient, visit and billing reports",
-    "category": "Lakshana"
+    "name": "चिकित्सापत्रप्रामाण्यम्",
+    "description": "मूलौ चिकित्सापत्रसन्दर्भचित्रौ चिकित्सापत्रस्य प्रामाणिकस्रोतः स्तः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Settings",
-    "description": "clinic preferences, language, theme and printing configuration",
-    "category": "Lakshana"
+    "name": "कृत्रिमबुद्धेः मर्यादाः",
+    "description": "वाणी तथा कृत्रिमबुद्धिसुविधाः शिकायतां लिप्यन्तरणे, प्रारूपनिर्माणे, विन्यासे च सहायं कुर्वन्तु; चिकित्सकः समीक्ष्य अनुमोदनं दद्यात्।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Clinic data isolation",
-    "description": "Clinic A must never access Clinic B's patients, prescriptions, medicines, tests, invoices or other private",
-    "category": "Lakshana"
+    "name": "अभिलेखसम्पूर्णता",
+    "description": "मुद्रितचिकित्सापत्रे न दर्शितानि क्षेत्राणि अपि संरक्षिते अभिलेखे तिष्ठेयुः। रिक्तक्षेत्राणां विषये नियमाः पालनीयाः।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "Prescription authority",
-    "description": "The two original prescription reference images remain the source of truth for the prescription's",
-    "category": "Lakshana"
+    "name": "विश्वसनीयपरिचायकाः",
+    "description": "बहवः उपयोक्तारः एककाले अभिलेखान् निर्मान्ति चेदपि चिकित्सालयस्य रोगिपरिचायकानां विभागनेन पुनरावृत्तिः निवारणीया।",
+    "category": "लक्षणानि",
+    "sub_category": "sanskrit"
   },
   {
-    "name": "AI boundaries",
-    "description": "Voice and AI features may help transcribe, draft and format complaints. The doctor must review and accept",
-    "category": "Lakshana"
+    "name": "Abdominal pain",
+    "category": "Common",
+    "sub_category": "english"
   },
   {
-    "name": "Record integrity",
-    "description": "Fields excluded from a printed prescription must still remain in the saved record. Blank fields should be",
-    "category": "Lakshana"
+    "name": "पेट दर्द",
+    "category": "Common",
+    "sub_category": "hindi"
   },
   {
-    "name": "Reliable identifiers",
-    "description": "Clinic and patient ID allocation must prevent duplicates, including when multiple users create records",
-    "category": "Lakshana"
+    "name": "पोटदुखी",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "उदरशूलः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Abdominal swelling",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "पेट में सूजन",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पोटाला सूज",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "उदरशोथः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Acid reflux",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "एसिड रिफ्लक्स",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "अॅसिड रिफ्लक्स",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "अम्लप्रतिवर्तनम्",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Allergic reaction",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "एलर्जी की प्रतिक्रिया",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "अॅलर्जीची प्रतिक्रिया",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "एलर्जिप्रतिक्रिया",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Back pain",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "पीठ दर्द",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पाठदुखी",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "पृष्ठशूलः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Bad breath",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "मुंह से दुर्गंध",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "तोंडाची दुर्गंधी",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "मुखदौर्गन्ध्यम्",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Bleeding gums",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "मसूड़ों से खून आना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "हिरड्यांतून रक्तस्राव",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "दन्तमांसात् रक्तस्रावः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Blurred vision",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "धुंधली दृष्टि",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "अंधुक दृष्टी",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "धूमिलदृष्टिः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Blood in stool",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "मल में खून",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "शौचातून रक्त",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "मलरक्तता",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Blood in urine",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "मूत्र में खून",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "लघवीत रक्त",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "मूत्ररक्तता",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Body aches",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "शरीर में दर्द",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "अंगदुखी",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "शरीरवेदना",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Breathlessness",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "सांस फूलना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "धाप लागणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "श्वासकष्टः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Chest pain",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "सीने में दर्द",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "छातीत दुखणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "वक्षःशूलः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Chills",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "ठंड लगना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "थंडी वाजणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "शीतकम्पः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Confusion",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "भ्रम",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "गोंधळ",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "भ्रमः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Constipation",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "कब्ज",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "बद्धकोष्ठता",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "विबन्धः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Cough",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "खांसी",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "खोकला",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "कासः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Cramps",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "ऐंठन",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "गोळे येणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "मांसपेशीसङ्कोचः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Dark urine",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "गहरे रंग का मूत्र",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "गडद रंगाची लघवी",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "गाढमूत्रम्",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Diarrhea",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "दस्त",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "अतिसार",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "अतिसारः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Difficulty swallowing",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "निगलने में कठिनाई",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "गिळण्यास त्रास",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "निगरणकष्टः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Dizziness",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "चक्कर आना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "चक्कर येणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Dry mouth",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "मुंह सूखना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "तोंड कोरडे पडणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "मुखशोषः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Ear pain",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "कान में दर्द",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "कान दुखणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "कर्णशूलः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Excessive thirst",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "अत्यधिक प्यास",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "अतितहान",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "अतितृष्णा",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Eye pain",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "आंखों में दर्द",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "डोळ्यांत दुखणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "नेत्रशूलः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Fainting",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "बेहोशी",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "बेशुद्धी",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "मूर्च्छा",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Fatigue",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "थकान",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "थकवा",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "श्रमः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Fever",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "बुखार",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "ताप",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "ज्वरः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Flatulence",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "पेट में गैस",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पोटात वायू होणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "आध्मानम्",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Frequent urination",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "बार-बार पेशाब आना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "वारंवार लघवी होणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "बहुमूत्रता",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Headache",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "सिरदर्द",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "डोकेदुखी",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "शिरःशूलः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Hearing loss",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "सुनने में कमी",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "ऐकू येण्यात कमी",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "श्रवणह्रासः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Heartburn",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "सीने में जलन",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "छातीत जळजळ",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "उरोजदाहः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Hoarseness",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "आवाज बैठना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "आवाज बसणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "स्वरभेदः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Itching",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "खुजली",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "खाज",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "कण्डूः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Joint pain",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "जोड़ों में दर्द",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "सांधेदुखी",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "सन्धिशूलः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Loss of appetite",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "भूख न लगना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "भूक न लागणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "अरुचिः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Loss of smell",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "सूंघने की शक्ति कम होना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "वास घेण्याची क्षमता कमी होणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "घ्राणशक्तिह्रासः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Loss of taste",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "स्वाद न आना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "चव न लागणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "रसज्ञानह्रासः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Mouth ulcers",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "मुंह के छाले",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "तोंडातील व्रण",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "मुखव्रणाः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Muscle pain",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "मांसपेशियों में दर्द",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "स्नायुदुखी",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "मांसपेशीवेदना",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Nausea",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "मतली",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "मळमळ",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "हृल्लासः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Neck pain",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "गर्दन में दर्द",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "मानदुखी",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "ग्रीवाशूलः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Numbness",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "सुन्नपन",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "बधिरपणा",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "सुप्तता",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Nosebleed",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "नाक से खून आना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "नाकातून रक्तस्राव",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "नासारक्तस्रावः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Painful urination",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "पेशाब करते समय दर्द",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "लघवी करताना वेदना",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "मूत्रवेदनाः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Palpitations",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "दिल की धड़कन तेज होना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "हृदयाची धडधड",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "हृद्द्रवः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Rash",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "त्वचा पर चकत्ते",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "त्वचेवर पुरळ",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "त्वग्विस्फोटः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Red eye",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "आंख लाल होना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "डोळा लाल होणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "रक्तनेत्रता",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Runny nose",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "नाक बहना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "नाक वाहणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "नासास्रावः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Seizure",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "दौरा",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "आकडी",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "अपस्मारवेगः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Shortness of breath",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "सांस लेने में तकलीफ",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "श्वास घेण्यास त्रास",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Sore throat",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "गले में दर्द",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "घशात दुखणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "कण्ठशूलः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Swelling",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "सूजन",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "सूज",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "शोथः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Sweating",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "पसीना आना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "घाम येणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "स्वेदः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Tinnitus",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "कान में घंटी बजना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "कानात आवाज येणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "कर्णनादः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Trouble sleeping",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "नींद आने में कठिनाई",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "झोप येण्यात अडचण",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "निद्राकष्टः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Vomiting",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "उल्टी",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "उलटी",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "छर्दिः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Weakness",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "कमजोरी",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "अशक्तपणा",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "दौर्बल्यम्",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Weight loss",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "वजन घटना",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "वजन कमी होणे",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "भारह्रासः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Wheezing",
+    "category": "Common",
+    "sub_category": "english"
+  },
+  {
+    "name": "सांस में घरघराहट",
+    "category": "Common",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "श्वास घेताना घरघर",
+    "category": "Common",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "श्वासे घर्घरध्वनिः",
+    "category": "Common",
+    "sub_category": "sanskrit"
+  },
+  {
+    "name": "Redness",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "लालिमा",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "लालसरपणा",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Localized warmth",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "स्थानीय गर्माहट",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "स्थानिक उष्णता",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Sharp pain",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "तेज दर्द",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "तीव्र वेदना",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Burning sensation",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "जलन",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "जळजळ",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Pricking pain",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "चुभन वाला दर्द",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "टोचणारी वेदना",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Throbbing sensation",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "धड़कन जैसी संवेदना",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "ठणकणारी संवेदना",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Goosebumps",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "रोंगटे खड़े होना",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "अंगावर काटा येणे",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Stiffness",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "अकड़न",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "ताठरपणा",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Indigestion",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "अपच",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "अपचन",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Acid reflux and heartburn",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "अम्ल प्रतिवाह और सीने में जलन",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "आम्ल प्रतिवाह आणि छातीत जळजळ",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Abdominal bloating",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "पेट फूलना",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पोट फुगणे",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Fever with chills and tremors",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "ठंड और कंपकंपी के साथ बुखार",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "थंडी वाजून व कंपासह ताप",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Fever with burning and thirst",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "जलन और प्यास के साथ बुखार",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "जळजळ व तहानेसह ताप",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Fever with heaviness and nausea",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "भारीपन और मतली के साथ बुखार",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "जडपणा व मळमळीसह ताप",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Bleeding from upper and lower tracts",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "ऊपरी और निचले मार्ग से रक्तस्राव",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "वरच्या व खालच्या मार्गातून रक्तस्राव",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Thin or frothy blood appearance",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "पतला या झागदार रक्त",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पतळे किंवा फेसाळ रक्त",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Dark or smoky blood appearance",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "गहरा या धुएँ जैसा रक्त",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "गडद किंवा धुरकट रक्त",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Thick or pale blood appearance",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "गाढ़ा या फीका रक्त",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "घट्ट किंवा फिकट रक्त",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Cracked nails",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "नाखून फटना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "नखे फुटणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Cracked soles",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "तलवों में दरार",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "तळपायांना भेगा",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Foot pain",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "पैर में दर्द",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पायात वेदना",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Foot drop",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "पैर लटकना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पाय लोंबणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Numbness in feet",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "पैरों में सुन्नपन",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पाय सुन्न होणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Ankle pain",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "टखने में दर्द",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "घोट्याला वेदना",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Ankle stiffness",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "टखने में अकड़न",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "घोटा आखडणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Calf muscle cramps",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "पिंडली में ऐंठन",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पोटरीत गोळा येणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Sciatica",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "साइटिका",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "सायटिका",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Knee pain",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "घुटने में दर्द",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "गुडघेदुखी",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Knee joint instability",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "घुटने के जोड़ में अस्थिरता",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "गुडघ्याच्या सांध्यात अस्थिरता",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Thigh stiffness",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "जांघ में अकड़न",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "मांडी ताठर होणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Thigh weakness",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "जांघ में कमजोरी",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "मांडी अशक्त होणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Paraplegia",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "पैरों का पक्षाघात",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पायांचा पक्षाघात",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Rectal prolapse",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "मलाशय का बाहर आना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "गुदाशय बाहेर येणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Anal pain",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "गुदा में दर्द",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "गुदद्वारात वेदना",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Testicular pain",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "अंडकोष में दर्द",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "अंडकोषात वेदना",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Penile stiffness",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "लिंग में अकड़न",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "शिश्नात ताठरता",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Groin strain",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "जांघ की जड़ में खिंचाव",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "जांघेच्या मुळाशी ताण",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Pelvic pain",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "श्रोणि में दर्द",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "श्रोणीत वेदना",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Upward movement of abdominal gas",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "पेट की गैस ऊपर चढ़ना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पोटातील वायू वर येणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Limping",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "लंगड़ाना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "लंगडणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Hunched back",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "पीठ का झुकना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पाठ वाकडी होणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Short stature",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "कम कद",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "कमी उंची",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Sacral stiffness",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "कमर के निचले हिस्से में अकड़न",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "त्रिकास्थी भागात ताठरपणा",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Back stiffness",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "पीठ में अकड़न",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पाठीचा कडकपणा",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Side pain",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "पार्श्व में दर्द",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "कुशीतील वेदना",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Abdominal cramps",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "पेट में मरोड़",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पोटात मुरडा",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Discomfort in the heart region",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "हृदय क्षेत्र में असहजता",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "हृदयाच्या भागात अस्वस्थता",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Chest discomfort",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "छाती में असहजता",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "छातीत अस्वस्थता",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Chest tightness",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "सीने में जकड़न",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "छातीत घट्टपणा",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Pricking chest pain",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "सीने में चुभन",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "छातीत टोचणारी वेदना",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Arm muscle wasting",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "बांह की मांसपेशियों का क्षय",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "हाताच्या स्नायूंचा क्षय",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Neck stiffness",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "गर्दन में अकड़न",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "मान आखडणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Neck muscle spasm",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "गर्दन की मांसपेशियों में ऐंठन",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "मानेच्या स्नायूंना गोळा येणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Jaw pain",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "जबड़े में दर्द",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "जबड्यात वेदना",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Cracked lips",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "होंठ फटना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "ओठ फुटणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "डोळ्यांत वेदना",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Tooth pain",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "दांत में दर्द",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "दातदुखी",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Loose teeth",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "दांत हिलना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "दात हलणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Loss of speech",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "बोलने में असमर्थता",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "बोलता न येणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Stammering",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "हकलाना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "तोतरे बोलणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Astringent taste",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "कषाय स्वाद",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "कषाय चव",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "सूंघने की क्षमता कम होना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "कानदुखी",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "कान में आवाज सुनाई देना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "Hearing difficulty",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "सुनने में कठिनाई",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "ऐकण्यात अडचण",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "सुनने की क्षमता कम होना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "Eyelid stiffness",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "पलकों में अकड़न",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पापण्यांत ताठरपणा",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Inward-turning eyelid",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "पलकों का अंदर मुड़ना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "पापणी आत वळणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Vision impairment",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "दृष्टि में कमी",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "दृष्टी कमी होणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Squint",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "भेंगापन",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "तिरळेपणा",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Eyebrow twitch",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "भौंह का फड़कना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "भुवई फडफडणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Temple pain",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "कनपटी में दर्द",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "कानशिलेत वेदना",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Forehead pain",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "माथे में दर्द",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "कपाळदुखी",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Cracked scalp",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "खोपड़ी की त्वचा फटना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "टाळूची त्वचा फुटणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Facial paralysis",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "चेहरे का पक्षाघात",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "चेहऱ्याचा पक्षाघात",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Monoplegia",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "एक अंग का पक्षाघात",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "एका अंगाचा पक्षाघात",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Quadriplegia",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "चारों अंगों का पक्षाघात",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "चारही अंगांचा पक्षाघात",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Hemiplegia",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "शरीर के एक तरफ का पक्षाघात",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "शरीराच्या एका बाजूचा पक्षाघात",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Clonic convulsions",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "झटकेदार दौरे",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "आक्षेपाचे झटके",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Tonic convulsions",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "अकड़न वाले दौरे",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "ताठर झटके",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Darkening before the eyes",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "आंखों के आगे अंधेरा छाना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "डोळ्यांसमोर अंधारी येणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Tremor",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "कंपकंपी",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "थरथर",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Yawning",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "जम्हाई आना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "जांभई येणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Hiccups",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "हिचकी",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "उचकी",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Delirium",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "प्रलाप",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "बडबड",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Skin dryness",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "त्वचा का रूखापन",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "त्वचेचा कोरडेपणा",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Skin coarseness",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "त्वचा का खुरदरापन",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "त्वचेचा खरखरीतपणा",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Dark reddish appearance",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "काला-लाल रंग दिखाई देना",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "काळसर-लाल दिसणे",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Insomnia",
+    "category": "Vata nanatmaja",
+    "sub_category": "english"
+  },
+  {
+    "name": "अनिद्रा",
+    "category": "Vata nanatmaja",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "निद्रानाश",
+    "category": "Vata nanatmaja",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Early satiety",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "जल्दी पेट भरना",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "लवकर पोट भरणे",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Drowsiness",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "उनींदापन",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "गुंगी",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Excessive sleepiness",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "अत्यधिक नींद",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "जास्त झोप येणे",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Damp, heavy sensation",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "गीलेपन जैसा भारीपन",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "ओलसरपणासह जडपणा",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Heaviness of the body",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "शरीर में भारीपन",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "अंगात जडपणा",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Lethargy",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "सुस्ती",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "आळस",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Sweet taste in the mouth",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "मुंह में मीठा स्वाद",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "तोंडात गोड चव",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Excessive salivation",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "अधिक लार आना",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "जास्त लाळ सुटणे",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Excess mucus or phlegm",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "अधिक बलगम निकलना",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "जास्त कफ पडणे",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Increased stool output",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "मल की मात्रा बढ़ना",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "मलाचे प्रमाण वाढणे",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Mild fever and weakness",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "हल्का बुखार और कमजोरी",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "सौम्य ताप व अशक्तपणा",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Coating sensation in the chest",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "हृदय क्षेत्र पर परत जैसा अनुभव",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "छातीच्या भागावर आवरण असल्याची भावना",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Coating or blockage sensation in the throat",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "गले में परत या रुकावट जैसा अनुभव",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "घशात आवरण किंवा अडथळा जाणवणे",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Arterial stiffness",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "धमनियों में कठोरता",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "धमन्यांमध्ये कडकपणा",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Goiter or neck swelling",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "घेंघा या गर्दन में सूजन",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "गलगंड किंवा मानेत सूज",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Severe obesity",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "अत्यधिक मोटापा",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "अतिस्थूलता",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Weak digestion",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "मंद पाचन",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "मंद पचन",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Hives",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "पित्ती",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "अंगावर पित्ताच्या गांधी",
+    "category": "Lakshana",
+    "sub_category": "marathi"
+  },
+  {
+    "name": "Pallor",
+    "category": "Lakshana",
+    "sub_category": "english"
+  },
+  {
+    "name": "त्वचा का फीका पड़ना",
+    "category": "Lakshana",
+    "sub_category": "hindi"
+  },
+  {
+    "name": "त्वचा फिकट दिसणे",
+    "category": "Lakshana",
+    "sub_category": "marathi"
   }
 ]
