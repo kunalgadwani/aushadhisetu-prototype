@@ -2,6 +2,7 @@ let allPatients = [];
 let editingPatientId = null;
 const diseasePickerLanguages = ["english", "hindi", "marathi", "sanskrit"];
 let diseaseCatalogue = [];
+let englishDiseaseNames = new Map();
 const diseasePickers = [];
 const addPanel = document.getElementById("addPanel");
 const patientForm = document.getElementById("patientForm");
@@ -33,9 +34,23 @@ async function loadDiseaseCatalogue() {
   diseaseCatalogue = data.filter(entry =>
     entry &&
     typeof entry.name === "string" &&
+    Number.isInteger(entry.index) &&
+    entry.index >= 1 &&
+    entry.index <= 60 &&
     diseasePickerLanguages.includes(entry.sub_category)
   );
-  if (!diseaseCatalogue.length) throw new Error("No usable disease options were found.");
+  if (diseaseCatalogue.length !== 240) throw new Error("Disease options must include 60 indexed diseases in each language.");
+  for (const language of diseasePickerLanguages) {
+    const languageEntries = diseaseCatalogue.filter(entry => entry.sub_category === language);
+    if (languageEntries.length !== 60 || new Set(languageEntries.map(entry => entry.index)).size !== 60) {
+      throw new Error(`${language} disease options must have unique indexes from 1 to 60.`);
+    }
+  }
+  englishDiseaseNames = new Map(
+    diseaseCatalogue
+      .filter(entry => entry.sub_category === "english")
+      .map(entry => [entry.index, entry.name])
+  );
   initializeDiseasePickers();
 }
 
@@ -56,6 +71,7 @@ function initializeDiseasePickers() {
         !control.languageTabs || !control.options) {
       throw new Error(`The ${fieldName} disease selector is incomplete.`);
     }
+    control.search.placeholder = "Search English disease names…";
 
     control.languageTabs.innerHTML = diseasePickerLanguages.map(language => `
       <button type="button" class="catalog-category${language === control.activeLanguage ? " active" : ""}"
@@ -67,6 +83,10 @@ function initializeDiseasePickers() {
       const tab = event.target.closest("[data-language]");
       if (!tab) return;
       control.activeLanguage = tab.dataset.language;
+      const languageLabel = control.activeLanguage[0].toUpperCase() + control.activeLanguage.slice(1);
+      control.search.placeholder = control.activeLanguage === "english"
+        ? "Search English disease names…"
+        : `Search English or ${languageLabel} disease names…`;
       control.languageTabs.querySelectorAll("[data-language]").forEach(button => {
         const isActive = button === tab;
         button.classList.toggle("active", isActive);
@@ -89,7 +109,9 @@ function initializeDiseasePickers() {
       const option = event.target.closest("[data-disease]");
       if (!option) return;
       control.field.value = option.dataset.disease;
-      control.toggle.textContent = option.dataset.disease || "Select disease";
+      control.toggle.textContent = option.dataset.disease
+        ? `#${option.dataset.index} · ${option.dataset.disease}`
+        : "Select disease";
       control.search.value = "";
       control.panel.classList.add("hidden");
       control.toggle.setAttribute("aria-expanded", "false");
@@ -112,7 +134,11 @@ function renderDiseaseOptions(control) {
   const query = control.search.value.trim().toLocaleLowerCase();
   const matchingDiseases = diseaseCatalogue.filter(entry =>
     entry.sub_category === control.activeLanguage &&
-    entry.name.toLocaleLowerCase().includes(query)
+    (
+      entry.name.toLocaleLowerCase().includes(query) ||
+      englishDiseaseNames.get(entry.index).toLocaleLowerCase().includes(query) ||
+      String(entry.index) === query
+    )
   );
   control.options.replaceChildren();
   if (control.field.value) {
@@ -137,7 +163,8 @@ function renderDiseaseOptions(control) {
     option.className = "disease-picker-option";
     option.setAttribute("role", "option");
     option.dataset.disease = entry.name;
-    option.textContent = entry.name;
+    option.dataset.index = entry.index;
+    option.textContent = `#${entry.index} · ${entry.name}`;
     control.options.appendChild(option);
   });
 }
@@ -153,7 +180,8 @@ function setDiseasePickerValue(fieldName, value) {
   const control = diseasePickers.find(picker => picker.fieldName === fieldName);
   if (!control) return;
   control.field.value = value || "";
-  control.toggle.textContent = value || "Select disease";
+  const entry = diseaseCatalogue.find(item => item.name === value);
+  control.toggle.textContent = entry ? `#${entry.index} · ${value}` : value || "Select disease";
 }
 
 function resetDiseasePickers() {

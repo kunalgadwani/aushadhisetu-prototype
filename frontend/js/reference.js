@@ -13,6 +13,7 @@ const catalogCategories = document.getElementById("catalogCategories");
 let entries = [];
 let columns = [];
 let activeSubcategory = "english";
+let englishDiseaseNames = new Map();
 
 if (requireLogin()) initCatalogue();
 
@@ -41,6 +42,13 @@ async function initCatalogue() {
     } else {
       entries = data;
     }
+    if (catalogue.file === "diseases") {
+      englishDiseaseNames = new Map(
+        entries
+          .filter(entry => entry.sub_category === "english")
+          .map(entry => [entry.index, entry.name])
+      );
+    }
     const usesLanguageTabs = languageCatalogues.includes(catalogue.file);
     const usesMedicineCategoryTabs = catalogue.file === "medicines";
     if (usesLanguageTabs || usesMedicineCategoryTabs) {
@@ -58,7 +66,7 @@ async function initCatalogue() {
         }
         catalogNote.classList.remove("hidden");
       }
-      columns = ["name"];
+      columns = catalogue.file === "diseases" ? ["index", "name"] : ["name"];
       document.getElementById("catalogSearch").placeholder = `Search ${catalogue.file}…`;
       activeSubcategory = tabCategories.includes(activeSubcategory)
         ? activeSubcategory
@@ -120,13 +128,16 @@ function renderCatalogue() {
   const filtered = categoryEntries.filter(entry => columns
     .map(key => displayValue(entry[key]))
     .join(" ")
+    .concat(catalogue.file === "diseases"
+      ? ` ${englishDiseaseNames.get(entry.index) || ""}`
+      : "")
     .toLowerCase()
     .includes(query));
 
   document.getElementById("catalogSubtitle").textContent =
     `${filtered.length} of ${categoryEntries.length} ${catalogue.title.toLowerCase()}${languageCatalogues.includes(catalogue.file) || catalogue.file === "medicines" ? ` · ${activeSubcategory}` : ""}`;
   document.getElementById("catalogHeaders").innerHTML =
-    `<tr>${columns.map(column => `<th>${escapeHTML(column === "name" && (languageCatalogues.includes(catalogue.file) || catalogue.file === "medicines") ? (catalogue.file === "diseases" ? "Disease" : catalogue.file === "symptoms" ? "Symptom" : "Medicine") : column.replace(/([A-Z])/g, " $1"))}</th>`).join("")}</tr>`;
+    `<tr>${columns.map(column => `<th>${escapeHTML(column === "index" ? "Index" : column === "name" && (languageCatalogues.includes(catalogue.file) || catalogue.file === "medicines") ? (catalogue.file === "diseases" ? "Disease" : catalogue.file === "symptoms" ? "Symptom" : "Medicine") : column.replace(/([A-Z])/g, " $1"))}</th>`).join("")}</tr>`;
   catalogRows.innerHTML = filtered.length
     ? filtered.map(entry => `<tr>${columns.map(column => `<td>${escapeHTML(displayValue(entry[column]))}</td>`).join("")}</tr>`).join("")
     : `<tr><td colspan="${columns.length || 1}" class="empty">No matching ${escapeHTML(catalogue.title.toLowerCase())} found.</td></tr>`;

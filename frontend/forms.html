@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forms — AushadhiSetu</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="side-brand" href="/dashboard.html"><span class="brand-mark small">A<span>S</span></span><span>AushadhiSetu<small>CLINIC PORTAL</small></span></a>
+      <nav>
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav-link" href="/dashboard.html">▦ <span>Dashboard</span></a>
+        <a class="nav-link" href="/patients.html">♙ <span>Patients</span></a>
+        <a class="nav-link" href="/prescriptions.html">▤ <span>Prescriptions</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-doctor"><div class="avatar" id="sideAvatar">D</div><div><strong id="sideName">Doctor</strong><small id="sideClinic">Clinic</small></div></div>
+        <button class="logout" data-logout>↪ Sign out</button>
+      </div>
+    </aside>
+    <main class="main-content forms-page">
+      <header class="topbar">
+        <div><p class="eyebrow">CLINIC DOCUMENTS</p><h1>Forms</h1></div>
+      </header>
+      <div id="formsAlert" class="alert hidden"></div>
+      <section class="panel clinic-profile-panel">
+        <div class="panel-head"><div><h3>Clinic form header</h3><p class="muted">Saved clinic and doctor details appear automatically on every form.</p></div></div>
+        <form id="clinicProfileForm" class="form-grid">
+          <label>Clinic / hospital name *<input name="clinicName" maxlength="120" required></label>
+          <label>Registration number<input name="registrationNumber" maxlength="60" placeholder="Optional"></label>
+          <label class="span-2">Clinic address *<textarea name="clinicAddress" rows="2" maxlength="500" required></textarea></label>
+          <label>Clinic hours<input name="clinicHours" maxlength="100" placeholder="Optional"></label>
+          <div class="clinic-profile-meta"><strong id="profileDoctorName"></strong><span id="profileDoctorDetails"></span></div>
+          <button class="btn primary span-2" type="submit">Save clinic header</button>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="panel-head forms-select-head">
+          <div><h3>Choose a form</h3><p class="muted">Each form combines Marathi, Hindi, and English text, in that order.</p></div>
+          <button class="btn primary" id="printForm" type="button">Print form</button>
+        </div>
+        <div class="form-type-list" role="tablist" aria-label="Form type">
+          <button type="button" class="form-type-button active" role="tab" aria-selected="true" data-form-type="consent">Consent form</button>
+          <button type="button" class="form-type-button" role="tab" aria-selected="false" data-form-type="fitness">Medical certificate of fitness</button>
+          <button type="button" class="form-type-button" role="tab" aria-selected="false" data-form-type="sickness">Medical certificate of sickness</button>
+        </div>
+        <div class="forms-workspace">
+          <form id="formDetails" class="form-details-panel" novalidate>
+            <label>Fill from patient record (optional)
+              <select id="patientSelect">
+                <option value="">Enter details manually</option>
+              </select>
+            </label>
+            <label data-show-for="consent fitness sickness">Patient name *<input name="patientName" data-field="patientName" required maxlength="100"></label>
+            <div class="form-detail-row">
+              <label data-show-for="fitness sickness">Age *<input name="age" data-field="age" type="number" min="0" max="120" step="1"></label>
+              <label data-show-for="fitness sickness">Gender *<select name="gender" data-field="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+            </div>
+            <label data-show-for="fitness sickness">Patient address *<textarea name="address" data-field="address" rows="2" maxlength="500"></textarea></label>
+            <label data-show-for="fitness sickness">Parent / spouse name<input name="parentName" data-field="parentName" maxlength="100" placeholder="Son / wife / daughter of"></label>
+            <div class="form-detail-row">
+              <label data-show-for="fitness sickness">Caste<input name="caste" data-field="caste" maxlength="100"></label>
+              <label data-show-for="fitness sickness">Occupation<input name="occupation" data-field="occupation" maxlength="100"></label>
+            </div>
+            <label data-show-for="fitness sickness">Resident of<input name="residence" data-field="residence" maxlength="200"></label>
+            <label data-show-for="fitness">Recovered from *<input name="recoveredFrom" data-field="recoveredFrom" maxlength="200" placeholder="e.g. fever"></label>
+            <label data-show-for="sickness">Suffering from *<input name="disease" data-field="disease" maxlength="200"></label>
+            <label data-show-for="sickness">Advice given<input name="advice" data-field="advice" maxlength="300"></label>
+            <div class="form-detail-row" data-show-for="sickness">
+              <label>Absence days *<input name="absenceDays" data-field="absenceDays" type="number" min="1" max="365" step="1"></label>
+              <span></span>
+            </div>
+            <div class="form-detail-row" data-show-for="sickness">
+              <label>Leave from *<input name="leaveFrom" data-field="leaveFrom" type="date"></label>
+              <label>Leave to *<input name="leaveTo" data-field="leaveTo" type="date"></label>
+            </div>
+            <div class="form-identification-marks" data-show-for="fitness sickness">
+              <div class="form-identification-heading">
+                <strong>Identification marks</strong>
+                <button class="form-add-mark" id="addIdentificationMark" type="button" aria-label="Add identification mark" title="Add identification mark"><span aria-hidden="true">+</span></button>
+              </div>
+              <div class="form-identification-mark-list" id="identificationMarkInputs">
+                <label>Identification mark 1<input name="identification1" data-field="identification1" data-identification-mark maxlength="160"></label>
+                <label>Identification mark 2<input name="identification2" data-field="identification2" data-identification-mark maxlength="160"></label>
+              </div>
+            </div>
+            <div class="form-detail-row">
+              <label data-show-for="consent">Witness name<input name="witnessName" data-field="witnessName" maxlength="100"></label>
+              <label data-show-for="fitness sickness">Place<input name="place" data-field="place" maxlength="100"></label>
+              <label>Date<input name="date" data-field="date" type="date" required></label>
+            </div>
+          </form>
+          <div class="forms-preview-wrap">
+            <div id="printPages" class="forms-print-pages" aria-label="Printable form previews"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/forms.js"></script>
+</body>
+</html>

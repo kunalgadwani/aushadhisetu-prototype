@@ -8,7 +8,9 @@ async function requireAuth(req, res, next) {
     if (!token) return res.status(401).json({ message: "Please log in to continue." });
 
     const payload = jwt.verify(token, process.env.JWT_SECRET);
-    const doctor = await Doctor.findById(payload.doctorId).select("_id name email clinicId clinicName");
+    const doctor = await Doctor.findById(payload.doctorId).select(
+      "_id name email mobile qualification specialization clinicId clinicName clinicAddress clinicHours registrationNumber"
+    );
     if (!doctor) return res.status(401).json({ message: "Account not found. Please log in again." });
 
     req.doctor = doctor;

@@ -19,6 +19,8 @@ This project is separate from the existing Next.js + Firebase application. It do
 6. Prescription creation with multiple medicines
 7. Clinic-scoped API queries: the clinic ID is taken from the authenticated doctor on the server, not trusted from the browser
 8. Searchable reference catalogues for medicines, symptoms and tests
+9. Printable consent, medical fitness and medical sickness forms combining Marathi, Hindi and English text in that order, with saved clinic and doctor details in the header and add-on-demand identification marks on certificates
+10. Doctor profile management from the sidebar, including account and clinic-record deletion
 
 ## Requirements
 
@@ -47,6 +49,8 @@ This project is separate from the existing Next.js + Firebase application. It do
 7. Open `http://localhost:5000` in your browser.
 8. Register a doctor account, then add patients and prescriptions.
 
+Clinic address, clinic hours and medical registration number can be added during registration or updated from the Forms page before printing clinic documents.
+
 ## Example MongoDB settings
 
 Local MongoDB:
@@ -69,6 +73,10 @@ Use your actual Atlas database user and cluster host. Do not commit `.env` or sh
 |---|---|---|
 | POST | `/api/auth/register` | Register doctor and create clinic |
 | POST | `/api/auth/login` | Doctor login |
+| GET | `/api/auth/profile` | Get the authenticated doctor's profile |
+| PUT | `/api/auth/profile` | Update the authenticated doctor's profile |
+| DELETE | `/api/auth/account` | Delete the doctor's account and all clinic patients and prescriptions |
+| PUT | `/api/auth/clinic-profile` | Update the clinic details printed on forms |
 | GET | `/api/dashboard/summary` | Dashboard counts and recent patients |
 | GET | `/api/patients` | List this clinic's patients |
 | POST | `/api/patients` | Add a patient to this clinic |
@@ -106,12 +114,16 @@ aushadhisetu-prototype/
 ├── frontend/
 │   ├── css/
 │   ├── js/
+│   │   ├── forms.js
+│   │   └── profile.js
 │   ├── index.html
 │   ├── register.html
 │   ├── dashboard.html
+│   ├── profile.html
 │   ├── patients.html
 │   ├── prescriptions.html
-│   └── reference.html
+│   ├── reference.html
+│   └── forms.html
 ├── .env.example
 ├── .gitignore
 └── package.json

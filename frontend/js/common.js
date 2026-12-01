@@ -12,12 +12,14 @@ function logout() {
   localStorage.removeItem("as_doctor");
   window.location.href = "/";
 }
-function requireLogin() {
-  if (!token()) { window.location.href = "/"; return false; }
-  const doctor = savedDoctor();
+function updateSidebarDoctor(doctor) {
   document.querySelectorAll("#sideName").forEach(el => el.textContent = doctor?.name || "Doctor");
   document.querySelectorAll("#sideClinic").forEach(el => el.textContent = doctor?.clinicId || "Clinic");
   document.querySelectorAll("#sideAvatar").forEach(el => el.textContent = (doctor?.name || "D").charAt(0).toUpperCase());
+}
+function requireLogin() {
+  if (!token()) { window.location.href = "/"; return false; }
+  updateSidebarDoctor(savedDoctor());
   return true;
 }
 async function api(path, options = {}) {
@@ -47,7 +49,20 @@ const referenceLinks = [
   { label: "Symptoms", dataset: "symptoms", icon: "⌕" },
   { label: "Tests", dataset: "tests", icon: "▣" }
 ];
+document.querySelectorAll(".side-doctor").forEach(profile => {
+  const link = document.createElement("a");
+  link.className = `${profile.className} side-doctor-link`;
+  link.href = "/profile.html";
+  link.setAttribute("aria-label", "View and edit doctor profile");
+  link.innerHTML = profile.innerHTML;
+  profile.replaceWith(link);
+});
 document.querySelectorAll(".sidebar nav").forEach(nav => {
+  const formsLink = document.createElement("a");
+  formsLink.className = `nav-link${location.pathname === "/forms.html" ? " active" : ""}`;
+  formsLink.href = "/forms.html";
+  formsLink.innerHTML = '▧ <span>Forms</span>';
+  nav.appendChild(formsLink);
   referenceLinks.forEach(({ label, dataset, icon }) => {
     const link = document.createElement("a");
     link.className = "nav-link";

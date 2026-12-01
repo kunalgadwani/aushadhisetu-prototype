@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor profile — AushadhiSetu</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="side-brand" href="/dashboard.html"><span class="brand-mark small">A<span>S</span></span><span>AushadhiSetu<small>CLINIC PORTAL</small></span></a>
+      <nav>
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav-link" href="/dashboard.html">▦ <span>Dashboard</span></a>
+        <a class="nav-link" href="/patients.html">♙ <span>Patients</span></a>
+        <a class="nav-link" href="/prescriptions.html">▤ <span>Prescriptions</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-doctor"><div class="avatar" id="sideAvatar">D</div><div><strong id="sideName">Doctor</strong><small id="sideClinic">Clinic</small></div></div>
+        <button class="logout" data-logout>↪ Sign out</button>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">ACCOUNT SETTINGS</p><h1>Doctor profile</h1></div>
+      </header>
+      <div id="profileAlert" class="alert hidden" role="status" aria-live="polite"></div>
+      <section class="panel">
+        <div class="panel-head">
+          <div><h3>Your details</h3><p class="muted">Update the doctor and clinic information used throughout the portal.</p></div>
+          <p class="profile-clinic-id">Clinic ID <strong id="profileClinicId">—</strong></p>
+        </div>
+        <form id="profileForm" class="form-grid">
+          <label>Doctor name *<input name="name" required maxlength="100"></label>
+          <label>Email address *<input name="email" type="email" required maxlength="254"></label>
+          <label>Mobile number *<input name="mobile" required maxlength="40"></label>
+          <label>Qualification<input name="qualification" maxlength="160"></label>
+          <label>Specialization<input name="specialization" maxlength="160"></label>
+          <label>Clinic / hospital name *<input name="clinicName" required maxlength="120"></label>
+          <label class="span-2">Clinic address *<textarea name="clinicAddress" rows="2" required maxlength="500"></textarea></label>
+          <label>Clinic hours<input name="clinicHours" maxlength="100"></label>
+          <label>Medical registration number<input name="registrationNumber" maxlength="60"></label>
+          <button class="btn primary span-2" type="submit">Save profile</button>
+        </form>
+      </section>
+      <section class="panel danger-zone">
+        <div class="panel-head">
+          <div>
+            <h3>Delete account and clinic records</h3>
+            <p class="muted">This permanently deletes your doctor account, all clinic patients, and all prescriptions. This cannot be undone.</p>
+          </div>
+        </div>
+        <form id="deleteAccountForm" class="form-grid">
+          <label>Current password *<input name="password" type="password" autocomplete="current-password" required></label>
+          <label>Type DELETE to confirm *<input name="confirmation" required autocomplete="off"></label>
+          <button class="btn danger-button span-2" type="submit">Permanently delete account and clinic data</button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="/js/common.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

@@ -24,3 +24,63 @@
 @media(max-width:900px){.patient-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.patient-profile-panel{padding:18px}.patient-info-grid,.patient-visit-summary{grid-template-columns:1fr}.patient-info-wide{grid-column:auto}.patient-visit-head{flex-direction:column}.patient-visit-medicines li{flex-direction:column;gap:4px}.patient-visit-medicines li small{text-align:left}.patient-actions{gap:4px}.patient-view-action{padding:5px 7px;font-size:10px}}
 .catalog-categories{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px;padding:4px;border-radius:10px;background:#f4f8f5;width:max-content;max-width:100%}.catalog-category{border:0;border-radius:7px;padding:8px 13px;background:transparent;color:var(--muted);font-size:11px;font-weight:700}.catalog-category.active{background:#fff;color:var(--green);box-shadow:0 2px 7px rgba(28,57,42,.08)}.catalog-note{margin:0 0 14px;font-size:11px}
+.clinic-profile-panel .form-grid{align-items:end}.clinic-profile-meta{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:0 4px 17px;color:var(--ink);font-size:11px}.clinic-profile-meta span{margin-top:4px;color:var(--muted);font-size:10px}.forms-select-head{align-items:flex-start}.forms-select-head .btn{flex:none}.form-type-list{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}.form-type-button{padding:9px 13px;border:1px solid #e1e9e3;border-radius:8px;background:#fff;color:var(--muted);font-size:11px;font-weight:700}.form-type-button.active{border-color:#b7d2bd;background:var(--pale);color:var(--green)}.forms-workspace{display:grid;grid-template-columns:minmax(230px,310px) minmax(0,1fr);align-items:start;gap:18px}.form-details-panel{display:grid;gap:0;max-height:850px;overflow-y:auto;padding-right:4px}.form-details-panel label{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;font-size:11px;font-weight:600}.form-details-panel input,.form-details-panel select,.form-details-panel textarea{width:100%;min-width:0;padding:9px 10px;border:1px solid #dfe7e1;border-radius:8px;background:#fff;color:var(--ink);font-size:12px}.form-detail-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.forms-preview-wrap{min-width:0;overflow:auto;padding:12px;border:1px solid #e6ece7;border-radius:12px;background:#f1f4f1}.forms-print-paper{width:100%;min-height:560px;aspect-ratio:297/210;overflow:hidden;padding:4.5% 6%;background:#fff;color:#161616;box-shadow:0 3px 14px #1d402b13;font-family:Arial,sans-serif;font-size:clamp(8px,1vw,12px);line-height:1.35}.form-clinic-header{display:grid;grid-template-columns:58px 1fr 58px;align-items:center;min-height:50px}.form-clinic-logo{display:grid;width:48px;height:42px;place-items:center;border:1px solid #b8c2bc;color:#277653;font:700 14px Manrope,sans-serif}.form-clinic-identity{text-align:center}.form-clinic-identity h1{margin:0 0 3px;color:#111;font:800 clamp(12px,1.45vw,18px) Manrope,sans-serif;letter-spacing:0;text-transform:uppercase}.form-clinic-identity p{margin:0;font-size:clamp(7px,.9vw,10px);line-height:1.25}.form-doctor-row{display:flex;justify-content:space-between;gap:12px;margin:12px 0 2px;font-size:clamp(8px,.95vw,11px)}.form-qualification{margin:0;font-size:clamp(8px,.95vw,11px)}.form-header-rule{height:0;margin:6px 0 10px;border:0;border-top:1px solid #aaa}.form-title{margin:10px 0 12px;text-align:center;font-size:clamp(11px,1.2vw,14px);font-weight:700;letter-spacing:0}.consent-copy,.certificate-copy{margin:8px 0;text-align:justify;line-height:1.45}.consent-date{margin:18px 0 12px}.form-signature-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;margin-top:18px}.form-signature-grid p{margin:0;line-height:1.7}.form-signature-grid span{display:inline-block;margin-top:5px}.certificate-patient-line{display:flex;justify-content:space-between;gap:15px;margin-top:12px}.certificate-address{margin:4px 0 10px}.certificate-copy{margin:8px 0}.identification-marks{margin-top:17px}.identification-marks p{margin:3px 0}.certificate-footer{display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:end;gap:18px;margin-top:18px}.patient-verification{width:110px;min-height:90px;padding:8px;border:1px solid #777;text-align:center;font-size:9px;line-height:1.4}.doctor-signature p{margin:3px 0;font-size:9px}.doctor-signature .signature-line{margin-top:15px}.certificate-stamp{align-self:end;min-height:60px;border-bottom:1px solid #999;font-size:9px}.form-details-panel [data-show-for].hidden{display:none!important}
+@media(max-width:1000px){.forms-workspace{grid-template-columns:minmax(210px,270px) minmax(0,1fr);gap:12px}.forms-preview-wrap{padding:7px}.forms-print-paper{min-height:470px;padding:4%}.form-clinic-header{grid-template-columns:40px 1fr 40px}.form-clinic-logo{width:35px;height:32px;font-size:11px}.certificate-footer{gap:9px}.patient-verification{width:90px;min-height:75px}}
+@media(max-width:760px){.forms-workspace{grid-template-columns:1fr}.form-details-panel{max-height:none;overflow:visible}.forms-print-paper{min-width:670px;min-height:475px;aspect-ratio:297/210;font-size:10px}.forms-preview-wrap{overflow:auto}.forms-select-head{flex-direction:row;align-items:center}}
+@media print{@page{size:A4 landscape;margin:0}.app-layout,.main-content,.panel,.forms-preview-wrap{display:block!important;position:static!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;max-width:none!important}.sidebar,.topbar,#formsAlert,.clinic-profile-panel,.forms-select-head,.form-type-list,.form-details-panel{display:none!important}body{background:#fff!important}.main-content{margin:0!important;padding:0!important}.forms-page>section.panel:last-child{display:block!important}.forms-workspace{display:block!important}.forms-preview-wrap{overflow:visible!important}.forms-print-paper{position:fixed;top:0;left:0;width:297mm;height:210mm;min-height:0;aspect-ratio:auto;overflow:hidden;padding:14mm 24mm;box-shadow:none;font-size:11pt;line-height:1.35}.form-clinic-header{grid-template-columns:60px 1fr 60px;min-height:50px}.form-clinic-logo{width:48px;height:42px;font-size:14px}.form-clinic-identity h1{font-size:18pt}.form-clinic-identity p{font-size:9pt}.form-doctor-row,.form-qualification{font-size:10pt}.form-title{font-size:13pt}.certificate-copy,.consent-copy{font-size:10pt}.form-signature-grid{font-size:10pt}.certificate-footer{margin-top:16px}.doctor-signature p{font-size:8pt}}
+@media(max-width:1100px){.forms-workspace{grid-template-columns:1fr}.form-details-panel{max-height:none;overflow:visible}.forms-print-paper{min-height:0}}
+@media(max-width:760px){.forms-print-paper{min-height:0}}
+.forms-print-paper{min-height:0}
+.forms-print-paper{font-size:clamp(8px,.75vw,10px)}.form-clinic-header{min-height:42px}.form-clinic-identity h1{font-size:clamp(12px,1.2vw,16px)}.form-clinic-identity p{font-size:clamp(7px,.65vw,9px)}.form-doctor-row{margin:7px 0 2px}.form-header-rule{margin:4px 0 7px}.form-title{margin:6px 0 8px}.consent-copy,.certificate-copy{margin:5px 0;line-height:1.3}.consent-date{margin:10px 0 7px}.form-signature-grid{margin-top:10px}.identification-marks{margin-top:10px}.certificate-footer{margin-top:11px}
+@media print{.forms-print-paper{font-size:11pt}.form-clinic-header{min-height:50px}.form-clinic-identity h1{font-size:18pt}.form-clinic-identity p{font-size:9pt}.form-title{font-size:13pt}.consent-copy,.certificate-copy{font-size:10pt}}
+@media screen{.forms-print-paper{padding:3.5% 6%;font-size:clamp(7px,.65vw,9px)}.form-clinic-header{min-height:38px}.form-doctor-row{margin:5px 0 1px}.form-header-rule{margin:3px 0 5px}.form-title{margin:4px 0 6px}.certificate-patient-line{margin-top:7px}.certificate-address{margin:3px 0 6px}.identification-marks{margin-top:6px}.identification-marks p{margin:1px 0}.certificate-footer{margin-top:6px}.patient-verification{min-height:70px;padding:5px;font-size:8px}.doctor-signature p{margin:1px 0;font-size:8px;line-height:1.15}.doctor-signature .signature-line{margin-top:8px}}
+.forms-print-pages{display:grid;gap:14px}.forms-print-paper[lang="mr"],.forms-print-paper[lang="hi"]{font-family:"Nirmala UI","Noto Sans Devanagari",Arial,sans-serif}.forms-print-paper[lang="mr"] .form-clinic-identity h1,.forms-print-paper[lang="hi"] .form-clinic-identity h1{font-family:"Nirmala UI","Noto Sans Devanagari",Arial,sans-serif}
+@media print{.forms-print-pages{display:block!important}.forms-print-paper{position:relative;top:auto;left:auto;width:297mm;height:210mm;margin:0;break-after:page;page-break-after:always}.forms-print-paper:last-child{break-after:auto;page-break-after:auto}}
+.form-language-section{padding:2px 0 5px;border-bottom:1px solid #e1e5e2}
+.form-language-section:last-of-type{border-bottom:0}
+.form-language-section .form-title{margin:3px 0 5px;font-size:clamp(9px,.9vw,12px)}
+.form-language-section .certificate-patient-line{margin-top:2px}
+.form-language-section .certificate-address{margin:2px 0 4px}
+.form-language-section .consent-copy,.form-language-section .certificate-copy{margin:3px 0;line-height:1.2}
+.form-language-section .consent-date{margin:5px 0}
+.form-language-section .form-signature-grid{margin-top:5px}
+.form-language-section .form-signature-grid p{line-height:1.35}
+.forms-print-paper[lang="mul"]{font-family:"Nirmala UI","Noto Sans Devanagari",Arial,sans-serif}
+@media screen{.forms-print-paper{height:auto;min-height:0;aspect-ratio:auto;overflow:visible}.form-language-section{margin:0 0 3px}}
+@media print{
+  .forms-print-paper[lang="mul"]{position:relative;top:auto;left:auto;width:297mm;height:210mm;min-height:0;aspect-ratio:auto;overflow:hidden;padding:7mm 13mm;font-size:8pt;line-height:1.15}
+  .form-clinic-header{grid-template-columns:42px 1fr 42px;min-height:34px}
+  .form-clinic-logo{width:34px;height:30px;font-size:10px}
+  .form-clinic-identity h1{font-size:14pt}
+  .form-clinic-identity p{font-size:7pt}
+  .form-doctor-row,.form-qualification{margin:3px 0 1px;font-size:7.5pt}
+  .form-header-rule{margin:3px 0 5px}
+  .form-language-section{padding:2px 0 3px;break-inside:avoid;page-break-inside:avoid}
+  .form-language-section .form-title{margin:2px 0 3px;font-size:9pt}
+  .form-language-section .consent-copy,.form-language-section .certificate-copy{margin:2px 0;line-height:1.12}
+  .form-language-section .consent-date{margin:3px 0}
+  .form-language-section .form-signature-grid{margin-top:3px}
+  .certificate-patient-line{margin-top:2px}
+  .certificate-address{margin:2px 0 3px}
+  .identification-marks{margin-top:4px}
+  .identification-marks p{margin:1px 0}
+  .certificate-footer{grid-template-columns:1.1fr 2fr .7fr;gap:8px;margin-top:5px;break-inside:avoid;page-break-inside:avoid}
+  .patient-verification{width:auto;min-height:50px;padding:4px;font-size:7pt;line-height:1.2}
+  .doctor-signature p{margin:1px 0;font-size:7pt;line-height:1.1}
+  .doctor-signature .signature-line{margin-top:5px}
+  .certificate-stamp{min-height:40px;font-size:7pt}
+}
+.side-doctor-link{color:var(--ink);border-radius:8px;transition:background .15s ease}
+.side-doctor-link:hover{background:#f4f8f5}
+.side-doctor-link:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.profile-clinic-id{margin:0;color:var(--muted);font-size:11px}
+.profile-clinic-id strong{display:block;margin-top:4px;color:var(--ink);font-size:13px}
+.danger-zone{border-color:#efd9d5}
+.danger-button{background:#a34536;color:#fff}
+.danger-button:hover{background:#873a2e}
+@media(max-width:620px){.sidebar-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.side-doctor-link{padding:7px;border-top:0}.logout{padding:8px}}
+.form-identification-marks{display:grid;gap:3px;margin-bottom:8px}
+.form-identification-heading{display:flex;align-items:center;justify-content:space-between;font-size:11px}
+.form-identification-mark-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.form-add-mark{display:grid;width:27px;height:27px;place-items:center;border:1px solid #b7d2bd;border-radius:7px;background:#fff;color:var(--green);font-size:20px;font-weight:600;line-height:1}
+.form-add-mark:hover{background:var(--pale)}

@@ -6,7 +6,10 @@ const doctorSchema = new mongoose.Schema({
   mobile: { type: String, required: true, trim: true },
   qualification: { type: String, default: "", trim: true },
   specialization: { type: String, default: "", trim: true },
-  clinicName: { type: String, required: true, trim: true },
+  clinicName: { type: String, required: true, trim: true, maxlength: 120 },
+  clinicAddress: { type: String, default: "", trim: true, maxlength: 500 },
+  clinicHours: { type: String, default: "", trim: true, maxlength: 100 },
+  registrationNumber: { type: String, default: "", trim: true, maxlength: 60 },
   clinicId: { type: String, required: true, unique: true, index: true },
   passwordHash: { type: String, required: true, select: false }
 }, { timestamps: true });

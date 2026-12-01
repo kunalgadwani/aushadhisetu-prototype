@@ -9,7 +9,10 @@
 <label class="span-2">Doctor name *<input name="name" required maxlength="100" placeholder="Dr. Your Name"></label>
 <label>Email address *<input name="email" type="email" required placeholder="doctor@example.com"></label>
 <label>Mobile number *<input name="mobile" required placeholder="Mobile number"></label>
-<label>Clinic / hospital name *<input name="clinicName" required placeholder="Clinic name"></label>
+<label>Clinic / hospital name *<input name="clinicName" maxlength="120" required placeholder="Clinic name"></label>
+<label class="span-2">Clinic address *<textarea name="clinicAddress" rows="2" maxlength="500" required placeholder="Street, city, state, PIN code"></textarea></label>
+<label>Clinic hours<input name="clinicHours" maxlength="100" placeholder="e.g. 10 AM–1 PM, 6 PM–9 PM"></label>
+<label>Medical registration number<input name="registrationNumber" maxlength="60" placeholder="Registration number"></label>
 <label>Qualification<input name="qualification" placeholder="BAMS, MD (Ayurveda)"></label>
 <label class="span-2">Specialization<input name="specialization" placeholder="e.g. Panchakarma"></label>
 <label class="span-2">Password *<input name="password" type="password" minlength="8" required placeholder="At least 8 characters"></label>
