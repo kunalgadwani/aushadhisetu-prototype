@@ -14,6 +14,8 @@ patientRows.addEventListener("click", handlePatientAction);
 if (requireLogin()) initPatients();
 
 async function initPatients() {
+  patientForm.elements.dateOfBirth.addEventListener("input", formatDateOfBirthInput);
+  patientForm.elements.gender.addEventListener("change", updateMenstrualHistoryField);
   try {
     await loadDiseaseCatalogue();
   } catch (error) {
@@ -206,9 +208,29 @@ function setPatientFormMode(editing) {
   patientForm.querySelector('button[type="submit"]').textContent = editing ? "Update patient" : "Save patient";
 }
 
+function formatDateOfBirthInput(event) {
+  const input = event.currentTarget;
+  const digits = input.value.replace(/\D/g, "").slice(0, 8);
+  let formatted = digits;
+  if (digits.length >= 2) {
+    formatted = `${digits.slice(0, 2)}/`;
+  }
+  if (digits.length >= 3) {
+    formatted += `${digits.slice(2, 4)}`;
+  }
+  if (digits.length >= 4) {
+    formatted += "/";
+  }
+  if (digits.length > 4) {
+    formatted += digits.slice(4);
+  }
+  input.value = formatted;
+}
+
 function openAddPatient() {
   editingPatientId = null;
   patientForm.reset();
+  updateMenstrualHistoryField();
   resetDiseasePickers();
   setPatientFormMode(false);
   addPanel.classList.remove("hidden");
@@ -218,8 +240,10 @@ function openEditPatient(patient) {
   editingPatientId = patient._id;
   patientForm.elements.name.value = patient.name || "";
   patientForm.elements.patientNumber.value = patient.patientNumber || "";
-  patientForm.elements.age.value = patient.age ?? "";
+  patientForm.elements.dateOfBirth.value = formatDateOfBirth(patient.dateOfBirth);
   patientForm.elements.gender.value = patient.gender || "";
+  patientForm.elements.menstrualObstetricalHistory.value = patient.menstrualObstetricalHistory || "";
+  updateMenstrualHistoryField();
   patientForm.elements.mobile.value = patient.mobile || "";
   patientForm.elements.address.value = patient.address || "";
   setDiseasePickerValue("pastHistoryDisease", patient.pastHistoryDisease);
@@ -235,9 +259,16 @@ function openEditPatient(patient) {
 function closePatientForm() {
   editingPatientId = null;
   patientForm.reset();
+  updateMenstrualHistoryField();
   resetDiseasePickers();
   setPatientFormMode(false);
   addPanel.classList.add("hidden");
+}
+
+function updateMenstrualHistoryField() {
+  const isFemale = patientForm.elements.gender.value === "Female";
+  document.getElementById("menstrualHistoryField").classList.toggle("hidden", !isFemale);
+  if (!isFemale) patientForm.elements.menstrualObstetricalHistory.value = "";
 }
 
 async function loadPatients() {
@@ -251,7 +282,7 @@ function renderPatients() {
   const query = document.getElementById("searchPatients").value.trim().toLowerCase();
   const rows = allPatients.filter(p => [p.name, p.patientNumber, p.mobile].join(" ").toLowerCase().includes(query));
   patientRows.innerHTML = rows.length ? rows.map(p => `
-    <tr><td><strong>${escapeHTML(p.name)}</strong></td><td>${escapeHTML(p.patientNumber)}</td><td>${p.age ?? "—"} / ${escapeHTML(p.gender || "—")}</td><td>${escapeHTML(p.mobile || "—")}</td><td>${formatDate(p.createdAt)}</td><td><div class="patient-actions"><a class="patient-view-action" href="/patient-details.html?id=${encodeURIComponent(p._id)}" aria-label="View ${escapeHTML(p.name)}">View</a><button type="button" class="logout" data-edit-patient="${escapeHTML(p._id)}" aria-label="Edit ${escapeHTML(p.name)}">Edit</button><button type="button" class="logout" data-delete-patient="${escapeHTML(p._id)}" aria-label="Delete ${escapeHTML(p.name)}">Delete</button></div></td></tr>
+    <tr><td><strong>${escapeHTML(p.name)}</strong></td><td>${escapeHTML(p.patientNumber)}</td><td>${escapeHTML(formatPatientAge(p.age))} / ${escapeHTML(p.gender || "—")}</td><td>${escapeHTML(p.mobile || "—")}</td><td>${formatDate(p.createdAt)}</td><td><div class="patient-actions"><a class="patient-view-action" href="/patient-details.html?id=${encodeURIComponent(p._id)}" aria-label="View ${escapeHTML(p.name)}">View</a><button type="button" class="logout" data-edit-patient="${escapeHTML(p._id)}" aria-label="Edit ${escapeHTML(p.name)}">Edit</button><button type="button" class="logout" data-delete-patient="${escapeHTML(p._id)}" aria-label="Delete ${escapeHTML(p.name)}">Delete</button></div></td></tr>
   `).join("") : '<tr><td colspan="6" class="empty">No matching patients found.</td></tr>';
 }
 
@@ -288,6 +319,7 @@ patientForm.addEventListener("submit", async event => {
     const path = wasEditing ? `/patients/${encodeURIComponent(editingPatientId)}` : "/patients";
     await api(path, { method: wasEditing ? "PUT" : "POST", body: JSON.stringify(values) });
     form.reset();
+    updateMenstrualHistoryField();
     resetDiseasePickers();
     editingPatientId = null;
     setPatientFormMode(false);

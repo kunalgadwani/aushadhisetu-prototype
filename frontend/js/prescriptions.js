@@ -14,10 +14,12 @@ let allInstructions = [];
 let allPrescriptions = [];
 let editingPrescriptionId = null;
 let catalogsLoaded = false;
+let medicineRowNumber = 0;
 const unitCategories = ["hindi", "english", "marathi"];
 
 function prepareNewPrescription() {
   editingPrescriptionId = null;
+  medicineRowNumber = 0;
   const form = document.getElementById("prescriptionForm");
   form.reset();
   document.getElementById("medicineRows").innerHTML = "";
@@ -28,65 +30,91 @@ function prepareNewPrescription() {
 function addMedicineRow() {
   const row = document.createElement("div");
   row.className = "medicine-row";
+  const medicineNameId = `medicineName${++medicineRowNumber}`;
   row.innerHTML = `
-    <div class="medicine-picker">
-      <input name="medicineName" required placeholder="Medicine name" autocomplete="off" aria-label="Medicine name">
-      <div class="medicine-dropdown hidden">
-        <input class="medicine-search" type="search" placeholder="Search medicines…" aria-label="Search medicines">
-        <div class="medicine-options"></div>
-      </div>
+    <div class="medicine-row-header">
+      <strong>Medicine ${medicineRowNumber}</strong>
+      <button type="button" class="remove-med" aria-label="Remove medicine ${medicineRowNumber}" title="Remove medicine">×</button>
     </div>
-    <div class="dosage-picker">
-      <input name="dosageQuantity" type="number" min="0" step="any" placeholder="Quantity" aria-label="Dosage quantity">
-      <button type="button" class="unit-trigger" aria-haspopup="true" aria-expanded="false">Unit</button>
-      <div class="unit-dropdown hidden">
-        <div class="unit-tabs" role="tablist" aria-label="Unit language">
-          ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
+    <div class="medicine-field medicine-name-field">
+      <label for="${medicineNameId}">Medicine name *</label>
+      <div class="medicine-picker">
+        <input id="${medicineNameId}" name="medicineName" required placeholder="Search or enter a medicine" autocomplete="off" aria-label="Medicine name">
+        <div class="medicine-dropdown hidden">
+          <input class="medicine-search" type="search" placeholder="Search medicines…" aria-label="Search medicines">
+          <div class="medicine-options"></div>
         </div>
-        <div class="unit-options"></div>
       </div>
     </div>
-    <div class="quantity-picker">
-      <button type="button" class="quantity-trigger" aria-haspopup="true" aria-expanded="false">Qty type</button>
-      <div class="quantity-dropdown hidden">
-        <div class="unit-tabs" role="tablist" aria-label="Quantity language">
-          ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
+    <div class="medicine-field dosage-field">
+      <span class="medicine-field-label">Dose</span>
+      <div class="dosage-picker">
+        <input name="dosageQuantity" type="number" min="0" step="any" placeholder="Amount" aria-label="Dose amount">
+        <button type="button" class="unit-trigger" aria-label="Choose dose unit" aria-haspopup="true" aria-expanded="false">Unit</button>
+        <div class="unit-dropdown hidden">
+          <div class="unit-tabs" role="tablist" aria-label="Unit language">
+            ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
+          </div>
+          <div class="unit-options"></div>
         </div>
-        <div class="quantity-options"></div>
       </div>
     </div>
-    <div class="measure-picker">
-      <button type="button" class="measure-trigger" aria-haspopup="true" aria-expanded="false">Measure</button>
-      <div class="measure-dropdown hidden">
-        <div class="unit-tabs" role="tablist" aria-label="Measure language">
-          ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
+    <div class="medicine-field quantity-picker-field">
+      <span class="medicine-field-label">Quantity type</span>
+      <div class="quantity-picker">
+        <button type="button" class="quantity-trigger" aria-label="Choose quantity type" aria-haspopup="true" aria-expanded="false">Choose type</button>
+        <div class="quantity-dropdown hidden">
+          <div class="unit-tabs" role="tablist" aria-label="Quantity language">
+            ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
+          </div>
+          <div class="quantity-options"></div>
         </div>
-        <div class="measure-options"></div>
       </div>
     </div>
-    <div class="component-picker">
-      <button type="button" class="component-trigger" aria-haspopup="true" aria-expanded="false">With</button>
-      <div class="component-dropdown hidden">
-        <div class="unit-tabs" role="tablist" aria-label="Component language">
-          ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
+    <div class="medicine-field measure-picker-field">
+      <span class="medicine-field-label">Take with</span>
+      <div class="measure-picker">
+        <button type="button" class="measure-trigger" aria-label="Choose what to take the medicine with" aria-haspopup="true" aria-expanded="false">Optional</button>
+        <div class="measure-dropdown hidden">
+          <div class="unit-tabs" role="tablist" aria-label="Measure language">
+            ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
+          </div>
+          <div class="measure-options"></div>
         </div>
-        <div class="component-options"></div>
       </div>
     </div>
-    <div class="duration-picker">
-      <div class="duration-slots"></div>
-      <button type="button" class="add-duration" aria-label="Add another daily time" title="Add another daily time" disabled>+</button>
-    </div>
-    <div class="instructions-picker">
-      <button type="button" class="instructions-trigger" aria-haspopup="true" aria-expanded="false">Instructions</button>
-      <div class="instructions-dropdown hidden">
-        <div class="unit-tabs" role="tablist" aria-label="Instruction language">
-          ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
+    <div class="medicine-field component-picker-field">
+      <span class="medicine-field-label">Additional component</span>
+      <div class="component-picker">
+        <button type="button" class="component-trigger" aria-label="Choose an additional component" aria-haspopup="true" aria-expanded="false">Optional</button>
+        <div class="component-dropdown hidden">
+          <div class="unit-tabs" role="tablist" aria-label="Component language">
+            ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
+          </div>
+          <div class="component-options"></div>
         </div>
-        <div class="instructions-options"></div>
       </div>
     </div>
-    <button type="button" class="remove-med" aria-label="Remove medicine">×</button>`;
+    <div class="medicine-field duration-field">
+      <span class="medicine-field-label">Daily timing</span>
+      <div class="duration-picker">
+        <div class="duration-slots"></div>
+        <button type="button" class="add-duration" aria-label="Add another daily time" title="Add another daily time" disabled>+</button>
+      </div>
+    </div>
+    <div class="medicine-field instructions-field">
+      <span class="medicine-field-label">Instructions</span>
+      <div class="instructions-picker">
+        <button type="button" class="instructions-trigger" aria-label="Choose medicine instructions" aria-haspopup="true" aria-expanded="false">Optional instructions</button>
+        <div class="instructions-dropdown hidden">
+          <div class="unit-tabs" role="tablist" aria-label="Instruction language">
+            ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
+          </div>
+          <div class="instructions-options"></div>
+        </div>
+      </div>
+    </div>
+  `;
   row.querySelector(".remove-med").addEventListener("click", () => row.remove());
 
   const nameInput = row.querySelector('[name="medicineName"]');
@@ -519,23 +547,10 @@ function renderPrescriptions(items) {
         </div>
         <span class="person-meta">${(p.medicines || []).length} medicine(s)</span>
         <div class="prescription-actions">
-          <button type="button" class="prescription-action" data-view-prescription="${escapeHTML(p._id)}" aria-expanded="false">View</button>
+          <a class="prescription-action" href="/prescription-view.html?id=${encodeURIComponent(p._id)}">View prescription</a>
           <button type="button" class="prescription-action" data-edit-prescription="${escapeHTML(p._id)}">Edit</button>
           <button type="button" class="prescription-action danger" data-delete-prescription="${escapeHTML(p._id)}">Delete</button>
         </div>
-      </div>
-      <div class="prescription-details hidden" data-prescription-details="${escapeHTML(p._id)}">
-        <div class="prescription-detail-grid">
-          <p><strong>Complaints</strong><span>${escapeHTML(p.complaints || "—")}</span></p>
-          <p><strong>Diagnosis</strong><span>${escapeHTML(p.diagnosis || "—")}</span></p>
-          <p><strong>Advice / follow-up</strong><span>${escapeHTML(p.advice || "—")}</span></p>
-        </div>
-        <div class="prescription-medicine-details">${(p.medicines || []).map(m => `
-          <div class="prescription-medicine-detail">
-            <strong>${escapeHTML(m.name)}</strong>
-            <span>${escapeHTML([m.dosage, m.duration, m.instructions].filter(Boolean).join(" · ") || "No dosage details")}</span>
-          </div>
-        `).join("")}</div>
       </div>
     </article>
   `).join("") : '<p class="muted">No prescriptions yet. Create the first visit record.</p>';
@@ -617,6 +632,7 @@ function populatePrescriptionForm(prescription) {
   form.elements.diagnosis.value = prescription.diagnosis || "";
   form.elements.advice.value = prescription.advice || "";
   const rows = document.getElementById("medicineRows");
+  medicineRowNumber = 0;
   rows.innerHTML = "";
 
   (prescription.medicines || []).forEach(medicine => {
@@ -674,19 +690,6 @@ function populatePrescriptionForm(prescription) {
 }
 
 document.getElementById("prescriptionList").addEventListener("click", async event => {
-  const viewButton = event.target.closest("[data-view-prescription]");
-  if (viewButton) {
-    const details = [...document.querySelectorAll("[data-prescription-details]")]
-      .find(item => item.dataset.prescriptionDetails === viewButton.dataset.viewPrescription);
-    if (details) {
-      details.classList.toggle("hidden");
-      const expanded = !details.classList.contains("hidden");
-      viewButton.textContent = expanded ? "Hide" : "View";
-      viewButton.setAttribute("aria-expanded", String(expanded));
-    }
-    return;
-  }
-
   const editButton = event.target.closest("[data-edit-prescription]");
   if (editButton) {
     const prescription = allPrescriptions.find(item => item._id === editButton.dataset.editPrescription);
@@ -742,6 +745,7 @@ document.getElementById("prescriptionForm").addEventListener("submit", async eve
     const path = isEditing ? `/prescriptions/${encodeURIComponent(editingPrescriptionId)}` : "/prescriptions";
     await api(path, { method: isEditing ? "PUT" : "POST", body: JSON.stringify(data) });
     editingPrescriptionId = null;
+    medicineRowNumber = 0;
     form.reset(); document.getElementById("medicineRows").innerHTML = ""; addMedicineRow();
     newPanel.classList.add("hidden");
     showAlert("alert", isEditing ? "Prescription updated successfully." : "Prescription saved successfully.", "success");

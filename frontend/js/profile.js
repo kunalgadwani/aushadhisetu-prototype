@@ -1,4 +1,5 @@
 const profileForm = document.getElementById("profileForm");
+const clinicHoursInput = initializeClinicHoursInput(profileForm);
 const deleteAccountForm = document.getElementById("deleteAccountForm");
 const profileFields = [
   "name",
@@ -8,7 +9,6 @@ const profileFields = [
   "specialization",
   "clinicName",
   "clinicAddress",
-  "clinicHours",
   "registrationNumber"
 ];
 
@@ -35,6 +35,7 @@ function populateProfile(doctor) {
   profileFields.forEach(name => {
     profileForm.elements[name].value = doctor[name] || "";
   });
+  clinicHoursInput.setValue(doctor.clinicHours || "");
   document.getElementById("profileClinicId").textContent = doctor.clinicId || "—";
 }
 

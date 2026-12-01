@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prescription — AushadhiSetu</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="prescription-view-page">
+    <header class="prescription-view-toolbar">
+      <a class="btn secondary" href="/prescriptions.html">← Back to prescriptions</a>
+      <div class="prescription-view-actions">
+        <button class="btn primary" id="printPrescription" type="button" disabled>Print prescription</button>
+        <button class="btn secondary" id="openBillDialog" type="button" disabled>Print bill</button>
+      </div>
+    </header>
+    <div id="prescriptionViewAlert" class="alert hidden" role="status" aria-live="polite"></div>
+    <article id="prescriptionContent" class="prescription-paper">
+      <p class="muted">Loading prescription…</p>
+    </article>
+  </main>
+  <dialog id="billDialog" class="bill-dialog" aria-labelledby="billDialogTitle">
+    <form id="billForm" class="bill-dialog-form">
+      <header class="bill-dialog-heading">
+        <div><p class="eyebrow">BILL DETAILS</p><h2 id="billDialogTitle">Prepare bill</h2><p class="muted">Enter the consultation fee and total price for each prescribed medicine/course.</p></div>
+        <button class="icon-btn" id="closeBillDialog" type="button" aria-label="Close bill editor">✕</button>
+      </header>
+      <div id="billDialogAlert" class="alert hidden" role="alert"></div>
+      <label class="bill-diagnosis-fee">Diagnosis / consultation fee
+        <span class="bill-price-input"><span aria-hidden="true">₹</span><input name="diagnosisFee" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" required></span>
+      </label>
+      <div class="bill-medicine-heading"><strong>Total price (₹)</strong><strong>Medicine</strong></div>
+      <div id="billMedicineRows" class="bill-medicine-rows"></div>
+      <div class="bill-total-preview"><span>Estimated total</span><strong id="billTotalPreview">₹0.00</strong></div>
+      <footer class="bill-dialog-actions">
+        <button class="btn secondary" id="cancelBillDialog" type="button">Cancel</button>
+        <button class="btn primary" type="submit">Generate bill</button>
+      </footer>
+    </form>
+  </dialog>
+  <script src="/js/common.js"></script>
+  <script src="/js/prescription-view.js"></script>
+</body>
+</html>

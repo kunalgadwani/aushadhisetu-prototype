@@ -1,4 +1,5 @@
 const form = document.getElementById("registerForm");
+initializeClinicHoursInput(form);
 if (token()) window.location.href = "/dashboard.html";
 form.addEventListener("submit", async event => {
   event.preventDefault();

@@ -79,8 +79,169 @@
 .danger-button{background:#a34536;color:#fff}
 .danger-button:hover{background:#873a2e}
 @media(max-width:620px){.sidebar-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.side-doctor-link{padding:7px;border-top:0}.logout{padding:8px}}
+.clinic-hours-field{display:grid;gap:8px;margin-bottom:16px}
+.clinic-hours-title{font-size:12px;font-weight:600}
+.clinic-hours-control{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.form-grid .clinic-hours-time{display:flex;flex-direction:row;align-items:center;gap:8px;margin:0;font-size:12px}
+.form-grid .clinic-hours-time input{width:68px;padding:10px 6px;text-align:center}
+.clinic-hours-fixed-minutes{color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.form-grid .clinic-hours-time select{width:auto;min-width:76px;padding:10px 8px}
+.clinic-hours-to{color:var(--muted);font-size:12px;font-weight:700}
+.clinic-hours-output:not(:empty){flex-basis:100%;color:var(--green);font-size:12px;font-weight:700}
+.clinic-hours-notice:not([hidden]){flex-basis:100%;margin:0;color:var(--muted);font-size:11px}
+.clinic-hours-clear{padding:7px 10px;border:1px solid #dfe7e1;border-radius:7px;background:#fff;color:var(--muted);font-size:11px}
+.clinic-hours-clear:hover{background:#f4f8f5;color:var(--green)}
 .form-identification-marks{display:grid;gap:3px;margin-bottom:8px}
 .form-identification-heading{display:flex;align-items:center;justify-content:space-between;font-size:11px}
 .form-identification-mark-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .form-add-mark{display:grid;width:27px;height:27px;place-items:center;border:1px solid #b7d2bd;border-radius:7px;background:#fff;color:var(--green);font-size:20px;font-weight:600;line-height:1}
 .form-add-mark:hover{background:var(--pale)}
+
+.prescription-editor{display:grid;gap:14px}
+.prescription-form-section{min-width:0;padding:19px;border:1px solid #e6eee8;border-radius:13px;background:#fff}
+.prescription-section-heading{display:flex;align-items:flex-start;gap:11px;margin-bottom:16px}
+.prescription-step{display:grid;width:31px;height:31px;flex:none;place-items:center;border-radius:9px;background:var(--pale);color:var(--green);font:800 11px Manrope}
+.prescription-section-heading h4{margin:0 0 4px;font:700 14px Manrope}
+.prescription-section-heading p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.prescription-editor label{display:flex;flex-direction:column;gap:7px;margin:0;color:var(--ink);font-size:12px;font-weight:700}
+.prescription-editor input,.prescription-editor select,.prescription-editor textarea{width:100%;min-width:0;border:1px solid #dfe7e1;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);font-size:13px}
+.prescription-editor textarea{resize:vertical;line-height:1.5}
+.prescription-editor input:focus,.prescription-editor select:focus,.prescription-editor textarea:focus{border-color:#5d9a76;outline:0;box-shadow:0 0 0 3px #27765313}
+.prescription-patient-field{max-width:640px}
+.prescription-patient-field small{color:var(--muted);font-size:10px;font-weight:400}
+.prescription-note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.prescription-editor .medicine-section{margin:0;padding:18px;background:#fbfdfb}
+.medicine-head{align-items:flex-start}
+.medicine-head .prescription-section-heading{margin:0}
+.medicine-row{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:13px;margin:12px 0;padding:16px;border:1px solid #e4ece6;border-radius:12px;background:#fff;box-shadow:0 3px 12px rgba(28,57,42,.035)}
+.medicine-row-header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #edf1ed}
+.medicine-row-header strong{font:700 12px Manrope}
+.medicine-row .remove-med{width:28px;height:28px;font-size:17px}
+.medicine-field{display:flex;min-width:0;flex-direction:column;gap:6px}
+.medicine-field>label,.medicine-field-label{color:var(--ink);font-size:10px;font-weight:700}
+.medicine-name-field{grid-column:1/-1}
+.medicine-picker,.dosage-picker,.quantity-picker,.measure-picker,.component-picker,.duration-picker,.instructions-picker{width:100%;min-width:0}
+.medicine-row .medicine-picker>input,.medicine-row .dosage-picker>input{height:39px;padding:9px 11px;font-size:12px}
+.medicine-row .unit-trigger{height:39px;max-width:110px;padding:8px 10px;font-size:11px}
+.medicine-row .quantity-trigger,.medicine-row .measure-trigger,.medicine-row .component-trigger,.medicine-row .instructions-trigger{min-height:39px;padding:8px 10px;font-size:11px;text-align:left}
+.medicine-row .duration-picker{min-height:39px;align-items:center}
+.medicine-row .duration-slots{gap:6px}
+.medicine-row .duration-trigger{padding:8px 9px;font-size:11px}
+.medicine-row .instructions-field{grid-column:span 2}
+.medicine-row .remove-med:hover{background:#ffe5e1}
+.prescription-form-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:2px 3px}
+.prescription-form-actions>span{color:var(--muted);font-size:11px}
+.prescription-form-actions .btn{min-width:185px}
+
+.prescription-view-page{max-width:1040px;margin:0 auto;padding:24px 24px 48px}
+.prescription-view-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.prescription-paper{width:100%;max-width:900px;min-height:720px;margin:0 auto;padding:46px 54px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+.prescription-letterhead{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:16px}
+.prescription-clinic-mark{display:grid;width:54px;height:54px;place-items:center;border:1px solid #b8cdbd;border-radius:12px;color:var(--green);font:800 18px Manrope}
+.prescription-clinic-identity .eyebrow{margin-bottom:5px}
+.prescription-clinic-identity h1{margin:0 0 5px;font:800 22px Manrope;letter-spacing:-.03em}
+.prescription-clinic-identity>p:not(.eyebrow){margin:3px 0;color:#58685e;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.prescription-doctor-line{display:flex;justify-content:space-between;gap:12px;margin-top:16px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:11px}
+.prescription-doctor-line span{color:var(--muted);text-align:right}
+.prescription-title-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:23px 0 14px}
+.prescription-title-row .eyebrow{margin-bottom:4px}
+.prescription-title-row h2{margin:0;font:800 20px Manrope}
+.prescription-title-row>p{margin:0;text-align:right;font-size:11px}
+.prescription-title-row>p strong,.prescription-title-row>p span{display:block}
+.prescription-title-row>p strong{margin-bottom:4px;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.08em}
+.prescription-print-section{margin-top:17px}
+.prescription-print-section h3{margin:0 0 10px;font:700 12px Manrope;letter-spacing:0}
+.prescription-patient-summary{padding:13px;border:1px solid #e6eee8;border-radius:10px;background:#fbfdfb}
+.prescription-patient-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.prescription-patient-grid p,.prescription-visit-grid p{min-width:0;margin:0;font-size:10px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.prescription-patient-grid strong,.prescription-patient-grid span,.prescription-visit-grid strong,.prescription-visit-grid span{display:block}
+.prescription-patient-grid strong,.prescription-visit-grid strong{margin-bottom:3px;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.04em}
+.prescription-patient-wide{grid-column:span 2}
+.prescription-visit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.prescription-medicine-title{display:flex;justify-content:space-between;align-items:center}
+.prescription-medicine-title span:last-child{color:var(--green);font:700 18px Manrope}
+.prescription-medicine-table{width:100%;border-collapse:collapse;white-space:normal;text-align:left}
+.prescription-medicine-table th{padding:9px 8px;border-bottom:1px solid #dce6de;color:var(--muted);font-size:9px}
+.prescription-medicine-table td{padding:10px 8px;border-bottom:1px solid #edf1ed;color:var(--ink);font-size:10px;line-height:1.45;vertical-align:top}
+.prescription-medicine-table td:first-child{width:30px;color:var(--muted)}
+.prescription-medicine-table td strong,.prescription-medicine-table td small{display:block}
+.prescription-medicine-table td small{margin-top:3px;color:var(--muted);font-size:9px}
+.prescription-advice p{margin:0;font-size:10px;line-height:1.6;white-space:pre-wrap}
+.prescription-signature{display:flex;justify-content:space-between;gap:25px;margin-top:48px}
+.prescription-signature>span,.prescription-signature>div{width:190px;padding-top:7px;border-top:1px solid #829087;color:var(--muted);font-size:9px}
+.prescription-signature>div{text-align:right}
+.prescription-signature strong{display:block;margin-top:4px;color:var(--ink);font-size:10px}
+@media(max-width:840px){
+  .medicine-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .medicine-row .medicine-name-field,.medicine-row .duration-field,.medicine-row .instructions-field{grid-column:1/-1}
+  .prescription-paper{padding:34px}
+}
+@media(max-width:620px){
+  .prescription-form-section{padding:14px}
+  .prescription-note-grid,.medicine-row,.prescription-patient-grid,.prescription-visit-grid{grid-template-columns:1fr}
+  .medicine-row .medicine-name-field,.medicine-row .duration-field,.medicine-row .instructions-field,.prescription-patient-wide{grid-column:auto}
+  .medicine-head{flex-direction:column}
+  .prescription-form-actions{align-items:stretch;flex-direction:column}
+  .prescription-form-actions .btn{width:100%}
+  .prescription-view-page{padding:14px}
+  .prescription-view-toolbar .btn{padding:10px;font-size:11px}
+  .prescription-paper{min-height:0;padding:22px 16px}
+  .prescription-letterhead{grid-template-columns:42px minmax(0,1fr);gap:10px}
+  .prescription-clinic-mark{width:40px;height:40px;font-size:14px}
+  .prescription-clinic-identity h1{font-size:17px}
+  .prescription-doctor-line{flex-direction:column}
+  .prescription-doctor-line span{text-align:left}
+  .prescription-patient-grid{gap:9px}
+  .prescription-medicine-table th,.prescription-medicine-table td{padding:8px 5px}
+  .prescription-medicine-table th{font-size:8px}
+  .prescription-medicine-table td{font-size:9px}
+}
+@page prescription{size:A4 portrait;margin:12mm}
+@media print{
+  .prescription-view-page{page:prescription;max-width:none;margin:0;padding:0;background:#fff}
+  .prescription-view-toolbar,.prescription-view-page>.alert{display:none!important}
+  .prescription-paper{width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+  .prescription-letterhead,.prescription-patient-summary,.prescription-print-section,.prescription-signature{break-inside:avoid;page-break-inside:avoid}
+  .prescription-medicine-table tr{break-inside:avoid;page-break-inside:avoid}
+}
+.prescription-view-actions{display:grid;min-width:180px;gap:8px}
+.prescription-view-actions .btn:disabled,.prescription-view-toolbar>.btn:disabled{opacity:.55;cursor:not-allowed}
+.bill-dialog{width:min(560px,calc(100% - 28px));max-width:none;max-height:88vh;overflow-y:auto;padding:0;border:1px solid #dfe8e1;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 24px 80px rgba(18,44,29,.28)}
+.bill-dialog::backdrop{background:rgba(18,37,26,.48);backdrop-filter:blur(2px)}
+.bill-dialog-form{display:grid;gap:17px;padding:24px}
+.bill-dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.bill-dialog-heading .eyebrow{margin-bottom:5px}
+.bill-dialog-heading h2{margin:0 0 5px;font:800 19px Manrope}
+.bill-dialog-heading .muted{margin:0;font-size:11px}
+.bill-dialog-form>label{display:grid;gap:7px;font-size:11px;font-weight:700}
+.bill-price-input{display:flex;align-items:center;min-width:0;border:1px solid #dfe7e1;border-radius:8px;background:#fff}
+.bill-price-input>span{padding:0 10px;color:var(--muted);font-size:12px}
+.bill-price-input input{width:100%;min-width:0;height:39px;padding:8px 10px;border:0;border-left:1px solid #e8eee9;border-radius:0 8px 8px 0;outline:0;font-size:12px}
+.bill-price-input input:focus{box-shadow:inset 0 0 0 1px #5d9a76}
+.bill-medicine-heading,.bill-medicine-row{display:grid;grid-template-columns:145px minmax(0,1fr);align-items:center;gap:14px}
+.bill-medicine-heading{padding:0 0 7px;border-bottom:1px solid var(--line);color:var(--muted);font-size:10px}
+.bill-medicine-rows{display:grid;gap:10px;margin-top:-8px}
+.bill-medicine-row{padding:10px 0;border-bottom:1px solid #edf1ed}
+.bill-medicine-description{min-width:0}
+.bill-medicine-description strong,.bill-medicine-description small{display:block;overflow-wrap:anywhere}
+.bill-medicine-description strong{font-size:11px}
+.bill-medicine-description small{margin-top:4px;color:var(--muted);font-size:9px}
+.bill-no-medicines{margin:0;font-size:11px}
+.bill-total-preview{display:flex;justify-content:space-between;gap:12px;padding:12px;border-radius:9px;background:#f2f7f3;font-size:11px}
+.bill-total-preview strong{color:var(--green);font:800 15px Manrope}
+.bill-dialog-actions{display:flex;justify-content:flex-end;gap:9px}
+.bill-paper .bill-total-box{display:grid;width:min(360px,100%);gap:8px;margin:18px 0 0 auto;padding:14px;border:1px solid #e6eee8;border-radius:10px;background:#fbfdfb}
+.bill-total-box p{display:flex;justify-content:space-between;gap:16px;margin:0;font-size:10px}
+.bill-total-box p strong{text-align:right;font-weight:700}
+.bill-total-box .bill-grand-total{margin-top:4px;padding-top:10px;border-top:1px solid #dfe8e1;font-size:12px;font-weight:800}
+.bill-total-box .bill-grand-total strong{color:var(--green);font-size:14px}
+.bill-items-table .bill-amount-cell{text-align:right;white-space:nowrap}
+.bill-price-note{margin:9px 0 0;color:var(--muted);font-size:9px}
+@media(max-width:620px){
+  .prescription-view-toolbar{align-items:stretch}
+  .prescription-view-actions{min-width:0;flex:1}
+  .prescription-view-toolbar>.btn{align-self:flex-start;white-space:nowrap}
+  .bill-dialog-form{padding:19px}
+  .bill-medicine-heading,.bill-medicine-row{grid-template-columns:120px minmax(0,1fr);gap:10px}
+  .bill-dialog-actions .btn{flex:1}
+}

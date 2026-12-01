@@ -1,9 +1,74 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Prescriptions — AushadhiSetu</title><link rel="stylesheet" href="/css/style.css"></head><body>
-<div class="app-layout"><aside class="sidebar"><a class="side-brand" href="/dashboard.html"><span class="brand-mark small">A<span>S</span></span><span>AushadhiSetu<small>CLINIC PORTAL</small></span></a><nav><p class="nav-label">WORKSPACE</p><a class="nav-link" href="/dashboard.html">▦ <span>Dashboard</span></a><a class="nav-link" href="/patients.html">♙ <span>Patients</span></a><a class="nav-link active" href="/prescriptions.html">▤ <span>Prescriptions</span></a></nav><div class="sidebar-bottom"><div class="side-doctor"><div class="avatar" id="sideAvatar">D</div><div><strong id="sideName">Doctor</strong><small id="sideClinic">Clinic</small></div></div><button class="logout" data-logout>↪ Sign out</button></div></aside>
-<main class="main-content"><header class="topbar"><div><p class="eyebrow">CLINICAL RECORDS</p><h1>Prescriptions</h1></div><button class="btn primary" id="showNew">＋ New prescription</button></header>
-<div id="alert" class="alert hidden"></div><section class="panel form-panel hidden" id="newPanel"><div class="panel-head"><div><h3>Create prescription</h3><p class="muted">Record a visit and its prescribed medicines.</p></div><button class="icon-btn" id="closeNew" aria-label="Close">✕</button></div>
-<form id="prescriptionForm" class="form-grid"><label class="span-2">Patient *<select name="patientId" id="patientSelect" required><option value="">Choose a patient</option></select></label><label class="span-2">Chief complaints<textarea name="complaints" rows="2" placeholder="Patient's complaints"></textarea></label><label class="span-2">Diagnosis / assessment<textarea name="diagnosis" rows="2" placeholder="Clinical assessment"></textarea></label>
-<div class="span-2 medicine-section"><div class="medicine-head"><strong>Medicines</strong><button class="btn secondary small-btn" type="button" id="addMedicine">＋ Add medicine</button></div><div id="medicineRows"></div></div>
-<label class="span-2">Advice / follow-up<textarea name="advice" rows="2" placeholder="Diet, lifestyle and follow-up advice"></textarea></label><button class="btn primary span-2" type="submit">Save prescription</button></form></section>
-<section class="panel"><div class="panel-head"><div><h3>Recent prescriptions</h3><p class="muted">Saved visit records</p></div></div><div id="prescriptionList" class="list-area"><p class="muted">Loading prescriptions…</p></div></section>
-</main></div><script src="/js/common.js"></script><script src="/js/prescriptions.js"></script></body></html>
+<div class="app-layout">
+  <aside class="sidebar">
+    <a class="side-brand" href="/dashboard.html"><span class="brand-mark small">A<span>S</span></span><span>AushadhiSetu<small>CLINIC PORTAL</small></span></a>
+    <nav>
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-link" href="/dashboard.html">▦ <span>Dashboard</span></a>
+      <a class="nav-link" href="/patients.html">♙ <span>Patients</span></a>
+      <a class="nav-link active" href="/prescriptions.html">▤ <span>Prescriptions</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-doctor"><div class="avatar" id="sideAvatar">D</div><div><strong id="sideName">Doctor</strong><small id="sideClinic">Clinic</small></div></div>
+      <button class="logout" data-logout>↪ Sign out</button>
+    </div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div><p class="eyebrow">CLINICAL RECORDS</p><h1>Prescriptions</h1></div>
+      <button class="btn primary" id="showNew">＋ New prescription</button>
+    </header>
+    <div id="alert" class="alert hidden"></div>
+    <section class="panel form-panel hidden" id="newPanel">
+      <div class="panel-head">
+        <div><h3>Create prescription</h3><p class="muted">Record the visit and build a clear medicine plan.</p></div>
+        <button class="icon-btn" id="closeNew" aria-label="Close">✕</button>
+      </div>
+      <form id="prescriptionForm" class="prescription-editor">
+        <section class="prescription-form-section">
+          <div class="prescription-section-heading">
+            <span class="prescription-step">01</span>
+            <div><h4>Patient and visit</h4><p>Choose the patient and capture the reason for the visit.</p></div>
+          </div>
+          <label class="prescription-patient-field">Patient *
+            <select name="patientId" id="patientSelect" required><option value="">Choose a patient</option></select>
+            <small>Patient details are added automatically to the printable prescription.</small>
+          </label>
+          <div class="prescription-note-grid">
+            <label>Chief complaints<textarea name="complaints" rows="3" placeholder="What symptoms or concerns brought the patient in?"></textarea></label>
+            <label>Diagnosis / assessment<textarea name="diagnosis" rows="3" placeholder="Clinical assessment"></textarea></label>
+          </div>
+        </section>
+        <section class="prescription-form-section medicine-section">
+          <div class="medicine-head">
+            <div class="prescription-section-heading">
+              <span class="prescription-step">02</span>
+              <div><h4>Medicine plan</h4><p>Add a medicine, then fill in its dose, timing, and instructions.</p></div>
+            </div>
+            <button class="btn secondary small-btn" type="button" id="addMedicine">＋ Add medicine</button>
+          </div>
+          <div id="medicineRows"></div>
+        </section>
+        <section class="prescription-form-section">
+          <div class="prescription-section-heading">
+            <span class="prescription-step">03</span>
+            <div><h4>Advice and follow-up</h4><p>Include any additional guidance for the patient.</p></div>
+          </div>
+          <label>Advice / follow-up<textarea name="advice" rows="3" placeholder="Diet, lifestyle, or follow-up advice"></textarea></label>
+        </section>
+        <div class="prescription-form-actions">
+          <span>Check the medicine names and instructions before saving.</span>
+          <button class="btn primary" type="submit">Save prescription</button>
+        </div>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h3>Recent prescriptions</h3><p class="muted">Saved visit records</p></div></div>
+      <div id="prescriptionList" class="list-area"><p class="muted">Loading prescriptions…</p></div>
+    </section>
+  </main>
+</div>
+<script src="/js/common.js"></script>
+<script src="/js/prescriptions.js"></script>
+</body>
+</html>

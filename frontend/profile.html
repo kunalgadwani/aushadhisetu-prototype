@@ -39,7 +39,26 @@
           <label>Specialization<input name="specialization" maxlength="160"></label>
           <label>Clinic / hospital name *<input name="clinicName" required maxlength="120"></label>
           <label class="span-2">Clinic address *<textarea name="clinicAddress" rows="2" required maxlength="500"></textarea></label>
-          <label>Clinic hours<input name="clinicHours" maxlength="100"></label>
+          <div class="span-2 clinic-hours-field">
+            <span class="clinic-hours-title">Clinic hours</span>
+            <div class="clinic-hours-control" data-clinic-hours role="group" aria-label="Clinic hours">
+              <label class="clinic-hours-time">From
+                <input type="number" min="1" max="12" step="1" placeholder="1" data-clinic-time-part="startHour" aria-label="From hour">
+                <span class="clinic-hours-fixed-minutes">:00</span>
+                <select data-clinic-time-part="startPeriod" aria-label="From AM or PM"><option value="">AM/PM</option><option value="AM">AM</option><option value="PM">PM</option></select>
+              </label>
+              <span class="clinic-hours-to">to</span>
+              <label class="clinic-hours-time">To
+                <input type="number" min="1" max="12" step="1" placeholder="1" data-clinic-time-part="endHour" aria-label="To hour">
+                <span class="clinic-hours-fixed-minutes">:00</span>
+                <select data-clinic-time-part="endPeriod" aria-label="To AM or PM"><option value="">AM/PM</option><option value="AM">AM</option><option value="PM">PM</option></select>
+              </label>
+              <input type="hidden" name="clinicHours" value="">
+              <output class="clinic-hours-output" data-clinic-hours-output aria-live="polite"></output>
+              <p class="clinic-hours-notice" data-clinic-hours-notice hidden></p>
+              <button class="clinic-hours-clear" type="button" data-clinic-hours-clear>Clear hours</button>
+            </div>
+          </div>
           <label>Medical registration number<input name="registrationNumber" maxlength="60"></label>
           <button class="btn primary span-2" type="submit">Save profile</button>
         </form>

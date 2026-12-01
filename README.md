@@ -14,7 +14,7 @@ This project is separate from the existing Next.js + Firebase application. It do
 1. Doctor registration and login
 2. Automatically assigned smallest available unique clinic IDs (`CLN-000001`, `CLN-000002`, ...)
 3. Dashboard with patient and prescription counts
-4. Patient registration, listing, search, editing and manual ID assignment
+4. Patient registration, listing, search, editing and manual ID assignment, with age calculated from the patient's DD/MM/YYYY birthdate
 5. Patient deletion when no prescriptions are linked; patient history is preserved otherwise
 6. Prescription creation with multiple medicines
 7. Clinic-scoped API queries: the clinic ID is taken from the authenticated doctor on the server, not trusted from the browser
@@ -49,7 +49,7 @@ This project is separate from the existing Next.js + Firebase application. It do
 7. Open `http://localhost:5000` in your browser.
 8. Register a doctor account, then add patients and prescriptions.
 
-Clinic address, clinic hours and medical registration number can be added during registration or updated from the Forms page before printing clinic documents.
+Clinic address, clinic hours and medical registration number can be added during registration or updated from the Forms page before printing clinic documents. Clinic hours use numeric 12-hour start/end fields with AM/PM selectors and are saved as `1:00 p.m. - to - 6:00 p.m.`; minutes are fixed at `:00`.
 
 ## Example MongoDB settings
 

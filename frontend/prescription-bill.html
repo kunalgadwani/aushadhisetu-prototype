@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient bill — AushadhiSetu</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="prescription-view-page">
+    <header class="prescription-view-toolbar">
+      <a class="btn secondary" id="backToPrescription" href="/prescriptions.html">← Back to prescription</a>
+      <button class="btn primary" id="printBillDocument" type="button" disabled>Print bill</button>
+    </header>
+    <div id="billPageAlert" class="alert hidden" role="status" aria-live="polite"></div>
+    <article id="billContent" class="prescription-paper bill-paper">
+      <p class="muted">Loading bill…</p>
+    </article>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/js/prescription-bill.js"></script>
+</body>
+</html>

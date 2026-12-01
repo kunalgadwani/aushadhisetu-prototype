@@ -6,10 +6,66 @@ const auth = require("../middleware/auth");
 const router = express.Router();
 router.use(auth);
 
+function calculateAge(dateOfBirth) {
+  const birthDate = new Date(dateOfBirth);
+  const today = new Date();
+  let age = today.getFullYear() - birthDate.getUTCFullYear();
+  if (today.getMonth() < birthDate.getUTCMonth() ||
+      (today.getMonth() === birthDate.getUTCMonth() && today.getDate() < birthDate.getUTCDate())) {
+    age--;
+  }
+  return age;
+}
+
+function parseDateOfBirth(value) {
+  if (typeof value !== "string") return { error: "Enter the birthdate as DD/MM/YYYY." };
+  const trimmedValue = value.trim();
+  if (!trimmedValue) return { date: null };
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(trimmedValue);
+  if (!match) return { error: "Enter the birthdate as DD/MM/YYYY." };
+
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  date.setUTCFullYear(year);
+  if (date.getUTCDate() !== day || date.getUTCMonth() !== month - 1 ||
+      date.getUTCFullYear() !== year) {
+    return { error: "Enter a valid calendar date for the birthdate." };
+  }
+
+  const today = new Date();
+  const todayAtMidnight = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  if (date.getTime() > todayAtMidnight) return { error: "Birthdate cannot be in the future." };
+  if (calculateAge(date) > 120) return { error: "Birthdate must be within the last 120 years." };
+  return { date };
+}
+
+function parseLegacyAge(value) {
+  const ageValue = typeof value === "string" ? value.trim() : value;
+  if (ageValue == null || ageValue === "") return { age: null };
+  if (typeof ageValue !== "number" && typeof ageValue !== "string") {
+    return { error: "Enter a valid age." };
+  }
+  const age = Number(ageValue);
+  if (!Number.isInteger(age) || age < 0 || age > 120) {
+    return { error: "Age must be a whole number between 0 and 120." };
+  }
+  return { age };
+}
+
+function patientResponse(patient) {
+  const result = typeof patient.toObject === "function" ? patient.toObject() : patient;
+  return {
+    ...result,
+    age: result.dateOfBirth ? calculateAge(result.dateOfBirth) : result.age ?? null
+  };
+}
+
 router.get("/", async (req, res) => {
   try {
     const patients = await Patient.find({ clinicId: req.doctor.clinicId }).sort({ createdAt: -1 }).lean();
-    res.json(patients);
+    res.json(patients.map(patientResponse));
   } catch (error) {
     res.status(500).json({ message: "Could not load patients." });
   }
@@ -18,14 +74,18 @@ router.get("/", async (req, res) => {
 router.post("/", async (req, res) => {
   try {
     const {
-      name, patientNumber, age, gender, mobile = "", address = "",
+      name, patientNumber, dateOfBirth = "", age, gender, mobile = "", address = "",
       pastHistoryDisease = "", pastHistory = "", familyHistoryDisease = "",
-      familyHistory = "", notes = ""
+      familyHistory = "", menstrualObstetricalHistory = "", notes = ""
     } = req.body || {};
+    const birthDateResult = parseDateOfBirth(dateOfBirth);
+    if (birthDateResult.error) return res.status(400).json({ message: birthDateResult.error });
+    const legacyAgeResult = birthDateResult.date ? { age: null } : parseLegacyAge(age);
+    if (legacyAgeResult.error) return res.status(400).json({ message: legacyAgeResult.error });
     if (typeof name !== "string" || !name.trim()) {
       return res.status(400).json({ message: "Patient name is required." });
     }
-    if ([pastHistoryDisease, pastHistory, familyHistoryDisease, familyHistory].some(value => typeof value !== "string")) {
+    if ([pastHistoryDisease, pastHistory, familyHistoryDisease, familyHistory, menstrualObstetricalHistory].some(value => typeof value !== "string")) {
       return res.status(400).json({ message: "Patient history fields must be text." });
     }
     if (patientNumber != null && typeof patientNumber !== "string") {
@@ -48,7 +108,8 @@ router.post("/", async (req, res) => {
       clinicId: req.doctor.clinicId,
       patientNumber: resolvedPatientNumber,
       name: name.trim(),
-      age: age === "" || age == null ? null : Number(age),
+      dateOfBirth: birthDateResult.date,
+      age: legacyAgeResult.age,
       gender: gender || "",
       mobile,
       address,
@@ -56,9 +117,10 @@ router.post("/", async (req, res) => {
       pastHistory,
       familyHistoryDisease,
       familyHistory,
+      menstrualObstetricalHistory: gender === "Female" ? menstrualObstetricalHistory : "",
       notes
     });
-    res.status(201).json(patient);
+    res.status(201).json(patientResponse(patient));
   } catch (error) {
     if (error.code === 11000) return res.status(409).json({ message: "That patient ID is already in use in your clinic." });
     if (error.name === "ValidationError") return res.status(400).json({ message: "Patient details exceed the allowed limits." });
@@ -71,10 +133,20 @@ router.put("/:id", async (req, res) => {
   try {
     const body = req.body || {};
     const {
-      name, patientNumber, age, gender = "", mobile = "", address = "",
+      name, patientNumber, dateOfBirth, age, gender = "", mobile = "", address = "",
       pastHistoryDisease = "", pastHistory = "", familyHistoryDisease = "",
-      familyHistory = "", notes = ""
+      familyHistory = "", menstrualObstetricalHistory = "", notes = ""
     } = body;
+    const birthDateProvided = Object.prototype.hasOwnProperty.call(body, "dateOfBirth");
+    const ageProvided = Object.prototype.hasOwnProperty.call(body, "age");
+    const birthDateResult = birthDateProvided ? parseDateOfBirth(dateOfBirth) : null;
+    if (birthDateResult && birthDateResult.error) {
+      return res.status(400).json({ message: birthDateResult.error });
+    }
+    const legacyAgeResult = ageProvided && !birthDateResult?.date ? parseLegacyAge(age) : null;
+    if (legacyAgeResult && legacyAgeResult.error) {
+      return res.status(400).json({ message: legacyAgeResult.error });
+    }
     if (typeof name !== "string" || !name.trim()) {
       return res.status(400).json({ message: "Patient name is required." });
     }
@@ -89,16 +161,8 @@ router.put("/:id", async (req, res) => {
         return res.status(400).json({ message: "Patient ID cannot exceed 50 characters." });
       }
     }
-    if ([gender, mobile, address, pastHistoryDisease, pastHistory, familyHistoryDisease, familyHistory, notes].some(value => typeof value !== "string")) {
+    if ([gender, mobile, address, pastHistoryDisease, pastHistory, familyHistoryDisease, familyHistory, menstrualObstetricalHistory, notes].some(value => typeof value !== "string")) {
       return res.status(400).json({ message: "Invalid patient details." });
-    }
-    const ageValue = typeof age === "string" ? age.trim() : age;
-    if (ageValue != null && ageValue !== "" && typeof ageValue !== "string" && typeof ageValue !== "number") {
-      return res.status(400).json({ message: "Enter a valid age." });
-    }
-    const parsedAge = ageValue === "" || ageValue == null ? null : Number(ageValue);
-    if (parsedAge !== null && (!Number.isInteger(parsedAge) || parsedAge < 0 || parsedAge > 120)) {
-      return res.status(400).json({ message: "Age must be a whole number between 0 and 120." });
     }
     if (!["", "Male", "Female", "Other"].includes(gender)) {
       return res.status(400).json({ message: "Select a valid gender." });
@@ -106,7 +170,6 @@ router.put("/:id", async (req, res) => {
 
     const changes = {
       name: name.trim(),
-      age: parsedAge,
       gender,
       mobile,
       address,
@@ -114,16 +177,30 @@ router.put("/:id", async (req, res) => {
       pastHistory,
       familyHistoryDisease,
       familyHistory,
+      menstrualObstetricalHistory: gender === "Female" ? menstrualObstetricalHistory : "",
       notes
     };
     if (patientNumberProvided) changes.patientNumber = normalizedPatientNumber;
+    const update = { $set: changes };
+    if (birthDateProvided) {
+      if (birthDateResult.date) {
+        update.$set.dateOfBirth = birthDateResult.date;
+        update.$unset = { age: "" };
+      } else {
+        update.$unset = { dateOfBirth: "" };
+        if (ageProvided) update.$set.age = legacyAgeResult.age;
+      }
+    } else if (ageProvided) {
+      update.$set.age = legacyAgeResult.age;
+      update.$unset = { dateOfBirth: "" };
+    }
     const patient = await Patient.findOneAndUpdate(
       { _id: req.params.id, clinicId: req.doctor.clinicId },
-      { $set: changes },
+      update,
       { new: true, runValidators: true }
     );
     if (!patient) return res.status(404).json({ message: "Patient not found." });
-    res.json(patient);
+    res.json(patientResponse(patient));
   } catch (error) {
     if (error.code === 11000) return res.status(409).json({ message: "That patient ID is already in use in your clinic." });
     if (error.name === "CastError") return res.status(400).json({ message: "Invalid patient ID or details." });
@@ -159,7 +236,7 @@ router.get("/:id", async (req, res) => {
   try {
     const patient = await Patient.findOne({ _id: req.params.id, clinicId: req.doctor.clinicId }).lean();
     if (!patient) return res.status(404).json({ message: "Patient not found." });
-    res.json(patient);
+    res.json(patientResponse(patient));
   } catch (error) {
     res.status(400).json({ message: "Invalid patient ID." });
   }

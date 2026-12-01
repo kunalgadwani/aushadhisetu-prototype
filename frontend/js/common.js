@@ -43,6 +43,117 @@ function escapeHTML(value = "") {
 function formatDate(value) {
   return new Date(value).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
 }
+function formatDateOfBirth(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  const day = String(date.getUTCDate()).padStart(2, "0");
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  return `${day}/${month}/${date.getUTCFullYear()}`;
+}
+function formatPatientAge(age) {
+  if (age == null || !Number.isFinite(Number(age))) return "—";
+  const years = Number(age);
+  return `${years} ${years === 1 ? "year" : "years"}`;
+}
+function parseClinicHours(value) {
+  const match = /^\s*(\d{1,2})(?::(\d{1,2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)\s*(?:-\s*to\s*-|-\s*|to\s+)\s*(\d{1,2})(?::(\d{1,2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)\s*$/i.exec(value);
+  if (!match) return null;
+  const startHour = Number(match[1]);
+  const startMinute = Number(match[2] || 0);
+  const endHour = Number(match[4]);
+  const endMinute = Number(match[5] || 0);
+  if (startHour < 1 || startHour > 12 || endHour < 1 || endHour > 12 ||
+      startMinute !== 0 || endMinute !== 0) return null;
+  return {
+    startHour: String(startHour),
+    startPeriod: /^a/i.test(match[3]) ? "AM" : "PM",
+    endHour: String(endHour),
+    endPeriod: /^a/i.test(match[6]) ? "AM" : "PM"
+  };
+}
+function formatClinicHours(values) {
+  const formatTime = (hour, period) =>
+    `${Number(hour)}:00 ${period === "AM" ? "a.m." : "p.m."}`;
+  return `${formatTime(values.startHour, values.startPeriod)} - to - ${formatTime(values.endHour, values.endPeriod)}`;
+}
+function initializeClinicHoursInput(form) {
+  const group = form.querySelector("[data-clinic-hours]");
+  const hiddenInput = group.querySelector('input[name="clinicHours"]');
+  const timeInputs = [...group.querySelectorAll("[data-clinic-time-part]")];
+  const hoursOutput = group.querySelector("[data-clinic-hours-output]");
+  const savedHoursNotice = group.querySelector("[data-clinic-hours-notice]");
+  const clearButton = group.querySelector("[data-clinic-hours-clear]");
+  let edited = false;
+
+  function setValue(value = "") {
+    const parsed = parseClinicHours(value);
+    hiddenInput.value = parsed ? formatClinicHours(parsed) : value;
+    timeInputs.forEach(input => {
+      input.value = parsed ? parsed[input.dataset.clinicTimePart] : "";
+      input.setCustomValidity("");
+    });
+    hoursOutput.textContent = parsed ? formatClinicHours(parsed) : "";
+    savedHoursNotice.textContent = value && !parsed
+      ? `Saved hours: ${value}. Enter a new interval to replace them.`
+      : "";
+    savedHoursNotice.hidden = !savedHoursNotice.textContent;
+    edited = false;
+  }
+
+  function updateValue() {
+    timeInputs.forEach(input => input.setCustomValidity(""));
+    savedHoursNotice.hidden = true;
+    const hasValue = timeInputs.some(input => input.value !== "");
+    if (!hasValue) {
+      hiddenInput.value = "";
+      hoursOutput.textContent = "";
+      savedHoursNotice.hidden = true;
+      return;
+    }
+
+    const missingInput = timeInputs.find(input => input.value === "");
+    if (missingInput) {
+      hiddenInput.value = "";
+      hoursOutput.textContent = "";
+      missingInput.setCustomValidity("Complete both clinic hours or clear them.");
+      return;
+    }
+
+    if (timeInputs.some(input => !input.checkValidity())) {
+      hiddenInput.value = "";
+      hoursOutput.textContent = "";
+      return;
+    }
+
+    const values = Object.fromEntries(timeInputs.map(input => [
+      input.dataset.clinicTimePart,
+      input.value
+    ]));
+    hiddenInput.value = formatClinicHours(values);
+    hoursOutput.textContent = hiddenInput.value;
+    savedHoursNotice.hidden = true;
+  }
+
+  timeInputs.forEach(input => {
+    const handleChange = () => {
+      edited = true;
+      updateValue();
+    };
+    input.addEventListener("input", handleChange);
+    input.addEventListener("change", handleChange);
+  });
+  clearButton.addEventListener("click", () => {
+    edited = true;
+    timeInputs.forEach(input => { input.value = ""; });
+    updateValue();
+  });
+  form.addEventListener("submit", () => {
+    if (edited) updateValue();
+  });
+
+  return { setValue };
+}
 const referenceLinks = [
   { label: "Medicines", dataset: "medicines", icon: "✚" },
   { label: "Diseases", dataset: "diseases", icon: "⚕" },

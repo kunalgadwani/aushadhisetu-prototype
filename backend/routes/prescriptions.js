@@ -17,6 +17,27 @@ router.get("/", async (req, res) => {
   }
 });
 
+router.get("/:id", async (req, res) => {
+  try {
+    const prescription = await Prescription.findOne({
+      _id: req.params.id,
+      clinicId: req.doctor.clinicId
+    }).populate({
+      path: "patient",
+      select: "name patientNumber dateOfBirth age gender mobile address",
+      match: { clinicId: req.doctor.clinicId }
+    }).lean();
+    if (!prescription || !prescription.patient) {
+      return res.status(404).json({ message: "Prescription not found." });
+    }
+    res.json(prescription);
+  } catch (error) {
+    if (error.name === "CastError") return res.status(400).json({ message: "Invalid prescription ID." });
+    console.error("Prescription load error:", error);
+    res.status(500).json({ message: "Could not load prescription." });
+  }
+});
+
 router.post("/", async (req, res) => {
   try {
     const { patientId, diagnosis, complaints, medicines, advice, visitDate } = req.body;

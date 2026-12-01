@@ -28,8 +28,10 @@ async function initPatientDetails() {
 function renderPatient(patient) {
   const fields = [
     ["Patient ID", patient.patientNumber || "—"],
-    ["Age", patient.age == null ? "—" : `${patient.age} years`],
+    ["Date of birth", formatDateOfBirth(patient.dateOfBirth) || "—"],
+    ["Age", formatPatientAge(patient.age)],
     ["Gender", patient.gender || "—"],
+    ...(patient.gender === "Female" ? [["Menstrual/obstetrical history", patient.menstrualObstetricalHistory || "—"]] : []),
     ["Mobile", patient.mobile || "—"],
     ["Address", patient.address || "—"],
     ["Past history", formatPatientHistory(patient.pastHistoryDisease, patient.pastHistory)],
@@ -44,7 +46,7 @@ function renderPatient(patient) {
       <div><p class="eyebrow">PATIENT PROFILE</p><h2>${escapeHTML(patient.name || "Patient")}</h2><p class="muted">Registered in your clinic</p></div>
     </div>
     <div class="patient-info-grid">
-      ${fields.map(([label, value]) => `<div class="patient-info-item${["Address", "Past history", "Family history", "Relevant notes"].includes(label) ? " patient-info-wide" : ""}"><small>${escapeHTML(label)}</small><span>${escapeHTML(value)}</span></div>`).join("")}
+      ${fields.map(([label, value]) => `<div class="patient-info-item${["Address", "Past history", "Family history", "Menstrual/obstetrical history", "Relevant notes"].includes(label) ? " patient-info-wide" : ""}"><small>${escapeHTML(label)}</small><span>${escapeHTML(value)}</span></div>`).join("")}
     </div>
   `;
 }

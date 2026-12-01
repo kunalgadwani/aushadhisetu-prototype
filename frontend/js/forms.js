@@ -1,5 +1,6 @@
 const formDetails = document.getElementById("formDetails");
 const clinicProfileForm = document.getElementById("clinicProfileForm");
+const clinicHoursInput = initializeClinicHoursInput(clinicProfileForm);
 const patientSelect = document.getElementById("patientSelect");
 const printPages = document.getElementById("printPages");
 const formLanguages = ["marathi", "hindi", "english"];
@@ -122,7 +123,7 @@ async function initForms() {
   doctorProfile = savedDoctor() || {};
   clinicProfileForm.elements.clinicName.value = doctorProfile.clinicName || "";
   clinicProfileForm.elements.clinicAddress.value = doctorProfile.clinicAddress || "";
-  clinicProfileForm.elements.clinicHours.value = doctorProfile.clinicHours || "";
+  clinicHoursInput.setValue(doctorProfile.clinicHours || "");
   clinicProfileForm.elements.registrationNumber.value = doctorProfile.registrationNumber || "";
   updateProfileSummary();
 
@@ -202,6 +203,7 @@ async function saveClinicProfile(event) {
       body: JSON.stringify(Object.fromEntries(new FormData(clinicProfileForm)))
     });
     localStorage.setItem("as_doctor", JSON.stringify(doctorProfile));
+    clinicHoursInput.setValue(doctorProfile.clinicHours || "");
     updateProfileSummary();
     showAlert("formsAlert", "Clinic header details saved.", "success");
     updatePreview();
