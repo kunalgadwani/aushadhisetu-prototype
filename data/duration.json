@@ -1,0 +1,50 @@
+[
+    {
+        "duration" : "morning",
+        "category" : "english"
+    },
+    {
+        "duration" : "afternoon",
+        "category" : "english"
+    },
+    {
+        "duration" : "evening",
+        "category" : "english"
+    },
+    {
+        "duration" : "night",
+        "category" : "english"
+    },
+    {
+        "duration" : "सुबह",
+        "category" : "hindi"
+    },
+    {
+        "duration" : "दोपहर",
+        "category" : "hindi"
+    },
+    {
+        "duration" : "शाम",
+        "category" : "hindi"
+    },
+    {
+        "duration" : "रात",
+        "category" : "hindi"
+    },
+    {
+        "duration" : "सकाळी",
+        "category" : "marathi"
+    },
+    {
+        "duration" : "दुपारी",
+        "category" : "marathi"
+    },
+    {
+        "duration" : "संध्याकाळी",
+        "category" : "marathi"
+    },
+    {
+        "duration" : "रात्री",
+        "category" : "marathi"
+    }
+]

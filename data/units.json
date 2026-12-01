@@ -1,0 +1,181 @@
+[
+    {
+        "unit_name": "छोटी चम्मच",
+        "category": "hindi"
+    },
+    {
+        "unit_name": "बड़ी चम्मच",
+        "category": "hindi"
+    },
+    {
+        "unit_name": "बूँद",
+        "category": "hindi"
+    },
+    {
+        "unit_name": "गोली",
+        "category": "hindi"
+    },
+    {
+        "unit_name" : "चुटकी",
+        "category": "hindi"
+    },
+    {
+        "unit_name" : "ग्राम",
+        "category": "hindi"
+    },
+    {
+        "unit_name" : "मिलीग्राम",
+        "category": "hindi"
+    },
+    {
+        "unit_name" : "कप",
+        "category": "hindi",
+        "sub_category": "with"
+    },
+    {
+        "unit_name" : "गिलास",
+        "category": "hindi",
+        "sub_category": "with"
+    },
+    {
+        "unit_name" : "tsp",
+        "category": "english"
+    },
+    {
+        "unit_name" : "tbsp",
+        "category": "english"
+    },
+    {
+        "unit_name" : "drop(s)",
+        "category": "english"
+    },
+    {
+        "unit_name" : "tab.",
+        "category": "english"
+    },
+    {
+        "unit_name" : "pinch",
+        "category": "english"
+    },
+    {
+        "unit_name" : "gm",
+        "category": "english"
+    },
+    {
+        "unit_name" : "mg",
+        "category": "english"
+    },
+    {
+        "unit_name" : "cup",
+        "category": "english",
+        "sub_category": "with"
+    },
+    {
+        "unit_name" : "glass",
+        "category": "english",
+        "sub_category": "with"
+    },
+    {
+        "unit_name" : "छोटा चमचा",
+        "category": "marathi"
+    },
+    {
+        "unit_name" : "मोठा चमचा",
+        "category": "marathi"
+    },
+    {
+        "unit_name" : "थेंब",
+        "category": "marathi"
+    },
+    {
+        "unit_name" : "गोळी",
+        "category": "marathi"
+    },
+    {
+        "unit_name" : "चिमूटभर",
+        "category": "marathi"
+    },
+    {
+        "unit_name" : "ग्रॅम",
+        "category": "marathi"
+    },
+    {
+        "unit_name" : "मिलिग्रॅम",
+        "category": "marathi"
+    },
+    {
+        "unit_name" : "कप",
+        "category": "marathi",
+        "sub_category": "with"
+    },
+    {
+        "unit_name" : "ग्लास",
+        "category": "marathi",
+        "sub_category": "with"
+    },
+    {
+        "unit_name": "half",
+        "category": "quantity",
+        "language": "english"
+    },
+    {
+        "unit_name": "full",
+        "category": "quantity",
+        "language": "english"
+    },
+    {
+        "unit_name": "quarter",
+        "category": "quantity",
+        "language": "english"
+    },
+    {
+        "unit_name": "3/4",
+        "category": "quantity",
+        "language": "english"
+    },
+    {
+        "unit_name": "three quarters",
+        "category": "quantity",
+        "language": "english"
+    },
+    {
+        "unit_name": "आधा",
+        "category": "quantity",
+        "language": "hindi"
+    },
+    {
+        "unit_name": "पूरा",
+        "category": "quantity",
+        "language": "hindi"
+    },
+    {
+        "unit_name": "चौथाई",
+        "category": "quantity",
+        "language": "hindi"
+    },
+    {
+        "unit_name": "तीन-चौथाई",
+        "category": "quantity",
+        "language": "hindi"
+    },
+    {
+        "unit_name": "अर्धा",
+        "category": "quantity",
+        "language": "marathi"
+    },
+    {
+        "unit_name": "पूर्ण",
+        "category": "quantity",
+        "language": "marathi"
+    },
+    {
+        "unit_name": "पाव",
+        "category": "quantity",
+        "language": "marathi"
+    },
+    {
+        "unit_name": "पाऊण",
+        "category": "quantity",
+        "language": "marathi"
+    }
+]

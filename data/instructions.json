@@ -1,0 +1,38 @@
+[
+    {
+        "instruction" : "Before meal",
+        "category" : "english"
+    },
+    {
+        "instruction" : "After meal",
+        "category" : "english"
+    },
+    {
+        "instruction" : "with meal",
+        "category" : "english"
+    },
+    {
+        "instruction" : "खाने से पहले",
+        "category" : "hindi"
+    },
+    {
+        "instruction" : "खाने के बाद",
+        "category" : "hindi"
+    },
+    {
+        "instruction" : "खाने के साथ",
+        "category" : "hindi"
+    },
+    {
+        "instruction" : "जेवणापूर्वी",
+        "category" : "marathi"
+    },
+    {
+        "instruction" : "जेवणानंतर",
+        "category" : "marathi"
+    },
+    {
+        "instruction" : "जेवणासोबत",
+        "category" : "marathi"
+    }
+]

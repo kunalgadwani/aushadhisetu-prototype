@@ -1,0 +1,50 @@
+[
+  {
+    "component": "warm water",
+    "category": "english"
+  },
+  {
+    "component": "normal water",
+    "category": "english"
+  },
+  {
+    "component": "cool water",
+    "category": "english"
+  },
+  {
+    "component": "honey",
+    "category": "english"
+  },
+  {
+    "component": "गुनगुना पानी",
+    "category": "hindi"
+  },
+  {
+    "component": "सामान्य पानी",
+    "category": "hindi"
+  },
+  {
+    "component": "ठंडा पानी",
+    "category": "hindi"
+  },
+  {
+    "component": "शहद",
+    "category": "hindi"
+  },
+  {
+    "component": "कोमट पाणी",
+    "category": "marathi"
+  },
+  {
+    "component": "साधे पाणी",
+    "category": "marathi"
+  },
+  {
+    "component": "थंड पाणी",
+    "category": "marathi"
+  },
+  {
+    "component": "मध",
+    "category": "marathi"
+  }
+]
