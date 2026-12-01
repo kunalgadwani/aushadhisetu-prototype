@@ -3,7 +3,6 @@
 .DS_Store
 npm-debug.log*
 
-# Local secrets and private credentials
 /secrets/
 /credentials/
 credentials*.json
@@ -12,7 +11,6 @@ credentials*.json
 *.p12
 *.pfx
 
-# Local databases and private documents
 *.db
 *.sqlite
 *.sqlite3
