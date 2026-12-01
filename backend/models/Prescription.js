@@ -1,15 +1,23 @@
 const mongoose = require("mongoose");
 
+const compositionIngredientSchema = new mongoose.Schema({
+  name: { type: String, required: true, trim: true, maxlength: 150 },
+  quantity: { type: String, required: true, trim: true, maxlength: 40 },
+  unit: { type: String, required: true, trim: true, maxlength: 100 }
+}, { _id: false });
+
 const prescriptionSchema = new mongoose.Schema({
   clinicId: { type: String, required: true, index: true },
   patient: { type: mongoose.Schema.Types.ObjectId, ref: "Patient", required: true },
   diagnosis: { type: String, trim: true, maxlength: 2000, default: "" },
   complaints: { type: String, trim: true, maxlength: 2000, default: "" },
   medicines: [{
+    kind: { type: String, enum: ["medicine", "composition"], default: "medicine" },
     name: { type: String, required: true, trim: true, maxlength: 150 },
     dosage: { type: String, trim: true, maxlength: 100, default: "" },
     duration: { type: String, trim: true, maxlength: 100, default: "" },
-    instructions: { type: String, trim: true, maxlength: 300, default: "" }
+    instructions: { type: String, trim: true, maxlength: 300, default: "" },
+    ingredients: { type: [compositionIngredientSchema], default: [] }
   }],
   advice: { type: String, trim: true, maxlength: 2000, default: "" },
   visitDate: { type: Date, default: Date.now }

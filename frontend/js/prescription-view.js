@@ -91,12 +91,17 @@ function renderPrescription(prescription, doctor) {
     <section class="prescription-print-section">
       <h3 class="prescription-medicine-title"><span>Medicine plan</span><span>Rx</span></h3>
       <table class="prescription-medicine-table">
-        <thead><tr><th>#</th><th>Medicine and dose</th><th>Daily timing</th><th>Instructions</th></tr></thead>
+        <thead><tr><th>#</th><th>Medicine / composition</th><th>Daily timing</th><th>Instructions</th></tr></thead>
         <tbody>
           ${medicines.length ? medicines.map((medicine, index) => `
             <tr>
               <td>${index + 1}</td>
-              <td><strong>${escapeHTML(medicine.name || "—")}</strong>${medicine.dosage ? `<small>Dose: ${escapeHTML(medicine.dosage)}</small>` : ""}</td>
+              <td>
+                <strong>${escapeHTML(medicine.name || "—")}</strong>
+                ${medicine.kind === "composition" && Array.isArray(medicine.ingredients)
+                  ? `<small>Ingredients: ${medicine.ingredients.map(ingredient => `${escapeHTML(ingredient.quantity)} ${escapeHTML(ingredient.unit)} ${escapeHTML(ingredient.name)}`).join(" + ")}</small>`
+                  : medicine.dosage ? `<small>Dose: ${escapeHTML(medicine.dosage)}</small>` : ""}
+              </td>
               <td>${escapeHTML(medicine.duration || "—")}</td>
               <td>${escapeHTML(medicine.instructions || "—")}</td>
             </tr>
@@ -137,7 +142,10 @@ function openBillDialog() {
   const medicines = Array.isArray(loadedPrescription.medicines) ? loadedPrescription.medicines : [];
   document.getElementById("billMedicineRows").innerHTML = medicines.map((medicine, index) => {
     const name = medicine.name || `Medicine ${index + 1}`;
-    const details = [medicine.dosage, medicine.duration].filter(Boolean).join(" · ");
+    const compositionDetails = medicine.kind === "composition" && Array.isArray(medicine.ingredients)
+      ? medicine.ingredients.map(ingredient => `${ingredient.quantity} ${ingredient.unit} ${ingredient.name}`).join(" + ")
+      : "";
+    const details = [compositionDetails, medicine.dosage, medicine.duration].filter(Boolean).join(" · ");
     return `
       <div class="bill-medicine-row">
         <label class="bill-price-input">

@@ -71,10 +71,14 @@ function renderPatientVisits(visits) {
         <p><strong>Advice / follow-up</strong><span>${escapeHTML(visit.advice || "—")}</span></p>
       </div>
       <div class="patient-visit-medicines">
-        <strong>Medicines</strong>
-        ${(visit.medicines || []).length ? `<ul>${visit.medicines.map(medicine => `
-          <li><span>${escapeHTML(medicine.name || "Medicine")}</span><small>${escapeHTML([medicine.dosage, medicine.duration, medicine.instructions].filter(Boolean).join(" · ") || "No dosage details")}</small></li>
-        `).join("")}</ul>` : '<p class="muted">No medicines recorded.</p>'}
+        <strong>Prescribed items</strong>
+        ${(visit.medicines || []).length ? `<ul>${visit.medicines.map(medicine => {
+          const composition = medicine.kind === "composition" && Array.isArray(medicine.ingredients)
+            ? `Ingredients: ${medicine.ingredients.map(ingredient => `${ingredient.quantity} ${ingredient.unit} ${ingredient.name}`).join(" + ")}`
+            : medicine.dosage;
+          const details = [composition, medicine.duration, medicine.instructions].filter(Boolean).join(" · ");
+          return `<li><span>${escapeHTML(medicine.name || "Prescription item")}</span><small>${escapeHTML(details || "No dosage details")}</small></li>`;
+        }).join("")}</ul>` : '<p class="muted">No medicines recorded.</p>'}
       </div>
     </article>
   `).join("") : '<div class="patient-empty-visits"><span class="quick-icon green">▤</span><strong>No visits recorded yet</strong><p class="muted">Prescriptions for this patient will appear here.</p></div>';

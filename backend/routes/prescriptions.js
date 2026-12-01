@@ -2,9 +2,60 @@ const express = require("express");
 const Patient = require("../models/Patient");
 const Prescription = require("../models/Prescription");
 const auth = require("../middleware/auth");
+const unitCatalogue = require("../../data/units.json");
 
 const router = express.Router();
 router.use(auth);
+const medicineUnits = new Set(unitCatalogue
+  .filter(unit => ["hindi", "english", "marathi"].includes(unit.category) && unit.sub_category !== "with")
+  .map(unit => unit.unit_name));
+
+function normalizePrescriptionMedicines(medicines) {
+  if (!Array.isArray(medicines) || medicines.length === 0) {
+    return { error: "Add at least one medicine or composition." };
+  }
+
+  const normalizedMedicines = [];
+  for (const medicine of medicines) {
+    if (!medicine || typeof medicine !== "object" || Array.isArray(medicine)) {
+      return { error: "Invalid medicine details." };
+    }
+    const kind = medicine.kind || "medicine";
+    if (!["medicine", "composition"].includes(kind)) {
+      return { error: "Prescription entries must be medicines or compositions." };
+    }
+    if (typeof medicine.name !== "string" || !medicine.name.trim() ||
+        ["dosage", "duration", "instructions"].some(field =>
+          medicine[field] != null && typeof medicine[field] !== "string")) {
+      return { error: "Each medicine or composition needs a name and valid instructions." };
+    }
+
+    const normalized = {
+      kind,
+      name: medicine.name.trim(),
+      dosage: medicine.dosage || "",
+      duration: medicine.duration || "",
+      instructions: medicine.instructions || ""
+    };
+    if (kind === "composition") {
+      if (!Array.isArray(medicine.ingredients) || medicine.ingredients.length < 2 ||
+          medicine.ingredients.some(ingredient =>
+            !ingredient ||
+            typeof ingredient.name !== "string" || !ingredient.name.trim() ||
+            typeof ingredient.quantity !== "string" || !ingredient.quantity.trim() ||
+            typeof ingredient.unit !== "string" || !medicineUnits.has(ingredient.unit))) {
+        return { error: "Each composition needs at least two ingredients with a quantity and a supported unit." };
+      }
+      normalized.ingredients = medicine.ingredients.map(ingredient => ({
+        name: ingredient.name.trim(),
+        quantity: ingredient.quantity.trim(),
+        unit: ingredient.unit
+      }));
+    }
+    normalizedMedicines.push(normalized);
+  }
+  return { medicines: normalizedMedicines };
+}
 
 router.get("/", async (req, res) => {
   try {
@@ -44,23 +95,20 @@ router.post("/", async (req, res) => {
     if (!patientId) return res.status(400).json({ message: "Select a patient." });
     const patient = await Patient.findOne({ _id: patientId, clinicId: req.doctor.clinicId });
     if (!patient) return res.status(404).json({ message: "Patient not found in your clinic." });
-    if (!Array.isArray(medicines) || medicines.length === 0 ||
-        medicines.some(m => !m || typeof m.name !== "string" || !m.name.trim())) {
-      return res.status(400).json({ message: "Add at least one medicine with a name." });
-    }
+    const normalizedMedicines = normalizePrescriptionMedicines(medicines);
+    if (normalizedMedicines.error) return res.status(400).json({ message: normalizedMedicines.error });
     const prescription = await Prescription.create({
       clinicId: req.doctor.clinicId,
       patient: patient._id,
       diagnosis: diagnosis || "",
       complaints: complaints || "",
-      medicines: medicines.map(m => ({
-        name: m.name.trim(), dosage: m.dosage || "", duration: m.duration || "", instructions: m.instructions || ""
-      })),
+      medicines: normalizedMedicines.medicines,
       advice: advice || "",
       visitDate: visitDate ? new Date(visitDate) : new Date()
     });
     res.status(201).json(await prescription.populate("patient", "name patientNumber"));
   } catch (error) {
+    if (error.name === "ValidationError") return res.status(400).json({ message: "Prescription details exceed the allowed limits." });
     console.error("Prescription create error:", error);
     res.status(500).json({ message: "Could not save prescription." });
   }
@@ -73,11 +121,8 @@ router.put("/:id", async (req, res) => {
     if ([diagnosis, complaints, advice].some(value => value != null && typeof value !== "string")) {
       return res.status(400).json({ message: "Invalid prescription details." });
     }
-    if (!Array.isArray(medicines) || medicines.length === 0 ||
-        medicines.some(m => !m || typeof m.name !== "string" || !m.name.trim() ||
-          ["dosage", "duration", "instructions"].some(field => m[field] != null && typeof m[field] !== "string"))) {
-      return res.status(400).json({ message: "Add at least one medicine with a name." });
-    }
+    const normalizedMedicines = normalizePrescriptionMedicines(medicines);
+    if (normalizedMedicines.error) return res.status(400).json({ message: normalizedMedicines.error });
 
     const patient = await Patient.findOne({ _id: patientId, clinicId: req.doctor.clinicId });
     if (!patient) return res.status(404).json({ message: "Patient not found in your clinic." });
@@ -89,12 +134,7 @@ router.put("/:id", async (req, res) => {
           patient: patient._id,
           diagnosis: diagnosis || "",
           complaints: complaints || "",
-          medicines: medicines.map(m => ({
-            name: m.name.trim(),
-            dosage: m.dosage || "",
-            duration: m.duration || "",
-            instructions: m.instructions || ""
-          })),
+          medicines: normalizedMedicines.medicines,
           advice: advice || ""
         }
       },

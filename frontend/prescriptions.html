@@ -35,7 +35,24 @@
             <small>Patient details are added automatically to the printable prescription.</small>
           </label>
           <div class="prescription-note-grid">
-            <label>Chief complaints<textarea name="complaints" rows="3" placeholder="What symptoms or concerns brought the patient in?"></textarea></label>
+            <div class="complaints-field">
+              <label for="complaintsInput">Chief complaints</label>
+              <textarea id="complaintsInput" name="complaints" rows="3" placeholder="What symptoms or concerns brought the patient in?"></textarea>
+              <div class="complaints-voice-controls">
+                <label class="complaints-voice-language" for="complaintsVoiceLanguage">Voice language
+                  <select id="complaintsVoiceLanguage">
+                    <option value="en-US">English</option>
+                    <option value="hi-IN">Hindi</option>
+                    <option value="mr-IN">Marathi</option>
+                  </select>
+                </label>
+                <button class="btn secondary complaints-mic-btn" type="button" id="complaintsMic" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.93V21h2v-3.07A7 7 0 0 0 19 11Z"/></svg>
+                  <span>Start voice typing</span>
+                </button>
+              </div>
+              <p class="complaints-voice-status" id="complaintsVoiceStatus" role="status" aria-live="polite"></p>
+            </div>
             <label>Diagnosis / assessment<textarea name="diagnosis" rows="3" placeholder="Clinical assessment"></textarea></label>
           </div>
         </section>
@@ -43,11 +60,16 @@
           <div class="medicine-head">
             <div class="prescription-section-heading">
               <span class="prescription-step">02</span>
-              <div><h4>Medicine plan</h4><p>Add a medicine, then fill in its dose, timing, and instructions.</p></div>
+              <div><h4>Medicine plan</h4><p>Choose whether to add an individual medicine or a multi-ingredient composition.</p></div>
             </div>
-            <button class="btn secondary small-btn" type="button" id="addMedicine">＋ Add medicine</button>
+            <div class="prescription-item-actions">
+              <button class="btn secondary small-btn" type="button" id="addMedicine">＋ Add medicine</button>
+              <button class="btn secondary small-btn" type="button" id="addComposition">＋ Add composition</button>
+            </div>
           </div>
-          <div id="medicineRows"></div>
+          <div id="medicineRows" class="prescription-items">
+            <p id="prescriptionItemsEmpty" class="prescription-items-empty">No items added yet. Choose Add medicine or Add composition to begin.</p>
+          </div>
         </section>
         <section class="prescription-form-section">
           <div class="prescription-section-heading">

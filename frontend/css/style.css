@@ -110,6 +110,16 @@
 .prescription-patient-field{max-width:640px}
 .prescription-patient-field small{color:var(--muted);font-size:10px;font-weight:400}
 .prescription-note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.complaints-field{display:flex;min-width:0;flex-direction:column;gap:7px}
+.complaints-voice-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prescription-editor .complaints-voice-language{display:flex;flex-direction:row;align-items:center;gap:7px;font-size:10px;font-weight:600}
+.complaints-voice-language select{width:auto;min-width:100px;padding:7px 9px;font-size:11px}
+.complaints-mic-btn{gap:7px;padding:8px 11px;font-size:11px}
+.complaints-mic-btn svg{width:15px;height:15px;fill:currentColor}
+.complaints-mic-btn[aria-pressed="true"]{background:#fff0ed;color:#a34536}
+.complaints-mic-btn:disabled{opacity:.55;cursor:not-allowed}
+.complaints-voice-status{min-height:14px;margin:0;color:var(--muted);font-size:10px;line-height:1.4}
+.complaints-voice-status.is-error{color:#a34536}
 .prescription-editor .medicine-section{margin:0;padding:18px;background:#fbfdfb}
 .medicine-head{align-items:flex-start}
 .medicine-head .prescription-section-heading{margin:0}
@@ -244,4 +254,44 @@
   .bill-dialog-form{padding:19px}
   .bill-medicine-heading,.bill-medicine-row{grid-template-columns:120px minmax(0,1fr);gap:10px}
   .bill-dialog-actions .btn{flex:1}
+}
+.prescription-item-actions{display:flex;flex-wrap:wrap;gap:8px}
+.prescription-items{display:grid;gap:12px}
+.prescription-items-empty{margin:0;padding:18px;border:1px dashed #cfded2;border-radius:10px;background:#fff;color:var(--muted);font-size:11px;text-align:center}
+.composition-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:12px 0;padding:17px;border:1px solid #e4ece6;border-radius:12px;background:#fff;box-shadow:0 3px 12px rgba(28,57,42,.035)}
+.composition-row-header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #edf1ed}
+.composition-row-header strong,.composition-ingredients-heading strong{display:block;font:700 12px Manrope}
+.composition-row-header small,.composition-ingredients-heading small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.composition-row .remove-med{width:28px;height:28px;font-size:17px}
+.composition-name-field{grid-column:1/-1}
+.composition-ingredients-section{grid-column:1/-1;display:grid;gap:10px}
+.composition-ingredients-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.composition-ingredient-list{display:grid;gap:9px}
+.composition-ingredient-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(80px,.65fr) minmax(100px,.8fr) 30px;align-items:end;gap:9px;padding:11px;border:1px solid #edf1ed;border-radius:10px;background:#fbfdfb}
+.composition-field{display:flex;min-width:0;flex-direction:column;gap:6px}
+.composition-field>label,.composition-field-label{color:var(--ink);font-size:10px;font-weight:700}
+.composition-field input{height:39px;padding:8px 10px;font-size:12px}
+.ingredient-unit-picker{position:relative;min-width:0}
+.ingredient-unit-picker>.unit-trigger{width:100%;height:39px;max-width:none;padding:8px 10px;border:1px solid #dfe7e1;border-radius:9px;background:#fff;text-align:left}
+.ingredient-unit-picker .unit-dropdown{width:min(250px,calc(100vw - 80px))}
+.remove-composition-ingredient{width:29px;height:34px;border:0;border-radius:7px;background:#fff0ed;color:#b45a4b;font-size:16px}
+.remove-composition-ingredient:hover{background:#ffe5e1}
+.composition-timing-field,.composition-instructions-field{min-width:0}
+.composition-timing-field .duration-picker{min-height:39px}
+.composition-instructions-field .instructions-trigger{min-height:39px;text-align:left}
+@media(max-width:840px){
+  .composition-ingredient-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .composition-field:first-child{grid-column:1/-1}
+  .remove-composition-ingredient{justify-self:end}
+}
+@media(max-width:620px){
+  .medicine-head{align-items:stretch}
+  .prescription-item-actions{display:grid;grid-template-columns:1fr 1fr}
+  .prescription-item-actions .btn{justify-content:center;padding:9px 8px;font-size:10px}
+  .composition-row{grid-template-columns:1fr;padding:13px}
+  .composition-row-header,.composition-name-field,.composition-ingredients-section{grid-column:auto}
+  .composition-ingredients-heading{align-items:flex-start;flex-direction:column}
+  .composition-ingredient-row{grid-template-columns:1fr}
+  .composition-field:first-child{grid-column:auto}
+  .composition-row .duration-picker,.composition-row .instructions-picker{grid-column:auto}
 }

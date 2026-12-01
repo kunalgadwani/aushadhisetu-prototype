@@ -97,16 +97,21 @@ function renderBill(prescription, bill, doctor) {
           ${medicines.map((medicine, index) => `
             <tr>
               <td>${index + 2}</td>
-              <td><strong>${escapeHTML(medicine.name || `Medicine ${index + 1}`)}</strong>${medicine.dosage ? `<small>Dose: ${escapeHTML(medicine.dosage)}</small>` : ""}</td>
+              <td>
+                <strong>${escapeHTML(medicine.name || `Medicine ${index + 1}`)}</strong>
+                ${medicine.kind === "composition" && Array.isArray(medicine.ingredients)
+                  ? `<small>Ingredients: ${medicine.ingredients.map(ingredient => `${escapeHTML(ingredient.quantity)} ${escapeHTML(ingredient.unit)} ${escapeHTML(ingredient.name)}`).join(" + ")}</small>`
+                  : medicine.dosage ? `<small>Dose: ${escapeHTML(medicine.dosage)}</small>` : ""}
+              </td>
               <td class="bill-amount-cell">${formatCurrency(bill.medicinePrices[index])}</td>
             </tr>
           `).join("")}
         </tbody>
       </table>
-      <p class="bill-price-note">Medicine amounts are entered per prescribed medicine/course.</p>
+      <p class="bill-price-note">Prices are entered per prescribed medicine or composition.</p>
       <div class="bill-total-box">
         <p><span>Diagnosis / consultation fee</span><strong>${formatCurrency(bill.diagnosisFee)}</strong></p>
-        <p><span>Medicines</span><strong>${formatCurrency(bill.medicinePrices.reduce((sum, price) => sum + price, 0))}</strong></p>
+        <p><span>Medicines and compositions</span><strong>${formatCurrency(bill.medicinePrices.reduce((sum, price) => sum + price, 0))}</strong></p>
         <p class="bill-grand-total"><span>Total payable</span><strong>${formatCurrency(total)}</strong></p>
       </div>
     </section>
