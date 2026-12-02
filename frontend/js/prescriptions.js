@@ -7,28 +7,46 @@ document.getElementById("showNew").addEventListener("click", () => {
 document.getElementById("closeNew").addEventListener("click", () => newPanel.classList.add("hidden"));
 document.getElementById("addMedicine").addEventListener("click", () => addMedicineRow());
 document.getElementById("addComposition").addEventListener("click", () => addCompositionRow());
+document.getElementById("addPrescribedTest").addEventListener("click", () => addPrescribedTestRow());
 const medicineRowsElement = document.getElementById("medicineRows");
 const prescriptionItemsEmpty = document.getElementById("prescriptionItemsEmpty");
+const prescribedTestRowsElement = document.getElementById("prescribedTestRows");
 let allMedicines = [];
 let allUnits = [];
 let allDurations = [];
 let allComponents = [];
 let allInstructions = [];
+let prescribedTestCatalogue = [];
+let symptomCatalogue = [];
+let symptomPickerControls = [];
 let allPrescriptions = [];
 let editingPrescriptionId = null;
 let catalogsLoaded = false;
 let medicineRowNumber = 0;
 let compositionRowNumber = 0;
 let compositionIngredientNumber = 0;
+let symptomRowNumber = 0;
 const unitCategories = ["hindi", "english", "marathi"];
+const symptomPickerLanguages = ["english", "hindi", "marathi", "sanskrit"];
 const complaintsInput = document.getElementById("complaintsInput");
 const complaintsVoiceLanguage = document.getElementById("complaintsVoiceLanguage");
 const complaintsMicButton = document.getElementById("complaintsMic");
 const complaintsVoiceStatus = document.getElementById("complaintsVoiceStatus");
 const SpeechRecognitionApi = window.SpeechRecognition || window.webkitSpeechRecognition;
 let activeComplaintsRecognition = null;
+const symptomAssessmentRows = document.getElementById("symptomAssessmentRows");
 
 initializeComplaintsVoiceTyping();
+addSymptomAssessmentRow();
+document.getElementById("addSymptomAssessment").addEventListener("click", () => addSymptomAssessmentRow());
+document.addEventListener("click", event => {
+  symptomPickerControls.forEach(control => {
+    if (!control.picker.contains(event.target)) {
+      control.panel.classList.add("hidden");
+      control.toggle.setAttribute("aria-expanded", "false");
+    }
+  });
+});
 
 function initializeComplaintsVoiceTyping() {
   if (!SpeechRecognitionApi) {
@@ -147,10 +165,73 @@ function prepareNewPrescription() {
   compositionIngredientNumber = 0;
   const form = document.getElementById("prescriptionForm");
   form.reset();
+  symptomAssessmentRows.replaceChildren();
+  symptomPickerControls = [];
+  symptomRowNumber = 0;
+  addSymptomAssessmentRow();
+  prescribedTestRowsElement.replaceChildren();
+  if (prescribedTestCatalogue.length) addPrescribedTestRow();
   medicineRowsElement.innerHTML = "";
   medicineRowsElement.appendChild(prescriptionItemsEmpty);
   updatePrescriptionItemsEmpty();
   form.querySelector('button[type="submit"]').textContent = "Save prescription";
+}
+
+function addPrescribedTestRow(prescribedTest = {}) {
+  const row = document.createElement("div");
+  row.className = "prescribed-test-row";
+  row.innerHTML = `
+    <label class="prescribed-test-name">Test
+      <select class="prescribed-test-select" aria-label="Prescribed test">
+        <option value="">Select a test</option>
+      </select>
+    </label>
+    <label class="prescribed-test-subcategory hidden">Subcategory
+      <select class="prescribed-test-subcategory-select" aria-label="Test subcategory"></select>
+    </label>
+    <button class="icon-btn remove-prescribed-test" type="button" aria-label="Remove test" title="Remove test">×</button>
+  `;
+  const testSelect = row.querySelector(".prescribed-test-select");
+  prescribedTestCatalogue.forEach(test => {
+    const option = document.createElement("option");
+    option.value = test.name;
+    option.textContent = test.name;
+    testSelect.appendChild(option);
+  });
+  testSelect.value = prescribedTest.name || "";
+  testSelect.addEventListener("change", () => updatePrescribedTestSubcategories(row));
+  row.querySelector(".remove-prescribed-test").addEventListener("click", () => row.remove());
+  prescribedTestRowsElement.appendChild(row);
+  updatePrescribedTestSubcategories(row, prescribedTest.subcategory || "");
+}
+
+function updatePrescribedTestSubcategories(row, selectedSubcategory = "") {
+  const testSelect = row.querySelector(".prescribed-test-select");
+  const subcategoryLabel = row.querySelector(".prescribed-test-subcategory");
+  const subcategorySelect = row.querySelector(".prescribed-test-subcategory-select");
+  const selectedTest = prescribedTestCatalogue.find(test => test.name === testSelect.value);
+  const subcategories = selectedTest
+    ? selectedTest.subcategories.filter(subcategory => subcategory.trim().toLowerCase() !== "standard")
+    : [];
+  subcategorySelect.replaceChildren();
+  subcategorySelect.required = false;
+  if (!subcategories.length) {
+    subcategoryLabel.classList.add("hidden");
+    return;
+  }
+
+  const placeholder = document.createElement("option");
+  placeholder.value = "";
+  placeholder.textContent = "Select a subcategory";
+  subcategorySelect.appendChild(placeholder);
+  subcategories.forEach(subcategory => {
+    const option = document.createElement("option");
+    option.value = subcategory;
+    option.textContent = subcategory;
+    subcategorySelect.appendChild(option);
+  });
+  subcategoryLabel.classList.remove("hidden");
+  subcategorySelect.value = subcategories.includes(selectedSubcategory) ? selectedSubcategory : "";
 }
 
 function addMedicineRow() {
@@ -758,6 +839,15 @@ function renderMedicineOptions(dropdown, query, nameInput) {
 
 async function initPrescriptions() {
   try {
+    await loadSymptomCatalogue();
+  } catch (error) {
+    showAlert("alert", error.message);
+    document.querySelectorAll("[data-symptom-picker] .disease-picker-toggle").forEach(toggle => {
+      toggle.disabled = true;
+    });
+    document.getElementById("addSymptomAssessment").disabled = true;
+  }
+  try {
     const [patients, prescriptions] = await Promise.all([api("/patients"), api("/prescriptions")]);
     allPrescriptions = prescriptions;
     const select = document.getElementById("patientSelect");
@@ -769,25 +859,225 @@ async function initPrescriptions() {
     }
   } catch (error) { showAlert("alert", error.message); }
   try {
-    const [medicinesResponse, unitsResponse, durationsResponse, componentsResponse, instructionsResponse] = await Promise.all([
+    const [medicinesResponse, unitsResponse, durationsResponse, componentsResponse, instructionsResponse, testsResponse] = await Promise.all([
       fetch("/data/medicines.json"),
       fetch("/data/units.json"),
       fetch("/data/duration.json"),
       fetch("/data/component.json"),
-      fetch("/data/instructions.json")
+      fetch("/data/instructions.json"),
+      fetch("/data/tests.json")
     ]);
     if (!medicinesResponse.ok) throw new Error("Could not load medicines.");
     if (!unitsResponse.ok) throw new Error("Could not load dosage units.");
     if (!durationsResponse.ok) throw new Error("Could not load duration options.");
     if (!componentsResponse.ok) throw new Error("Could not load dosage components.");
     if (!instructionsResponse.ok) throw new Error("Could not load instruction options.");
-    [allMedicines, allUnits, allDurations, allComponents, allInstructions] = await Promise.all([
-      medicinesResponse.json(), unitsResponse.json(), durationsResponse.json(), componentsResponse.json(), instructionsResponse.json()
+    if (!testsResponse.ok) throw new Error("Could not load test options.");
+    const [medicines, units, durations, components, instructions, tests] = await Promise.all([
+      medicinesResponse.json(), unitsResponse.json(), durationsResponse.json(),
+      componentsResponse.json(), instructionsResponse.json(), testsResponse.json()
     ]);
+    if (!Array.isArray(tests) || tests.some(test =>
+      !test || typeof test.name !== "string" || !Array.isArray(test.subcategories) ||
+      test.subcategories.some(subcategory => typeof subcategory !== "string")
+    )) throw new Error("Test options are not in a valid list format.");
+    [allMedicines, allUnits, allDurations, allComponents, allInstructions] =
+      [medicines, units, durations, components, instructions];
+    prescribedTestCatalogue = tests;
+    document.getElementById("addPrescribedTest").disabled = false;
+    if (!prescribedTestRowsElement.children.length) addPrescribedTestRow();
     catalogsLoaded = true;
   } catch (error) { showAlert("alert", error.message); }
   updatePrescriptionItemsEmpty();
 }
+
+async function loadSymptomCatalogue() {
+  const response = await fetch("/data/symptoms.json");
+  if (!response.ok) throw new Error("Could not load symptom options for clinical assessment.");
+  const data = await response.json();
+  if (!Array.isArray(data)) throw new Error("Symptom options are not in a valid list format.");
+  symptomCatalogue = data.filter(entry =>
+    entry &&
+    typeof entry.name === "string" &&
+    symptomPickerLanguages.includes(entry.sub_category)
+  );
+  if (!symptomCatalogue.length) throw new Error("Symptom options are empty.");
+  initializeSymptomPickers();
+}
+
+function addSymptomAssessmentRow(assessment = {}) {
+  const row = document.createElement("div");
+  row.className = "symptom-assessment-row";
+  row.dataset.symptomAssessment = "";
+  const pickerId = `assessmentSymptomOptions${++symptomRowNumber}`;
+  row.innerHTML = `
+    <div class="symptom-picker-field">
+      <span>Symptom</span>
+      <div class="disease-picker" data-symptom-picker>
+        <input type="hidden" class="symptom-value">
+        <button type="button" class="disease-picker-toggle" aria-label="Select assessment symptom" aria-haspopup="listbox" aria-expanded="false" aria-controls="${pickerId}">Select symptom</button>
+        <div class="disease-picker-panel hidden">
+          <input class="disease-picker-search" type="search" placeholder="Search English symptoms…" aria-label="Search symptoms">
+          <div class="disease-picker-languages" role="tablist" aria-label="Symptom language"></div>
+          <div id="${pickerId}" class="disease-picker-options" role="listbox" aria-label="Assessment symptom options"></div>
+        </div>
+      </div>
+    </div>
+    <label>Description
+      <input class="symptom-description" type="text" maxlength="2000" placeholder="Describe the selected symptom">
+    </label>
+  `;
+  row.querySelector(".symptom-value").value = assessment.symptom || "";
+  row.querySelector(".disease-picker-toggle").textContent = assessment.symptom || "Select symptom";
+  row.querySelector(".symptom-description").value = assessment.description || "";
+  symptomAssessmentRows.appendChild(row);
+  if (symptomCatalogue.length) initializeSymptomPicker(row.querySelector("[data-symptom-picker]"));
+}
+
+function initializeSymptomPickers() {
+  symptomAssessmentRows.querySelectorAll("[data-symptom-picker]").forEach(initializeSymptomPicker);
+}
+
+function initializeSymptomPicker(picker) {
+  if (picker.dataset.initialized) return;
+  const control = {
+    picker,
+    field: picker.querySelector(".symptom-value"),
+    toggle: picker.querySelector(".disease-picker-toggle"),
+    panel: picker.querySelector(".disease-picker-panel"),
+    search: picker.querySelector(".disease-picker-search"),
+    languageTabs: picker.querySelector(".disease-picker-languages"),
+    options: picker.querySelector(".disease-picker-options"),
+    activeLanguage: "english"
+  };
+  if (Object.values(control).some(value => !value)) {
+    throw new Error("The clinical assessment symptom selector is incomplete.");
+  }
+  control.languageTabs.innerHTML = symptomPickerLanguages.map(language => `
+    <button type="button" class="catalog-category${language === control.activeLanguage ? " active" : ""}"
+      role="tab" aria-selected="${language === control.activeLanguage}" data-language="${language}">
+      ${language[0].toUpperCase()}${language.slice(1)}
+    </button>
+  `).join("");
+  control.languageTabs.addEventListener("click", event => {
+    const tab = event.target.closest("[data-language]");
+    if (!tab) return;
+    control.activeLanguage = tab.dataset.language;
+    const languageLabel = control.activeLanguage[0].toUpperCase() + control.activeLanguage.slice(1);
+    control.search.placeholder = `Search ${languageLabel} symptoms…`;
+    control.languageTabs.querySelectorAll("[data-language]").forEach(button => {
+      const isActive = button === tab;
+      button.classList.toggle("active", isActive);
+      button.setAttribute("aria-selected", String(isActive));
+    });
+    renderSymptomOptions(control);
+  });
+  control.search.addEventListener("input", () => renderSymptomOptions(control));
+  control.toggle.addEventListener("click", () => {
+    const shouldOpen = control.panel.classList.contains("hidden");
+    control.panel.classList.toggle("hidden", !shouldOpen);
+    control.toggle.setAttribute("aria-expanded", String(shouldOpen));
+    if (shouldOpen) {
+      renderSymptomOptions(control);
+      control.search.focus();
+    }
+  });
+  control.options.addEventListener("click", event => {
+    const option = event.target.closest("[data-symptom]");
+    if (!option) return;
+    setSymptomPickerValue(control, option.dataset.symptom);
+    control.search.value = "";
+    control.panel.classList.add("hidden");
+    control.toggle.setAttribute("aria-expanded", "false");
+  });
+  picker.dataset.initialized = "true";
+  symptomPickerControls.push(control);
+  setSymptomPickerValue(control, control.field.value);
+  renderSymptomOptions(control);
+}
+
+function renderSymptomOptions(control) {
+  const query = control.search.value.trim().toLocaleLowerCase();
+  const matches = symptomCatalogue.filter(entry =>
+    entry.sub_category === control.activeLanguage &&
+    (entry.name.toLocaleLowerCase().includes(query) ||
+      String(entry.category || "").toLocaleLowerCase().includes(query))
+  );
+  control.options.replaceChildren();
+  if (control.field.value) {
+    const clearOption = document.createElement("button");
+    clearOption.type = "button";
+    clearOption.className = "disease-picker-option";
+    clearOption.setAttribute("role", "option");
+    clearOption.dataset.symptom = "";
+    clearOption.textContent = "Clear selection";
+    control.options.appendChild(clearOption);
+  }
+  if (!matches.length) {
+    const empty = document.createElement("p");
+    empty.className = "disease-picker-empty";
+    empty.textContent = "No matching symptoms.";
+    control.options.appendChild(empty);
+    return;
+  }
+  matches.forEach(entry => {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "disease-picker-option";
+    option.setAttribute("role", "option");
+    option.dataset.symptom = entry.name;
+    option.textContent = entry.category ? `${entry.name} · ${entry.category}` : entry.name;
+    control.options.appendChild(option);
+  });
+}
+
+function setSymptomPickerValue(control, value) {
+  control.field.value = value || "";
+  control.toggle.textContent = value || "Select symptom";
+}
+
+function readSymptomAssessments() {
+  const rows = [...symptomAssessmentRows.querySelectorAll("[data-symptom-assessment]")];
+  const assessments = rows.map(row => ({
+    symptom: row.querySelector(".symptom-value").value.trim(),
+    description: row.querySelector(".symptom-description").value.trim()
+  }));
+  const missingSymptom = assessments.find(assessment => assessment.description && !assessment.symptom);
+  if (missingSymptom) {
+    const row = rows[assessments.indexOf(missingSymptom)];
+    showAlert("alert", "Choose a symptom for each description.");
+    row.querySelector(".disease-picker-toggle").focus();
+    return null;
+  }
+  return assessments.filter(assessment => assessment.symptom || assessment.description);
+}
+
+function readPrescribedTests() {
+  const prescribedTests = [];
+  for (const row of prescribedTestRowsElement.querySelectorAll(".prescribed-test-row")) {
+    const name = row.querySelector(".prescribed-test-select").value;
+    if (!name) continue;
+
+    const test = prescribedTestCatalogue.find(entry => entry.name === name);
+    if (!test) {
+      showAlert("alert", "Choose a valid prescribed test.");
+      row.querySelector(".prescribed-test-select").focus();
+      return null;
+    }
+    const subcategories = test.subcategories.filter(subcategory =>
+      subcategory.trim().toLowerCase() !== "standard"
+    );
+    const subcategory = row.querySelector(".prescribed-test-subcategory-select").value;
+    if (subcategories.length && !subcategories.includes(subcategory)) {
+      showAlert("alert", `Choose a subcategory for ${name}.`);
+      row.querySelector(".prescribed-test-subcategory-select").focus();
+      return null;
+    }
+    prescribedTests.push({ name, subcategory: subcategory || "" });
+  }
+  return prescribedTests;
+}
+
 function renderPrescriptions(items) {
   const host = document.getElementById("prescriptionList");
   host.innerHTML = items.length ? items.map(p => `
@@ -882,8 +1172,21 @@ function populatePrescriptionForm(prescription) {
   editingPrescriptionId = prescription._id;
   form.elements.patientId.value = prescription.patient?._id || prescription.patient || "";
   form.elements.complaints.value = prescription.complaints || "";
-  form.elements.diagnosis.value = prescription.diagnosis || "";
+  const assessments = Array.isArray(prescription.symptomAssessments) && prescription.symptomAssessments.length
+    ? prescription.symptomAssessments
+    : (prescription.diagnosis || prescription.symptomDescription)
+      ? [{ symptom: prescription.diagnosis || "", description: prescription.symptomDescription || "" }]
+      : [];
+  symptomAssessmentRows.replaceChildren();
+  symptomPickerControls = [];
+  symptomRowNumber = 0;
+  (assessments.length ? assessments : [{}]).forEach(assessment => addSymptomAssessmentRow(assessment));
   form.elements.advice.value = prescription.advice || "";
+  prescribedTestRowsElement.replaceChildren();
+  const prescribedTests = Array.isArray(prescription.prescribedTests) ? prescription.prescribedTests : [];
+  (prescribedTests.length ? prescribedTests : [{}]).forEach(prescribedTest =>
+    addPrescribedTestRow(prescribedTest)
+  );
   const rows = document.getElementById("medicineRows");
   medicineRowNumber = 0;
   compositionRowNumber = 0;
@@ -1006,8 +1309,14 @@ document.getElementById("prescriptionForm").addEventListener("submit", async eve
     return;
   }
   const medicines = items.map(serializePrescriptionItem);
+  const symptomAssessments = readSymptomAssessments();
+  if (!symptomAssessments) return;
+  const prescribedTests = readPrescribedTests();
+  if (!prescribedTests) return;
   const data = Object.fromEntries(new FormData(form));
   data.medicines = medicines;
+  data.symptomAssessments = symptomAssessments;
+  data.prescribedTests = prescribedTests;
   const isEditing = Boolean(editingPrescriptionId);
   button.disabled = true;
   button.textContent = isEditing ? "Updating…" : "Saving…";
@@ -1019,6 +1328,12 @@ document.getElementById("prescriptionForm").addEventListener("submit", async eve
     compositionRowNumber = 0;
     compositionIngredientNumber = 0;
     form.reset();
+    symptomAssessmentRows.replaceChildren();
+    symptomPickerControls = [];
+    symptomRowNumber = 0;
+    addSymptomAssessmentRow();
+    prescribedTestRowsElement.replaceChildren();
+    if (prescribedTestCatalogue.length) addPrescribedTestRow();
     medicineRowsElement.innerHTML = "";
     medicineRowsElement.appendChild(prescriptionItemsEmpty);
     updatePrescriptionItemsEmpty();

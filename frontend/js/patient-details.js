@@ -68,6 +68,7 @@ function renderPatientVisits(visits) {
       </div>
       <div class="patient-visit-summary">
         <p><strong>Complaints</strong><span>${escapeHTML(visit.complaints || "—")}</span></p>
+        <p><strong>Clinical assessment</strong><span>${escapeHTML(formatVisitAssessments(visit))}</span></p>
         <p><strong>Advice / follow-up</strong><span>${escapeHTML(visit.advice || "—")}</span></p>
       </div>
       <div class="patient-visit-medicines">
@@ -82,4 +83,15 @@ function renderPatientVisits(visits) {
       </div>
     </article>
   `).join("") : '<div class="patient-empty-visits"><span class="quick-icon green">▤</span><strong>No visits recorded yet</strong><p class="muted">Prescriptions for this patient will appear here.</p></div>';
+}
+
+function formatVisitAssessments(visit) {
+  const assessments = Array.isArray(visit.symptomAssessments) && visit.symptomAssessments.length
+    ? visit.symptomAssessments
+    : (visit.diagnosis || visit.symptomDescription)
+      ? [{ symptom: visit.diagnosis || "", description: visit.symptomDescription || "" }]
+      : [];
+  return assessments.length
+    ? assessments.map(item => [item.symptom, item.description].filter(Boolean).join(": ")).join("; ")
+    : "—";
 }

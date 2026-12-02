@@ -3,12 +3,14 @@ const Patient = require("../models/Patient");
 const Prescription = require("../models/Prescription");
 const auth = require("../middleware/auth");
 const unitCatalogue = require("../../data/units.json");
+const testCatalogue = require("../../data/tests.json");
 
 const router = express.Router();
 router.use(auth);
 const medicineUnits = new Set(unitCatalogue
   .filter(unit => ["hindi", "english", "marathi"].includes(unit.category) && unit.sub_category !== "with")
   .map(unit => unit.unit_name));
+const testsByName = new Map(testCatalogue.map(test => [test.name, test]));
 
 function normalizePrescriptionMedicines(medicines) {
   if (!Array.isArray(medicines) || medicines.length === 0) {
@@ -57,6 +59,52 @@ function normalizePrescriptionMedicines(medicines) {
   return { medicines: normalizedMedicines };
 }
 
+function normalizeSymptomAssessments(symptomAssessments, diagnosis, symptomDescription) {
+  const assessments = symptomAssessments == null
+    ? (diagnosis || symptomDescription ? [{ symptom: diagnosis || "", description: symptomDescription || "" }] : [])
+    : symptomAssessments;
+  if (!Array.isArray(assessments)) return { error: "Invalid clinical assessment details." };
+  const normalized = [];
+  for (const assessment of assessments) {
+    if (!assessment || typeof assessment !== "object" || Array.isArray(assessment) ||
+        typeof assessment.symptom !== "string" ||
+        (assessment.description != null && typeof assessment.description !== "string")) {
+      return { error: "Invalid clinical assessment details." };
+    }
+    const symptom = assessment.symptom.trim();
+    const description = (assessment.description || "").trim();
+    if (!symptom && description) return { error: "Choose a symptom for each description." };
+    if (symptom) normalized.push({ symptom, description });
+  }
+  return { assessments: normalized };
+}
+
+function normalizePrescribedTests(prescribedTests) {
+  if (!Array.isArray(prescribedTests)) return { error: "Invalid prescribed test details." };
+  const normalized = [];
+  for (const prescribedTest of prescribedTests) {
+    if (!prescribedTest || typeof prescribedTest !== "object" || Array.isArray(prescribedTest) ||
+        typeof prescribedTest.name !== "string" ||
+        (prescribedTest.subcategory != null && typeof prescribedTest.subcategory !== "string")) {
+      return { error: "Invalid prescribed test details." };
+    }
+    const name = prescribedTest.name.trim();
+    const test = testsByName.get(name);
+    if (!test) return { error: "Choose a valid prescribed test." };
+
+    const subcategories = test.subcategories.filter(subcategory =>
+      subcategory.trim().toLowerCase() !== "standard"
+    );
+    const subcategory = (prescribedTest.subcategory || "").trim();
+    if ((subcategories.length && !subcategories.includes(subcategory)) ||
+        (!subcategories.length && subcategory)) {
+      return { error: `Choose a valid subcategory for ${name}.` };
+    }
+    normalized.push({ name, subcategory });
+  }
+  return { prescribedTests: normalized };
+}
+
 router.get("/", async (req, res) => {
   try {
     const items = await Prescription.find({ clinicId: req.doctor.clinicId })
@@ -91,8 +139,12 @@ router.get("/:id", async (req, res) => {
 
 router.post("/", async (req, res) => {
   try {
-    const { patientId, diagnosis, complaints, medicines, advice, visitDate } = req.body;
+    const { patientId, diagnosis, symptomDescription, symptomAssessments, complaints, medicines, prescribedTests, advice, visitDate } = req.body;
     if (!patientId) return res.status(400).json({ message: "Select a patient." });
+    const normalizedAssessments = normalizeSymptomAssessments(symptomAssessments, diagnosis, symptomDescription);
+    if (normalizedAssessments.error) return res.status(400).json({ message: normalizedAssessments.error });
+    const normalizedTests = normalizePrescribedTests(prescribedTests == null ? [] : prescribedTests);
+    if (normalizedTests.error) return res.status(400).json({ message: normalizedTests.error });
     const patient = await Patient.findOne({ _id: patientId, clinicId: req.doctor.clinicId });
     if (!patient) return res.status(404).json({ message: "Patient not found in your clinic." });
     const normalizedMedicines = normalizePrescriptionMedicines(medicines);
@@ -100,9 +152,12 @@ router.post("/", async (req, res) => {
     const prescription = await Prescription.create({
       clinicId: req.doctor.clinicId,
       patient: patient._id,
-      diagnosis: diagnosis || "",
+      diagnosis: normalizedAssessments.assessments[0]?.symptom || "",
+      symptomDescription: normalizedAssessments.assessments[0]?.description || "",
+      symptomAssessments: normalizedAssessments.assessments,
       complaints: complaints || "",
       medicines: normalizedMedicines.medicines,
+      prescribedTests: normalizedTests.prescribedTests,
       advice: advice || "",
       visitDate: visitDate ? new Date(visitDate) : new Date()
     });
@@ -116,28 +171,35 @@ router.post("/", async (req, res) => {
 
 router.put("/:id", async (req, res) => {
   try {
-    const { patientId, diagnosis, complaints, medicines, advice } = req.body || {};
+    const { patientId, diagnosis, symptomDescription, symptomAssessments, complaints, medicines, prescribedTests, advice } = req.body || {};
     if (!patientId) return res.status(400).json({ message: "Select a patient." });
-    if ([diagnosis, complaints, advice].some(value => value != null && typeof value !== "string")) {
+    if ([complaints, advice].some(value => value != null && typeof value !== "string")) {
       return res.status(400).json({ message: "Invalid prescription details." });
     }
+    const normalizedAssessments = normalizeSymptomAssessments(symptomAssessments, diagnosis, symptomDescription);
+    if (normalizedAssessments.error) return res.status(400).json({ message: normalizedAssessments.error });
+    const normalizedTests = prescribedTests === undefined ? null : normalizePrescribedTests(prescribedTests);
+    if (normalizedTests && normalizedTests.error) return res.status(400).json({ message: normalizedTests.error });
     const normalizedMedicines = normalizePrescriptionMedicines(medicines);
     if (normalizedMedicines.error) return res.status(400).json({ message: normalizedMedicines.error });
 
     const patient = await Patient.findOne({ _id: patientId, clinicId: req.doctor.clinicId });
     if (!patient) return res.status(404).json({ message: "Patient not found in your clinic." });
 
+    const updateFields = {
+      patient: patient._id,
+      diagnosis: normalizedAssessments.assessments[0]?.symptom || "",
+      symptomDescription: normalizedAssessments.assessments[0]?.description || "",
+      symptomAssessments: normalizedAssessments.assessments,
+      complaints: complaints || "",
+      medicines: normalizedMedicines.medicines,
+      advice: advice || ""
+    };
+    if (normalizedTests) updateFields.prescribedTests = normalizedTests.prescribedTests;
+
     const prescription = await Prescription.findOneAndUpdate(
       { _id: req.params.id, clinicId: req.doctor.clinicId },
-      {
-        $set: {
-          patient: patient._id,
-          diagnosis: diagnosis || "",
-          complaints: complaints || "",
-          medicines: normalizedMedicines.medicines,
-          advice: advice || ""
-        }
-      },
+      { $set: updateFields },
       { new: true, runValidators: true }
     ).populate("patient", "name patientNumber");
     if (!prescription) return res.status(404).json({ message: "Prescription not found." });

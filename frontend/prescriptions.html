@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Prescriptions — AushadhiSetu</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<div id="splash-screen" class="splash-screen" role="status" aria-live="polite"><img class="splash-logo" src="https://res.cloudinary.com/bvvg5zgm/image/upload/f_auto,q_auto/Logo" alt="AushadhiSetu logo"><p class="splash-welcome">Welcome to AushadhiSetu</p></div>
 <div class="app-layout">
   <aside class="sidebar">
     <a class="side-brand" href="/dashboard.html"><span class="brand-mark small">A<span>S</span></span><span>AushadhiSetu<small>CLINIC PORTAL</small></span></a>
@@ -53,7 +54,11 @@
               </div>
               <p class="complaints-voice-status" id="complaintsVoiceStatus" role="status" aria-live="polite"></p>
             </div>
-            <label>Diagnosis / assessment<textarea name="diagnosis" rows="3" placeholder="Clinical assessment"></textarea></label>
+            <div class="symptom-assessment-field">
+              <span>Clinical assessment</span>
+              <div id="symptomAssessmentRows" class="symptom-assessment-rows"></div>
+              <button class="btn secondary small-btn add-symptom-btn" id="addSymptomAssessment" type="button">＋ Add symptom</button>
+            </div>
           </div>
         </section>
         <section class="prescription-form-section medicine-section">
@@ -71,9 +76,19 @@
             <p id="prescriptionItemsEmpty" class="prescription-items-empty">No items added yet. Choose Add medicine or Add composition to begin.</p>
           </div>
         </section>
+        <section class="prescription-form-section prescribed-tests-section">
+          <div class="medicine-head">
+            <div class="prescription-section-heading">
+              <span class="prescription-step">03</span>
+              <div><h4>Tests prescribed</h4><p>Add any tests recommended for this visit.</p></div>
+            </div>
+            <button class="btn secondary small-btn" type="button" id="addPrescribedTest" disabled>＋ Add test</button>
+          </div>
+          <div id="prescribedTestRows" class="prescribed-test-rows"></div>
+        </section>
         <section class="prescription-form-section">
           <div class="prescription-section-heading">
-            <span class="prescription-step">03</span>
+            <span class="prescription-step">04</span>
             <div><h4>Advice and follow-up</h4><p>Include any additional guidance for the patient.</p></div>
           </div>
           <label>Advice / follow-up<textarea name="advice" rows="3" placeholder="Diet, lifestyle, or follow-up advice"></textarea></label>

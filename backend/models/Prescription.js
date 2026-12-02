@@ -6,10 +6,22 @@ const compositionIngredientSchema = new mongoose.Schema({
   unit: { type: String, required: true, trim: true, maxlength: 100 }
 }, { _id: false });
 
+const symptomAssessmentSchema = new mongoose.Schema({
+  symptom: { type: String, trim: true, maxlength: 2000, default: "" },
+  description: { type: String, trim: true, maxlength: 2000, default: "" }
+}, { _id: false });
+
+const prescribedTestSchema = new mongoose.Schema({
+  name: { type: String, required: true, trim: true, maxlength: 150 },
+  subcategory: { type: String, trim: true, maxlength: 100, default: "" }
+}, { _id: false });
+
 const prescriptionSchema = new mongoose.Schema({
   clinicId: { type: String, required: true, index: true },
   patient: { type: mongoose.Schema.Types.ObjectId, ref: "Patient", required: true },
   diagnosis: { type: String, trim: true, maxlength: 2000, default: "" },
+  symptomDescription: { type: String, trim: true, maxlength: 2000, default: "" },
+  symptomAssessments: { type: [symptomAssessmentSchema], default: [] },
   complaints: { type: String, trim: true, maxlength: 2000, default: "" },
   medicines: [{
     kind: { type: String, enum: ["medicine", "composition"], default: "medicine" },
@@ -19,6 +31,7 @@ const prescriptionSchema = new mongoose.Schema({
     instructions: { type: String, trim: true, maxlength: 300, default: "" },
     ingredients: { type: [compositionIngredientSchema], default: [] }
   }],
+  prescribedTests: { type: [prescribedTestSchema], default: [] },
   advice: { type: String, trim: true, maxlength: 2000, default: "" },
   visitDate: { type: Date, default: Date.now }
 }, { timestamps: true });

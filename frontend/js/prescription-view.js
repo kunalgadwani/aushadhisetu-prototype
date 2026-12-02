@@ -51,6 +51,12 @@ function renderPrescription(prescription, doctor) {
     doctor.registrationNumber && `Reg. No. ${doctor.registrationNumber}`
   ].filter(Boolean);
   const medicines = Array.isArray(prescription.medicines) ? prescription.medicines : [];
+  const prescribedTests = Array.isArray(prescription.prescribedTests) ? prescription.prescribedTests : [];
+  const symptomAssessments = Array.isArray(prescription.symptomAssessments) && prescription.symptomAssessments.length
+    ? prescription.symptomAssessments
+    : (prescription.diagnosis || prescription.symptomDescription)
+      ? [{ symptom: prescription.diagnosis || "", description: prescription.symptomDescription || "" }]
+      : [];
 
   prescriptionContent.innerHTML = `
     <header class="prescription-letterhead">
@@ -85,7 +91,10 @@ function renderPrescription(prescription, doctor) {
       <h3>Visit notes</h3>
       <div class="prescription-visit-grid">
         <p><strong>Chief complaints</strong><span>${escapeHTML(prescription.complaints || "—")}</span></p>
-        <p><strong>Diagnosis / assessment</strong><span>${escapeHTML(prescription.diagnosis || "—")}</span></p>
+        ${symptomAssessments.length ? symptomAssessments.map((assessment, index) => `
+          <p><strong>${symptomAssessments.length > 1 ? `Symptom ${index + 1}` : "Clinical assessment"}</strong><span>${escapeHTML(assessment.symptom || "—")}</span></p>
+          ${assessment.description ? `<p><strong>Description</strong><span>${escapeHTML(assessment.description)}</span></p>` : ""}
+        `).join("") : `<p><strong>Clinical assessment</strong><span>—</span></p>`}
       </div>
     </section>
     <section class="prescription-print-section">
@@ -109,6 +118,14 @@ function renderPrescription(prescription, doctor) {
         </tbody>
       </table>
     </section>
+    ${prescribedTests.length ? `
+      <section class="prescription-print-section prescription-tests">
+        <h3>Tests prescribed</h3>
+        <ul>${prescribedTests.map(test => `
+          <li>${escapeHTML(test.name || "Test")}${test.subcategory ? ` — ${escapeHTML(test.subcategory)}` : ""}</li>
+        `).join("")}</ul>
+      </section>
+    ` : ""}
     <section class="prescription-print-section prescription-advice">
       <h3>Advice / follow-up</h3>
       <p>${escapeHTML(prescription.advice || "—")}</p>

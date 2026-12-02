@@ -1,4 +1,48 @@
 const API = "";
+let splashAssetsLoaded = document.readyState === "complete";
+let splashMinimumDurationElapsed = false;
+let splashTimer;
+function removeSplashWhenReady() {
+  if (splashAssetsLoaded && splashMinimumDurationElapsed) {
+    document.getElementById("splash-screen")?.remove();
+  }
+}
+function showSplash(navigation = false) {
+  let splash = document.getElementById("splash-screen");
+  if (!splash) {
+    splash = document.createElement("div");
+    splash.id = "splash-screen";
+    splash.className = "splash-screen";
+    splash.setAttribute("role", "status");
+    splash.setAttribute("aria-live", "polite");
+    const logo = document.createElement("img");
+    logo.className = "splash-logo";
+    logo.src = "https://res.cloudinary.com/bvvg5zgm/image/upload/f_auto,q_auto/Logo";
+    logo.alt = "AushadhiSetu logo";
+    const welcome = document.createElement("p");
+    welcome.className = "splash-welcome";
+    welcome.textContent = "Welcome to AushadhiSetu";
+    splash.append(logo, welcome);
+    document.body.prepend(splash);
+  }
+
+  splash.classList.toggle("splash-screen--navigation", navigation);
+  splashMinimumDurationElapsed = false;
+  window.clearTimeout(splashTimer);
+  splashTimer = window.setTimeout(() => {
+    splashMinimumDurationElapsed = true;
+    removeSplashWhenReady();
+  }, 5000);
+}
+if (!splashAssetsLoaded) {
+  window.addEventListener("load", () => {
+    splashAssetsLoaded = true;
+    removeSplashWhenReady();
+  }, { once: true });
+}
+const isSidebarNavigation = sessionStorage.getItem("as_splash_navigation") === "true";
+sessionStorage.removeItem("as_splash_navigation");
+showSplash(isSidebarNavigation);
 const token = () => localStorage.getItem("as_token");
 const savedDoctor = () => {
   try { return JSON.parse(localStorage.getItem("as_doctor") || "null"); } catch { return null; }
@@ -186,5 +230,15 @@ document.querySelectorAll(".sidebar nav").forEach(nav => {
   });
 });
 document.addEventListener("click", event => {
-  if (event.target.closest("[data-logout]")) logout();
+  if (event.target.closest("[data-logout]")) {
+    logout();
+    return;
+  }
+  const navLink = event.target.closest(".sidebar nav a[href]");
+  if (!navLink || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+      (navLink.target && navLink.target !== "_self") || navLink.hasAttribute("download") ||
+      new URL(navLink.href, location.href).origin !== location.origin) return;
+  sessionStorage.setItem("as_splash_navigation", "true");
+  showSplash(true);
 });
