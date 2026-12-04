@@ -1,3 +1,18 @@
+const patientDetailsReturnUrl = `${location.pathname}${location.search}`;
+
+document.querySelector(".patient-record-tabs").addEventListener("click", event => {
+  const selectedTab = event.target.closest("[data-patient-record-tab]");
+  if (!selectedTab) return;
+  document.querySelectorAll("[data-patient-record-tab]").forEach(tab => {
+    const active = tab === selectedTab;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-pressed", String(active));
+  });
+  document.querySelectorAll("[data-patient-record-panel]").forEach(panel => {
+    panel.hidden = panel.dataset.patientRecordPanel !== selectedTab.dataset.patientRecordTab;
+  });
+});
+
 if (requireLogin()) initPatientDetails();
 
 async function initPatientDetails() {
@@ -6,6 +21,7 @@ async function initPatientDetails() {
     showAlert("alert", "Select a patient from the patient directory.");
     document.getElementById("patientProfile").innerHTML = '<p class="muted">Patient details are unavailable.</p>';
     document.getElementById("patientVisits").innerHTML = '<p class="muted">Visit history is unavailable.</p>';
+    document.getElementById("patientBills").innerHTML = '<p class="muted">Bill history is unavailable.</p>';
     return;
   }
 
@@ -17,11 +33,13 @@ async function initPatientDetails() {
     ]);
     renderPatient(patient);
     renderPatientVisits(visits);
+    renderPatientBills(visits);
     document.title = `${patient.name} — AushadhiSetu`;
   } catch (error) {
     showAlert("alert", error.message);
     document.getElementById("patientProfile").innerHTML = '<p class="muted">Could not load this patient.</p>';
     document.getElementById("patientVisits").innerHTML = '<p class="muted">Could not load visit history.</p>';
+    document.getElementById("patientBills").innerHTML = '<p class="muted">Could not load bills.</p>';
   }
 }
 
@@ -61,11 +79,11 @@ function formatPatientHistory(disease, description) {
 function renderPatientVisits(visits) {
   const host = document.getElementById("patientVisits");
   host.innerHTML = visits.length ? visits.map(visit => `
-    <article class="patient-visit-card">
-      <div class="patient-visit-head">
+    <details class="patient-visit-card">
+      <summary class="patient-visit-head">
         <div><p class="eyebrow">VISIT</p><h4>${escapeHTML(visit.diagnosis || "Visit recorded")}</h4></div>
         <time>${formatDate(visit.visitDate)}</time>
-      </div>
+      </summary>
       <div class="patient-visit-summary">
         <p><strong>Complaints</strong><span>${escapeHTML(visit.complaints || "—")}</span></p>
         <p><strong>Clinical assessment</strong><span>${escapeHTML(formatVisitAssessments(visit))}</span></p>
@@ -81,8 +99,38 @@ function renderPatientVisits(visits) {
           return `<li><span>${escapeHTML(medicine.name || "Prescription item")}</span><small>${escapeHTML(details || "No dosage details")}</small></li>`;
         }).join("")}</ul>` : '<p class="muted">No medicines recorded.</p>'}
       </div>
-    </article>
+      <a class="prescription-action" href="${withReturnTo(`/prescription-view.html?id=${encodeURIComponent(visit._id)}`, patientDetailsReturnUrl)}">View prescription</a>
+    </details>
   `).join("") : '<div class="patient-empty-visits"><span class="quick-icon green">▤</span><strong>No visits recorded yet</strong><p class="muted">Prescriptions for this patient will appear here.</p></div>';
+}
+
+function renderPatientBills(visits) {
+  const bills = visits
+    .filter(visit => visit.bill?.billNumber)
+    .sort((left, right) =>
+      new Date(right.bill.issuedAt || right.visitDate) - new Date(left.bill.issuedAt || left.visitDate)
+    );
+  const host = document.getElementById("patientBills");
+  host.innerHTML = bills.length ? bills.map(visit => {
+    const bill = visit.bill;
+    const total = bill.diagnosisFee + (bill.medicineItems || [])
+      .reduce((sum, item) => sum + item.price, 0);
+    return `
+      <article class="patient-bill-card">
+        <div><strong>${escapeHTML(bill.billNumber)}</strong><small>${formatDate(bill.issuedAt || visit.visitDate)}</small></div>
+        <strong class="patient-bill-total">${formatPatientBillCurrency(total)}</strong>
+        <a class="prescription-action" href="${withReturnTo(`/prescription-bill.html?id=${encodeURIComponent(visit._id)}`, patientDetailsReturnUrl)}">View bill</a>
+      </article>
+    `;
+  }).join("") : '<div class="patient-empty-bills"><strong>No bills recorded yet</strong><p class="muted">Bills for this patient will appear here.</p></div>';
+}
+
+function formatPatientBillCurrency(amount) {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    minimumFractionDigits: 2
+  }).format(amount);
 }
 
 function formatVisitAssessments(visit) {

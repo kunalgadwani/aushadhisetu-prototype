@@ -1,5 +1,13 @@
 const billContent = document.getElementById("billContent");
-const billPrescriptionId = new URLSearchParams(location.search).get("id");
+const billSearchParams = new URLSearchParams(location.search);
+const billPrescriptionId = billSearchParams.get("id");
+const fallbackReturnUrl = billPrescriptionId
+  ? `/prescription-view.html?id=${encodeURIComponent(billPrescriptionId)}`
+  : "/prescriptions.html";
+document.getElementById("backToOrigin").href =
+  localReturnPath(billSearchParams.get("returnTo"), fallbackReturnUrl);
+document.getElementById("backToOrigin").textContent =
+  returnLinkText(document.getElementById("backToOrigin").href);
 
 document.getElementById("printBillDocument").addEventListener("click", () => window.print());
 
@@ -7,21 +15,23 @@ if (requireLogin()) initBillPage();
 
 async function initBillPage() {
   if (!billPrescriptionId) {
-    showBillPageError("Bill details are unavailable. Open Print bill from a prescription to generate it.");
+    showBillPageError("Bill details are unavailable. Open the Bill section on a prescription to create one.");
     return;
   }
 
   try {
-    const bill = loadBillDetails(billPrescriptionId);
     const prescription = await api(`/prescriptions/${encodeURIComponent(billPrescriptionId)}`);
-    const medicines = Array.isArray(prescription.medicines) ? prescription.medicines : [];
-    if (bill.medicinePrices.length !== medicines.length) {
-      throw new Error("The medicine prices do not match this prescription. Please generate the bill again.");
+    const bill = prescription.bill;
+    if (!bill || typeof bill.billNumber !== "string" ||
+        typeof bill.diagnosisFee !== "number" || !Number.isFinite(bill.diagnosisFee) || bill.diagnosisFee < 0 ||
+        !Array.isArray(bill.medicineItems) ||
+        bill.medicineItems.some(item =>
+          typeof item.name !== "string" ||
+          typeof item.price !== "number" || !Number.isFinite(item.price) || item.price < 0)) {
+      throw new Error("No valid bill is recorded for this visit.");
     }
 
     renderBill(prescription, bill, savedDoctor() || {});
-    document.getElementById("backToPrescription").href =
-      `/prescription-view.html?id=${encodeURIComponent(billPrescriptionId)}`;
     document.getElementById("printBillDocument").disabled = false;
     document.title = `Bill for ${prescription.patient.name} — AushadhiSetu`;
   } catch (error) {
@@ -29,25 +39,11 @@ async function initBillPage() {
   }
 }
 
-function loadBillDetails(prescriptionId) {
-  const savedBill = sessionStorage.getItem(`as_prescription_bill_${prescriptionId}`);
-  if (!savedBill) {
-    throw new Error("Bill details are unavailable. Open Print bill from a prescription to generate it.");
-  }
-  const bill = JSON.parse(savedBill);
-  if (!bill || bill.prescriptionId !== prescriptionId ||
-      typeof bill.diagnosisFee !== "number" || !Number.isFinite(bill.diagnosisFee) || bill.diagnosisFee < 0 ||
-      !Array.isArray(bill.medicinePrices) ||
-      bill.medicinePrices.some(price => typeof price !== "number" || !Number.isFinite(price) || price < 0)) {
-    throw new Error("Bill details are invalid. Please generate the bill again.");
-  }
-  return bill;
-}
-
 function renderBill(prescription, bill, doctor) {
   const patient = prescription.patient;
-  const medicines = prescription.medicines || [];
-  const total = bill.diagnosisFee + bill.medicinePrices.reduce((sum, price) => sum + price, 0);
+  const medicines = bill.medicineItems || [];
+  const medicineTotal = medicines.reduce((sum, item) => sum + item.price, 0);
+  const total = bill.diagnosisFee + medicineTotal;
   const clinicName = doctor.clinicName || "Clinic / hospital name";
   const logoText = clinicName.trim().slice(0, 2).toUpperCase() || "AS";
   const clinicContact = [
@@ -75,8 +71,8 @@ function renderBill(prescription, bill, doctor) {
       ${doctorCredentials.length ? `<span>${doctorCredentials.map(escapeHTML).join(" · ")}</span>` : ""}
     </div>
     <div class="prescription-title-row">
-      <div><p class="eyebrow">PAYMENT DETAILS</p><h2>Patient bill</h2></div>
-      <p><strong>Bill date</strong><span>${escapeHTML(formatDate(new Date()))}</span></p>
+      <div><p class="eyebrow">PAYMENT DETAILS</p><h2>Patient bill</h2><p class="bill-number">${escapeHTML(bill.billNumber)}</p></div>
+      <p><strong>Bill date</strong><span>${escapeHTML(formatDate(bill.issuedAt))}</span></p>
     </div>
     <section class="prescription-print-section prescription-patient-summary">
       <h3>Patient details</h3>
@@ -93,17 +89,15 @@ function renderBill(prescription, bill, doctor) {
       <table class="prescription-medicine-table bill-items-table">
         <thead><tr><th>#</th><th>Description</th><th class="bill-amount-cell">Amount</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td><strong>Diagnosis / consultation fee</strong>${prescription.diagnosis ? `<small>${escapeHTML(prescription.diagnosis)}</small>` : ""}</td><td class="bill-amount-cell">${formatCurrency(bill.diagnosisFee)}</td></tr>
-          ${medicines.map((medicine, index) => `
+          <tr><td>1</td><td><strong>Diagnosis / consultation fee</strong>${bill.diagnosis ? `<small>${escapeHTML(bill.diagnosis)}</small>` : ""}</td><td class="bill-amount-cell">${formatCurrency(bill.diagnosisFee)}</td></tr>
+          ${medicines.map((item, index) => `
             <tr>
               <td>${index + 2}</td>
               <td>
-                <strong>${escapeHTML(medicine.name || `Medicine ${index + 1}`)}</strong>
-                ${medicine.kind === "composition" && Array.isArray(medicine.ingredients)
-                  ? `<small>Ingredients: ${medicine.ingredients.map(ingredient => `${escapeHTML(ingredient.quantity)} ${escapeHTML(ingredient.unit)} ${escapeHTML(ingredient.name)}`).join(" + ")}</small>`
-                  : medicine.dosage ? `<small>Dose: ${escapeHTML(medicine.dosage)}</small>` : ""}
+                <strong>${escapeHTML(item.name || `Medicine ${index + 1}`)}</strong>
+                ${item.details ? `<small>${escapeHTML(item.details)}</small>` : ""}
               </td>
-              <td class="bill-amount-cell">${formatCurrency(bill.medicinePrices[index])}</td>
+              <td class="bill-amount-cell">${formatCurrency(item.price)}</td>
             </tr>
           `).join("")}
         </tbody>
@@ -111,7 +105,7 @@ function renderBill(prescription, bill, doctor) {
       <p class="bill-price-note">Prices are entered per prescribed medicine or composition.</p>
       <div class="bill-total-box">
         <p><span>Diagnosis / consultation fee</span><strong>${formatCurrency(bill.diagnosisFee)}</strong></p>
-        <p><span>Medicines and compositions</span><strong>${formatCurrency(bill.medicinePrices.reduce((sum, price) => sum + price, 0))}</strong></p>
+        <p><span>Medicines and compositions</span><strong>${formatCurrency(medicineTotal)}</strong></p>
         <p class="bill-grand-total"><span>Total payable</span><strong>${formatCurrency(total)}</strong></p>
       </div>
     </section>

@@ -16,6 +16,20 @@ const prescribedTestSchema = new mongoose.Schema({
   subcategory: { type: String, trim: true, maxlength: 100, default: "" }
 }, { _id: false });
 
+const billItemSchema = new mongoose.Schema({
+  name: { type: String, required: true, trim: true, maxlength: 150 },
+  details: { type: String, trim: true, maxlength: 2000, default: "" },
+  price: { type: Number, required: true, min: 0 }
+}, { _id: false });
+
+const billSchema = new mongoose.Schema({
+  billNumber: { type: String, required: true, trim: true, maxlength: 70 },
+  diagnosis: { type: String, trim: true, maxlength: 2000, default: "" },
+  diagnosisFee: { type: Number, required: true, min: 0 },
+  medicineItems: { type: [billItemSchema], default: [] },
+  issuedAt: { type: Date, required: true, default: Date.now }
+}, { _id: false });
+
 const prescriptionSchema = new mongoose.Schema({
   clinicId: { type: String, required: true, index: true },
   patient: { type: mongoose.Schema.Types.ObjectId, ref: "Patient", required: true },
@@ -33,6 +47,7 @@ const prescriptionSchema = new mongoose.Schema({
   }],
   prescribedTests: { type: [prescribedTestSchema], default: [] },
   advice: { type: String, trim: true, maxlength: 2000, default: "" },
+  bill: { type: billSchema, default: undefined },
   visitDate: { type: Date, default: Date.now }
 }, { timestamps: true });
 

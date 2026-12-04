@@ -1,9 +1,14 @@
 const prescriptionContent = document.getElementById("prescriptionContent");
-const prescriptionId = new URLSearchParams(location.search).get("id");
+const prescriptionSearchParams = new URLSearchParams(location.search);
+const prescriptionId = prescriptionSearchParams.get("id");
+const prescriptionReturnUrl = localReturnPath(prescriptionSearchParams.get("returnTo"), "/prescriptions.html");
 const billDialog = document.getElementById("billDialog");
 const billForm = document.getElementById("billForm");
 let loadedPrescription = null;
 
+const backToOrigin = document.getElementById("backToOrigin");
+backToOrigin.href = prescriptionReturnUrl;
+backToOrigin.textContent = returnLinkText(prescriptionReturnUrl);
 document.getElementById("printPrescription").addEventListener("click", () => window.print());
 document.getElementById("openBillDialog").addEventListener("click", openBillDialog);
 document.getElementById("closeBillDialog").addEventListener("click", () => billDialog.close());
@@ -27,9 +32,9 @@ async function initPrescriptionView() {
     const prescription = await api(`/prescriptions/${encodeURIComponent(prescriptionId)}`);
     loadedPrescription = prescription;
     renderPrescription(prescription, savedDoctor() || {});
+    renderBillRecord(prescription);
     document.title = `Prescription for ${prescription.patient.name} — AushadhiSetu`;
     document.getElementById("printPrescription").disabled = false;
-    document.getElementById("openBillDialog").disabled = false;
   } catch (error) {
     showAlert("prescriptionViewAlert", error.message);
     prescriptionContent.innerHTML = '<p class="muted">Could not load this prescription.</p>';
@@ -137,6 +142,36 @@ function renderPrescription(prescription, doctor) {
   `;
 }
 
+function renderBillRecord(prescription) {
+  const bill = prescription.bill;
+  const billContent = document.getElementById("billRecordContent");
+  const createBillButton = document.getElementById("openBillDialog");
+  const viewBillLink = document.getElementById("viewBillRecord");
+  if (!bill) {
+    billContent.innerHTML = '<p class="muted">No bill has been recorded for this visit yet.</p>';
+    createBillButton.disabled = false;
+    viewBillLink.classList.add("hidden");
+    return;
+  }
+
+  const total = bill.diagnosisFee + (bill.medicineItems || [])
+    .reduce((sum, item) => sum + item.price, 0);
+  billContent.innerHTML = `
+    <div class="bill-record-summary">
+      <p><strong>Bill number</strong><span>${escapeHTML(bill.billNumber)}</span></p>
+      <p><strong>Bill date</strong><span>${escapeHTML(formatDate(bill.issuedAt))}</span></p>
+      <p><strong>Total</strong><span>${formatCurrency(total)}</span></p>
+    </div>
+  `;
+  createBillButton.disabled = true;
+  createBillButton.textContent = "Bill recorded";
+  viewBillLink.href = withReturnTo(
+    `/prescription-bill.html?id=${encodeURIComponent(prescription._id)}`,
+    `${location.pathname}${location.search}`
+  );
+  viewBillLink.classList.remove("hidden");
+}
+
 function getPatientAge(patient) {
   if (!patient.dateOfBirth) {
     return patient.age == null ? "—" : formatPatientAge(patient.age);
@@ -194,21 +229,34 @@ function updateBillTotal() {
   document.getElementById("billTotalPreview").textContent = formatCurrency(total);
 }
 
-function generateBill(event) {
+async function generateBill(event) {
   event.preventDefault();
   if (!loadedPrescription || !billForm.reportValidity()) return;
 
-  const bill = {
-    prescriptionId: loadedPrescription._id,
+  const billDetails = {
     diagnosisFee: Number(billForm.elements.diagnosisFee.value),
     medicinePrices: [...billForm.querySelectorAll('[name="medicinePrice"]')].map(input => Number(input.value))
   };
+  const submitButton = billForm.querySelector('[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = "Saving bill…";
   try {
-    sessionStorage.setItem(`as_prescription_bill_${loadedPrescription._id}`, JSON.stringify(bill));
-    window.location.assign(`/prescription-bill.html?id=${encodeURIComponent(loadedPrescription._id)}`);
+    const savedPrescription = await api(
+      `/prescriptions/${encodeURIComponent(loadedPrescription._id)}/bill`,
+      { method: "POST", body: JSON.stringify(billDetails) }
+    );
+    loadedPrescription = savedPrescription;
+    renderBillRecord(savedPrescription);
+    billDialog.close();
+    window.location.assign(withReturnTo(
+      `/prescription-bill.html?id=${encodeURIComponent(savedPrescription._id)}`,
+      `${location.pathname}${location.search}`
+    ));
   } catch (error) {
-    console.error("Could not prepare prescription bill:", error);
-    showAlert("billDialogAlert", "Could not prepare the bill. Please try again.");
+    showAlert("billDialogAlert", error.message);
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Generate bill";
   }
 }
 

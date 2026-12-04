@@ -57,7 +57,7 @@ router.post("/register", async (req, res) => {
       return res.status(400).json({ message: "Clinic header details must be text." });
     }
     if (clinicName.trim().length > 120 || clinicAddress.trim().length > 500 ||
-        clinicHours.trim().length > 100 || registrationNumber.trim().length > 60) {
+        clinicHours.trim().length > 500 || registrationNumber.trim().length > 60) {
       return res.status(400).json({ message: "Clinic header details exceed the allowed limits." });
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -130,7 +130,7 @@ router.put("/profile", auth, async (req, res) => {
     if (name.trim().length > 100 || email.trim().length > 254 || mobile.trim().length > 40 ||
         qualification.trim().length > 160 || specialization.trim().length > 160 ||
         clinicName.trim().length > 120 ||
-        clinicAddress.trim().length > 500 || clinicHours.trim().length > 100 ||
+        clinicAddress.trim().length > 500 || clinicHours.trim().length > 500 ||
         registrationNumber.trim().length > 60) {
       return res.status(400).json({ message: "Profile details exceed the allowed limits." });
     }
@@ -205,7 +205,7 @@ router.put("/clinic-profile", auth, async (req, res) => {
       return res.status(400).json({ message: "Clinic header details must be text." });
     }
     if (clinicName.trim().length > 120 || clinicAddress.trim().length > 500 ||
-        clinicHours.trim().length > 100 || registrationNumber.trim().length > 60) {
+        clinicHours.trim().length > 500 || registrationNumber.trim().length > 60) {
       return res.status(400).json({ message: "Clinic header details exceed the allowed limits." });
     }
     const doctor = await Doctor.findByIdAndUpdate(

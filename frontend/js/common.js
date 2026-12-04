@@ -7,7 +7,7 @@ function removeSplashWhenReady() {
     document.getElementById("splash-screen")?.remove();
   }
 }
-function showSplash(navigation = false) {
+function showSplash() {
   let splash = document.getElementById("splash-screen");
   if (!splash) {
     splash = document.createElement("div");
@@ -26,7 +26,6 @@ function showSplash(navigation = false) {
     document.body.prepend(splash);
   }
 
-  splash.classList.toggle("splash-screen--navigation", navigation);
   splashMinimumDurationElapsed = false;
   window.clearTimeout(splashTimer);
   splashTimer = window.setTimeout(() => {
@@ -34,15 +33,15 @@ function showSplash(navigation = false) {
     removeSplashWhenReady();
   }, 5000);
 }
-if (!splashAssetsLoaded) {
-  window.addEventListener("load", () => {
-    splashAssetsLoaded = true;
-    removeSplashWhenReady();
-  }, { once: true });
+if (["/", "/index.html"].includes(location.pathname)) {
+  if (!splashAssetsLoaded) {
+    window.addEventListener("load", () => {
+      splashAssetsLoaded = true;
+      removeSplashWhenReady();
+    }, { once: true });
+  }
+  showSplash();
 }
-const isSidebarNavigation = sessionStorage.getItem("as_splash_navigation") === "true";
-sessionStorage.removeItem("as_splash_navigation");
-showSplash(isSidebarNavigation);
 const token = () => localStorage.getItem("as_token");
 const savedDoctor = () => {
   try { return JSON.parse(localStorage.getItem("as_doctor") || "null"); } catch { return null; }
@@ -84,6 +83,30 @@ function showAlert(target, message, type = "error") {
 function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 }
+function localReturnPath(value, fallback) {
+  if (!value) return fallback;
+  try {
+    const url = new URL(value, location.origin);
+    const allowedPaths = ["/prescriptions.html", "/patient-details.html", "/prescription-view.html"];
+    if (url.origin !== location.origin || !allowedPaths.includes(url.pathname)) return fallback;
+    if (url.pathname !== "/prescriptions.html" && !url.searchParams.has("id")) return fallback;
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return fallback;
+  }
+}
+function returnLinkText(value) {
+  const pathname = new URL(value, location.origin).pathname;
+  if (pathname === "/patient-details.html") return "← Back to patient details";
+  if (pathname === "/prescription-view.html") return "← Back to prescription";
+  return "← Back to prescriptions";
+}
+function withReturnTo(path, returnTo) {
+  const url = new URL(path, location.origin);
+  if (url.origin !== location.origin) throw new Error("Return links must stay within this site.");
+  url.searchParams.set("returnTo", returnTo);
+  return `${url.pathname}${url.search}${url.hash}`;
+}
 function formatDate(value) {
   return new Date(value).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
 }
@@ -123,22 +146,81 @@ function formatClinicHours(values) {
 }
 function initializeClinicHoursInput(form) {
   const group = form.querySelector("[data-clinic-hours]");
+  const intervalsContainer = group.querySelector("[data-clinic-hours-intervals]");
+  const intervalTemplate = intervalsContainer.querySelector("[data-clinic-hours-interval]").cloneNode(true);
+  const addButton = group.querySelector("[data-clinic-hours-add]");
   const hiddenInput = group.querySelector('input[name="clinicHours"]');
-  const timeInputs = [...group.querySelectorAll("[data-clinic-time-part]")];
   const hoursOutput = group.querySelector("[data-clinic-hours-output]");
   const savedHoursNotice = group.querySelector("[data-clinic-hours-notice]");
   const clearButton = group.querySelector("[data-clinic-hours-clear]");
   let edited = false;
 
-  function setValue(value = "") {
-    const parsed = parseClinicHours(value);
-    hiddenInput.value = parsed ? formatClinicHours(parsed) : value;
-    timeInputs.forEach(input => {
-      input.value = parsed ? parsed[input.dataset.clinicTimePart] : "";
-      input.setCustomValidity("");
+  function intervalValues(interval) {
+    return Object.fromEntries([...interval.querySelectorAll("[data-clinic-time-part]")].map(input => [
+      input.dataset.clinicTimePart,
+      input.value
+    ]));
+  }
+
+  function updateRemoveButtons() {
+    const intervals = [...intervalsContainer.querySelectorAll("[data-clinic-hours-interval]")];
+    intervals.forEach(interval => {
+      interval.querySelector("[data-clinic-hours-remove]")?.remove();
+      if (intervals.length < 2) return;
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "clinic-hours-remove";
+      removeButton.dataset.clinicHoursRemove = "";
+      removeButton.setAttribute("aria-label", "Remove clinic hours interval");
+      removeButton.textContent = "−";
+      removeButton.addEventListener("click", () => {
+        interval.remove();
+        if (!intervalsContainer.querySelector("[data-clinic-hours-interval]")) {
+          renderIntervals([null]);
+        } else {
+          updateRemoveButtons();
+        }
+        edited = true;
+        updateValue();
+      });
+      interval.appendChild(removeButton);
     });
-    hoursOutput.textContent = parsed ? formatClinicHours(parsed) : "";
-    savedHoursNotice.textContent = value && !parsed
+  }
+
+  function bindInterval(interval) {
+    interval.querySelectorAll("[data-clinic-time-part]").forEach(input => {
+      const handleChange = () => {
+        edited = true;
+        updateValue();
+      };
+      input.addEventListener("input", handleChange);
+      input.addEventListener("change", handleChange);
+    });
+  }
+
+  function renderIntervals(valuesList) {
+    intervalsContainer.innerHTML = "";
+    valuesList.forEach(values => {
+      const interval = intervalTemplate.cloneNode(true);
+      interval.querySelectorAll("[data-clinic-time-part]").forEach(input => {
+        input.value = values ? values[input.dataset.clinicTimePart] || "" : "";
+        input.setCustomValidity("");
+      });
+      intervalsContainer.appendChild(interval);
+      bindInterval(interval);
+    });
+    updateRemoveButtons();
+  }
+
+  function setValue(value = "") {
+    const parsed = value ? value.split(/\s*;\s*/).map(parseClinicHours) : [];
+    const validIntervals = parsed.length && parsed.every(Boolean) ? parsed : null;
+    renderIntervals(validIntervals || [null]);
+    hiddenInput.value = validIntervals
+      ? validIntervals.map(formatClinicHours).join("; ")
+      : value;
+    hoursOutput.textContent = validIntervals ? hiddenInput.value : "";
+    savedHoursNotice.textContent = value && !validIntervals
       ? `Saved hours: ${value}. Enter a new interval to replace them.`
       : "";
     savedHoursNotice.hidden = !savedHoursNotice.textContent;
@@ -146,50 +228,54 @@ function initializeClinicHoursInput(form) {
   }
 
   function updateValue() {
-    timeInputs.forEach(input => input.setCustomValidity(""));
+    const intervals = [...intervalsContainer.querySelectorAll("[data-clinic-hours-interval]")];
+    intervals.forEach(interval => {
+      interval.querySelectorAll("[data-clinic-time-part]").forEach(input => input.setCustomValidity(""));
+    });
     savedHoursNotice.hidden = true;
-    const hasValue = timeInputs.some(input => input.value !== "");
-    if (!hasValue) {
+    const valuesList = [];
+    let invalid = false;
+    intervals.forEach((interval, index) => {
+      const inputs = [...interval.querySelectorAll("[data-clinic-time-part]")];
+      const hasValue = inputs.some(input => input.value !== "");
+      if (!hasValue && intervals.length === 1 && index === 0) return;
+      if (!hasValue) {
+        inputs[0].setCustomValidity("Complete this interval or remove it.");
+        invalid = true;
+        return;
+      }
+      const missingInput = inputs.find(input => input.value === "");
+      if (missingInput) {
+        missingInput.setCustomValidity("Complete both clinic hours or remove this interval.");
+        invalid = true;
+        return;
+      }
+      if (inputs.some(input => !input.checkValidity())) {
+        invalid = true;
+        return;
+      }
+      valuesList.push(intervalValues(interval));
+    });
+    if (invalid) {
       hiddenInput.value = "";
       hoursOutput.textContent = "";
-      savedHoursNotice.hidden = true;
       return;
     }
 
-    const missingInput = timeInputs.find(input => input.value === "");
-    if (missingInput) {
-      hiddenInput.value = "";
-      hoursOutput.textContent = "";
-      missingInput.setCustomValidity("Complete both clinic hours or clear them.");
-      return;
-    }
-
-    if (timeInputs.some(input => !input.checkValidity())) {
-      hiddenInput.value = "";
-      hoursOutput.textContent = "";
-      return;
-    }
-
-    const values = Object.fromEntries(timeInputs.map(input => [
-      input.dataset.clinicTimePart,
-      input.value
-    ]));
-    hiddenInput.value = formatClinicHours(values);
+    hiddenInput.value = valuesList.map(formatClinicHours).join("; ");
     hoursOutput.textContent = hiddenInput.value;
-    savedHoursNotice.hidden = true;
   }
 
-  timeInputs.forEach(input => {
-    const handleChange = () => {
-      edited = true;
-      updateValue();
-    };
-    input.addEventListener("input", handleChange);
-    input.addEventListener("change", handleChange);
+  addButton.addEventListener("click", () => {
+    const currentIntervals = [...intervalsContainer.querySelectorAll("[data-clinic-hours-interval]")]
+      .map(intervalValues);
+    renderIntervals([...currentIntervals, null]);
+    edited = true;
+    updateValue();
   });
   clearButton.addEventListener("click", () => {
     edited = true;
-    timeInputs.forEach(input => { input.value = ""; });
+    renderIntervals([null]);
     updateValue();
   });
   form.addEventListener("submit", () => {
@@ -228,17 +314,39 @@ document.querySelectorAll(".sidebar nav").forEach(nav => {
     }
     nav.appendChild(link);
   });
+  nav.querySelectorAll(".nav-link").forEach(link => {
+    const label = link.querySelector("span")?.textContent.trim();
+    if (label) {
+      link.setAttribute("aria-label", label);
+      link.title = label;
+    }
+  });
+});
+document.querySelectorAll(".sidebar").forEach(sidebar => {
+  const layout = sidebar.closest(".app-layout");
+  if (!layout) return;
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "sidebar-toggle";
+  toggle.setAttribute("aria-controls", "sidebar-navigation");
+  sidebar.querySelector("[data-logout]")?.setAttribute("aria-label", "Sign out");
+  toggle.addEventListener("click", () => {
+    const collapsed = layout.classList.toggle("sidebar-collapsed");
+    localStorage.setItem("as_sidebar_collapsed", String(collapsed));
+    toggle.setAttribute("aria-expanded", String(!collapsed));
+    toggle.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+    toggle.textContent = collapsed ? "›" : "‹";
+  });
+  sidebar.querySelector("nav").id = "sidebar-navigation";
+  sidebar.appendChild(toggle);
+  const collapsed = localStorage.getItem("as_sidebar_collapsed") === "true";
+  layout.classList.toggle("sidebar-collapsed", collapsed);
+  toggle.setAttribute("aria-expanded", String(!collapsed));
+  toggle.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+  toggle.textContent = collapsed ? "›" : "‹";
 });
 document.addEventListener("click", event => {
   if (event.target.closest("[data-logout]")) {
     logout();
-    return;
   }
-  const navLink = event.target.closest(".sidebar nav a[href]");
-  if (!navLink || event.defaultPrevented || event.button !== 0 ||
-      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
-      (navLink.target && navLink.target !== "_self") || navLink.hasAttribute("download") ||
-      new URL(navLink.href, location.href).origin !== location.origin) return;
-  sessionStorage.setItem("as_splash_navigation", "true");
-  showSplash(true);
 });

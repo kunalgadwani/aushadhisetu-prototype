@@ -7,10 +7,6 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <div id="splash-screen" class="splash-screen" role="status" aria-live="polite">
-    <img class="splash-logo" src="https://res.cloudinary.com/bvvg5zgm/image/upload/f_auto,q_auto/Logo" alt="AushadhiSetu logo">
-    <p class="splash-welcome">Welcome to AushadhiSetu</p>
-  </div>
   <div class="app-layout">
     <aside class="sidebar">
       <a class="side-brand" href="/dashboard.html"><span class="brand-mark small">A<span>S</span></span><span>AushadhiSetu<small>CLINIC PORTAL</small></span></a>
@@ -32,9 +28,20 @@
       </header>
       <div id="alert" class="alert hidden"></div>
       <section id="patientProfile" class="panel patient-profile-panel"><p class="muted">Loading patient details…</p></section>
-      <section class="panel">
-        <div class="panel-head"><div><h3>Past visits</h3><p class="muted">Prescription and visit history</p></div></div>
-        <div id="patientVisits" class="patient-visits"><p class="muted">Loading visits…</p></div>
+      <section class="panel patient-record-panel">
+        <div class="panel-head patient-record-head">
+          <div><h3>Patient records</h3><p class="muted">Choose a category to view its records.</p></div>
+          <div class="patient-record-tabs" aria-label="Patient record categories">
+            <button class="patient-record-tab active" type="button" aria-pressed="true" aria-controls="patientVisitsPanel" data-patient-record-tab="visits">Past visits</button>
+            <button class="patient-record-tab" type="button" aria-pressed="false" aria-controls="patientBillsPanel" data-patient-record-tab="bills">Bills</button>
+          </div>
+        </div>
+        <div id="patientVisitsPanel" data-patient-record-panel="visits">
+          <div id="patientVisits" class="patient-visits"><p class="muted">Loading visits…</p></div>
+        </div>
+        <div id="patientBillsPanel" data-patient-record-panel="bills" hidden>
+          <div id="patientBills" class="patient-bills"><p class="muted">Loading bills…</p></div>
+        </div>
       </section>
     </main>
   </div>

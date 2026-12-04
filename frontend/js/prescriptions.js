@@ -1086,11 +1086,14 @@ function renderPrescriptions(items) {
         <div class="prescription-summary">
           <strong>${escapeHTML(p.patient?.name || "Patient")}</strong>
           <small>${formatDate(p.visitDate)} · ${escapeHTML(p.diagnosis || "Visit recorded")}</small>
-          <div class="prescription-tags">${(p.medicines || []).map(m => `<span class="tag">${escapeHTML(m.name)}</span>`).join("")}</div>
+          <div class="prescription-tags">
+            ${(p.medicines || []).map(m => `<span class="tag">${escapeHTML(m.name)}</span>`).join("")}
+            ${p.bill?.billNumber ? `<a class="tag" href="${withReturnTo(`/prescription-bill.html?id=${encodeURIComponent(p._id)}`, "/prescriptions.html")}">Bill ${escapeHTML(p.bill.billNumber)}</a>` : ""}
+          </div>
         </div>
         <span class="person-meta">${(p.medicines || []).length} item(s)</span>
         <div class="prescription-actions">
-          <a class="prescription-action" href="/prescription-view.html?id=${encodeURIComponent(p._id)}">View prescription</a>
+          <a class="prescription-action" href="${withReturnTo(`/prescription-view.html?id=${encodeURIComponent(p._id)}`, "/prescriptions.html")}">View prescription</a>
           <button type="button" class="prescription-action" data-edit-prescription="${escapeHTML(p._id)}">Edit</button>
           <button type="button" class="prescription-action danger" data-delete-prescription="${escapeHTML(p._id)}">Delete</button>
         </div>

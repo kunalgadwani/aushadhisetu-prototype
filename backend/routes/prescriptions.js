@@ -105,6 +105,14 @@ function normalizePrescribedTests(prescribedTests) {
   return { prescribedTests: normalized };
 }
 
+function validBillAmount(amount) {
+  return typeof amount === "number" &&
+    Number.isFinite(amount) &&
+    amount >= 0 &&
+    amount <= 1000000000 &&
+    Math.abs(amount * 100 - Math.round(amount * 100)) < 1e-8;
+}
+
 router.get("/", async (req, res) => {
   try {
     const items = await Prescription.find({ clinicId: req.doctor.clinicId })
@@ -134,6 +142,90 @@ router.get("/:id", async (req, res) => {
     if (error.name === "CastError") return res.status(400).json({ message: "Invalid prescription ID." });
     console.error("Prescription load error:", error);
     res.status(500).json({ message: "Could not load prescription." });
+  }
+});
+
+router.post("/:id/bill", async (req, res) => {
+  try {
+    const prescription = await Prescription.findOne({
+      _id: req.params.id,
+      clinicId: req.doctor.clinicId
+    }).select("patient diagnosis medicines bill updatedAt");
+    if (!prescription) return res.status(404).json({ message: "Prescription not found." });
+    if (prescription.bill?.billNumber) {
+      return res.status(409).json({ message: "A bill has already been recorded for this visit." });
+    }
+
+    const { diagnosisFee, medicinePrices } = req.body || {};
+    if (!validBillAmount(diagnosisFee) ||
+        !Array.isArray(medicinePrices) ||
+        medicinePrices.length !== prescription.medicines.length ||
+        medicinePrices.some(price => !validBillAmount(price))) {
+      return res.status(400).json({ message: "Enter a valid fee and a price for each prescribed item." });
+    }
+
+    const medicineItems = prescription.medicines.map((medicine, index) => {
+      const ingredients = medicine.kind === "composition" && Array.isArray(medicine.ingredients)
+        ? `Ingredients: ${medicine.ingredients.map(ingredient =>
+          `${ingredient.quantity} ${ingredient.unit} ${ingredient.name}`
+        ).join(" + ")}`
+        : "";
+      const details = [ingredients, medicine.dosage].filter(Boolean).join(" · ");
+      return { name: medicine.name, details, price: medicinePrices[index] };
+    });
+    if (medicineItems.some(item => item.details.length > 2000)) {
+      return res.status(400).json({ message: "Prescription item details exceed the bill limit." });
+    }
+
+    const patient = await Patient.findOneAndUpdate({
+      _id: prescription.patient,
+      clinicId: req.doctor.clinicId,
+      $or: [
+        { billSequence: { $lt: 999999 } },
+        { billSequence: { $exists: false } }
+      ]
+    }, {
+      $inc: { billSequence: 1 }
+    }, {
+      new: true
+    }).select("patientNumber +billSequence");
+    if (!patient) {
+      return res.status(409).json({ message: "No more bill numbers can be issued for this patient." });
+    }
+
+    const sequence = patient.billSequence || 1;
+    const bill = {
+      billNumber: `${patient.patientNumber}-${String(sequence).padStart(6, "0")}`,
+      diagnosis: prescription.diagnosis,
+      diagnosisFee,
+      medicineItems,
+      issuedAt: new Date()
+    };
+    const updatedPrescription = await Prescription.findOneAndUpdate({
+      _id: prescription._id,
+      clinicId: req.doctor.clinicId,
+      patient: patient._id,
+      updatedAt: prescription.updatedAt,
+      "bill.billNumber": { $exists: false }
+    }, {
+      $set: { bill }
+    }, {
+      new: true,
+      runValidators: true
+    }).populate({
+      path: "patient",
+      select: "name patientNumber",
+      match: { clinicId: req.doctor.clinicId }
+    });
+    if (!updatedPrescription) {
+      return res.status(409).json({ message: "This visit changed while its bill was being saved. Refresh and try again." });
+    }
+    res.status(201).json(updatedPrescription);
+  } catch (error) {
+    if (error.name === "CastError") return res.status(400).json({ message: "Invalid prescription ID." });
+    if (error.name === "ValidationError") return res.status(400).json({ message: "Bill details exceed the allowed limits." });
+    console.error("Prescription bill create error:", error);
+    res.status(500).json({ message: "Could not save the bill." });
   }
 });
 
@@ -186,6 +278,16 @@ router.put("/:id", async (req, res) => {
     const patient = await Patient.findOne({ _id: patientId, clinicId: req.doctor.clinicId });
     if (!patient) return res.status(404).json({ message: "Patient not found in your clinic." });
 
+    const currentPrescription = await Prescription.findOne({
+      _id: req.params.id,
+      clinicId: req.doctor.clinicId
+    }).select("patient bill.billNumber");
+    if (!currentPrescription) return res.status(404).json({ message: "Prescription not found." });
+    const changingPatient = currentPrescription.patient.toString() !== patient._id.toString();
+    if (changingPatient && currentPrescription.bill?.billNumber) {
+      return res.status(409).json({ message: "The patient cannot be changed after a bill has been recorded." });
+    }
+
     const updateFields = {
       patient: patient._id,
       diagnosis: normalizedAssessments.assessments[0]?.symptom || "",
@@ -197,12 +299,18 @@ router.put("/:id", async (req, res) => {
     };
     if (normalizedTests) updateFields.prescribedTests = normalizedTests.prescribedTests;
 
+    const prescriptionFilter = { _id: req.params.id, clinicId: req.doctor.clinicId };
+    if (changingPatient) prescriptionFilter["bill.billNumber"] = { $exists: false };
     const prescription = await Prescription.findOneAndUpdate(
-      { _id: req.params.id, clinicId: req.doctor.clinicId },
+      prescriptionFilter,
       { $set: updateFields },
       { new: true, runValidators: true }
     ).populate("patient", "name patientNumber");
-    if (!prescription) return res.status(404).json({ message: "Prescription not found." });
+    if (!prescription) {
+      const stillExists = await Prescription.exists({ _id: req.params.id, clinicId: req.doctor.clinicId });
+      if (!stillExists) return res.status(404).json({ message: "Prescription not found." });
+      return res.status(409).json({ message: "The patient cannot be changed after a bill has been recorded." });
+    }
     res.json(prescription);
   } catch (error) {
     if (error.name === "CastError") return res.status(400).json({ message: "Invalid prescription or patient ID." });
@@ -216,9 +324,18 @@ router.delete("/:id", async (req, res) => {
   try {
     const prescription = await Prescription.findOneAndDelete({
       _id: req.params.id,
-      clinicId: req.doctor.clinicId
+      clinicId: req.doctor.clinicId,
+      "bill.billNumber": { $exists: false }
     });
-    if (!prescription) return res.status(404).json({ message: "Prescription not found." });
+    if (!prescription) {
+      const billedVisit = await Prescription.exists({
+        _id: req.params.id,
+        clinicId: req.doctor.clinicId,
+        "bill.billNumber": { $exists: true }
+      });
+      if (billedVisit) return res.status(409).json({ message: "A visit with a recorded bill cannot be deleted." });
+      return res.status(404).json({ message: "Prescription not found." });
+    }
     res.json({ message: "Prescription deleted." });
   } catch (error) {
     if (error.name === "CastError") return res.status(400).json({ message: "Invalid prescription ID." });

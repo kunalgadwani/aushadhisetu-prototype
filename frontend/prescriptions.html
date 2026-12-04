@@ -1,5 +1,4 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Prescriptions — AushadhiSetu</title><link rel="stylesheet" href="/css/style.css"></head><body>
-<div id="splash-screen" class="splash-screen" role="status" aria-live="polite"><img class="splash-logo" src="https://res.cloudinary.com/bvvg5zgm/image/upload/f_auto,q_auto/Logo" alt="AushadhiSetu logo"><p class="splash-welcome">Welcome to AushadhiSetu</p></div>
 <div class="app-layout">
   <aside class="sidebar">
     <a class="side-brand" href="/dashboard.html"><span class="brand-mark small">A<span>S</span></span><span>AushadhiSetu<small>CLINIC PORTAL</small></span></a>
@@ -35,6 +34,7 @@
             <select name="patientId" id="patientSelect" required><option value="">Choose a patient</option></select>
             <small>Patient details are added automatically to the printable prescription.</small>
           </label>
+          <!-- Chief complaints -->
           <div class="prescription-note-grid">
             <div class="complaints-field">
               <label for="complaintsInput">Chief complaints</label>
@@ -54,6 +54,7 @@
               </div>
               <p class="complaints-voice-status" id="complaintsVoiceStatus" role="status" aria-live="polite"></p>
             </div>
+            <!-- Symptom Assessment -->
             <div class="symptom-assessment-field">
               <span>Clinical assessment</span>
               <div id="symptomAssessmentRows" class="symptom-assessment-rows"></div>

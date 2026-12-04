@@ -37,7 +37,7 @@ const formTranslations = {
     fitness: (doctorName, patientInfo, recoveredFrom) => `मी, ${doctorName}, ${patientInfo} यांची प्रत्यक्ष तपासणी केली आहे. रुग्णाची स्वाक्षरी/डाव्या अंगठ्याचा ठसा खाली सत्यापित केला आहे. तपासणीत रुग्ण ${recoveredFrom} मधून पूर्णपणे बरे झाले आहेत असे आढळले आहे.`,
     fitnessReview: "हा निर्णय घेण्यापूर्वी मी मूळ वैद्यकीय प्रमाणपत्र आणि रजा मंजूर किंवा वाढविण्यात आलेल्या प्रकरणाची नोंद तपासून निर्णय घेताना त्यांचा विचार केला आहे.",
     sickness: (doctorName, patientInfo) => `मी, ${doctorName}, ${patientInfo} यांची प्रत्यक्ष तपासणी केली आहे.`,
-    sicknessDetails: (disease, advice, days, from, to) => `रुग्ण ${disease} ने ग्रस्त आहेत आणि मी त्यांना ${advice} करण्याचा सल्ला दिला आहे. त्यांचे आरोग्य पूर्ववत होण्यासाठी ${days} दिवसांची रजा ${from} ते ${to} या कालावधीसाठी आवश्यक आहे असे मला वाटते.`
+    sicknessDetails: (disease, advice, from, to) => `रुग्ण ${disease} ने ग्रस्त आहेत आणि मी त्यांना ${advice} करण्याचा सल्ला दिला आहे. त्यांचे आरोग्य पूर्ववत होण्यासाठी ${from} ते ${to} या कालावधीसाठी रजा आवश्यक आहे असे मला वाटते.`
   },
   hindi: {
     language: "हिंदी",
@@ -71,7 +71,7 @@ const formTranslations = {
     fitness: (doctorName, patientInfo, recoveredFrom) => `यह प्रमाणित किया जाता है कि मैंने, ${doctorName}, ${patientInfo} की व्यक्तिगत जांच की है। रोगी के हस्ताक्षर/बाएं अंगूठे का निशान नीचे सत्यापित किया गया है। जांच में पाया गया कि रोगी ${recoveredFrom} से पूरी तरह स्वस्थ हो गए हैं।`,
     fitnessReview: "इस निर्णय पर पहुंचने से पहले मैंने मूल चिकित्सा प्रमाणपत्र और स्वीकृत या बढ़ाई गई छुट्टी से संबंधित प्रकरण के विवरण की जांच की और निर्णय लेते समय उन पर विचार किया।",
     sickness: (doctorName, patientInfo) => `यह प्रमाणित किया जाता है कि मैंने, ${doctorName}, ${patientInfo} की व्यक्तिगत जांच की है।`,
-    sicknessDetails: (disease, advice, days, from, to) => `रोगी ${disease} से पीड़ित हैं और मैंने उन्हें ${advice} की सलाह दी है। उनके स्वास्थ्य लाभ के लिए ${days} दिनों की छुट्टी ${from} से ${to} तक आवश्यक है।`
+    sicknessDetails: (disease, advice, from, to) => `रोगी ${disease} से पीड़ित हैं और मैंने उन्हें ${advice} की सलाह दी है। उनके स्वास्थ्य लाभ के लिए ${from} से ${to} तक छुट्टी आवश्यक है।`
   },
   english: {
     language: "English",
@@ -105,13 +105,13 @@ const formTranslations = {
     fitness: (doctorName, patientInfo, recoveredFrom) => `This is to certify that I ${doctorName} have personally examined Shri/Smt/Kum. ${patientInfo} (whose signature/left thumb impression is verified as under) and found that the patient has completely recovered from ${recoveredFrom}.`,
     fitnessReview: "I also certify that before arriving at this decision, I have examined the original medical certificate and statement of the case on which leave was granted or extended and have taken them into consideration in arriving at my decision.",
     sickness: (doctorName, patientInfo) => `This is to certify that I ${doctorName} have personally examined Shri/Smt/Kum. ${patientInfo}.`,
-    sicknessDetails: (disease, advice, days, from, to) => `The patient is suffering from ${disease} and I have advised ${advice}. I do consider that absence of ${days} days with effect from i.e. from ${from} to ${to} is absolutely necessary for restoration of the patient's good health.`
+    sicknessDetails: (disease, advice, from, to) => `The patient is suffering from ${disease} and I have advised ${advice}. I do consider that absence from ${from} to ${to} is absolutely necessary for restoration of the patient's good health.`
   }
 };
 const requiredFields = {
   consent: ["patientName", "date"],
   fitness: ["patientName", "age", "gender", "address", "recoveredFrom", "date"],
-  sickness: ["patientName", "age", "gender", "address", "disease", "absenceDays", "leaveFrom", "leaveTo", "date"]
+  sickness: ["patientName", "age", "gender", "address", "disease", "leaveFrom", "leaveTo", "date"]
 };
 let activeFormType = "consent";
 let doctorProfile = null;
@@ -337,7 +337,6 @@ function fitnessContent(language, patientName, doctorName) {
 function sicknessContent(language, patientName, doctorName) {
   const text = formTranslations[language];
   const patientInfo = patientDetailsText(language, patientName);
-  const days = field("absenceDays");
   const from = dateField("leaveFrom");
   const to = dateField("leaveTo");
   const adviceFallback = language === "marathi"
@@ -351,7 +350,7 @@ function sicknessContent(language, patientName, doctorName) {
       <p class="certificate-address"><strong>${text.address}:</strong> ${field("address")}</p>
       <h2 class="form-title">${text.sicknessTitle}</h2>
       <p class="certificate-copy">${text.sickness(doctorName, patientInfo)}</p>
-      <p class="certificate-copy">${text.sicknessDetails(field("disease"), advice, days, from, to)}</p>
+      <p class="certificate-copy">${text.sicknessDetails(field("disease"), advice, from, to)}</p>
   `;
 }
 

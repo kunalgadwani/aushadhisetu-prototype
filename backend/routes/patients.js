@@ -56,8 +56,10 @@ function parseLegacyAge(value) {
 
 function patientResponse(patient) {
   const result = typeof patient.toObject === "function" ? patient.toObject() : patient;
+  const patientDetails = { ...result };
+  delete patientDetails.billSequence;
   return {
-    ...result,
+    ...patientDetails,
     age: result.dateOfBirth ? calculateAge(result.dateOfBirth) : result.age ?? null
   };
 }
@@ -168,6 +170,16 @@ router.put("/:id", async (req, res) => {
       return res.status(400).json({ message: "Select a valid gender." });
     }
 
+    let patientNumberChanged = false;
+    if (patientNumberProvided) {
+      const currentPatient = await Patient.findOne({
+        _id: req.params.id,
+        clinicId: req.doctor.clinicId
+      }).select("patientNumber");
+      if (!currentPatient) return res.status(404).json({ message: "Patient not found." });
+      patientNumberChanged = currentPatient.patientNumber !== normalizedPatientNumber;
+    }
+
     const changes = {
       name: name.trim(),
       gender,
@@ -194,12 +206,23 @@ router.put("/:id", async (req, res) => {
       update.$set.age = legacyAgeResult.age;
       update.$unset = { dateOfBirth: "" };
     }
+    const patientFilter = { _id: req.params.id, clinicId: req.doctor.clinicId };
+    if (patientNumberChanged) {
+      patientFilter.$or = [
+        { billSequence: 0 },
+        { billSequence: { $exists: false } }
+      ];
+    }
     const patient = await Patient.findOneAndUpdate(
-      { _id: req.params.id, clinicId: req.doctor.clinicId },
+      patientFilter,
       update,
       { new: true, runValidators: true }
     );
-    if (!patient) return res.status(404).json({ message: "Patient not found." });
+    if (!patient) {
+      const exists = await Patient.exists({ _id: req.params.id, clinicId: req.doctor.clinicId });
+      if (!exists) return res.status(404).json({ message: "Patient not found." });
+      return res.status(409).json({ message: "Patient ID cannot be changed after a bill has been issued." });
+    }
     res.json(patientResponse(patient));
   } catch (error) {
     if (error.code === 11000) return res.status(409).json({ message: "That patient ID is already in use in your clinic." });

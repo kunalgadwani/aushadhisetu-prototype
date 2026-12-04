@@ -8,7 +8,7 @@ const doctorSchema = new mongoose.Schema({
   specialization: { type: String, default: "", trim: true },
   clinicName: { type: String, required: true, trim: true, maxlength: 120 },
   clinicAddress: { type: String, default: "", trim: true, maxlength: 500 },
-  clinicHours: { type: String, default: "", trim: true, maxlength: 100 },
+  clinicHours: { type: String, default: "", trim: true, maxlength: 500 },
   registrationNumber: { type: String, default: "", trim: true, maxlength: 60 },
   clinicId: { type: String, required: true, unique: true, index: true },
   passwordHash: { type: String, required: true, select: false }
