@@ -350,3 +350,110 @@ document.addEventListener("click", event => {
     logout();
   }
 });
+
+function initializeWeekCalendar(container, options = {}) {
+  if (!container) return null;
+
+  const daysContainer = container.querySelector(".calendar-days");
+  const monthLabel = container.querySelector("[data-calendar-month]");
+  const selectedDateLabel = container.querySelector("[data-calendar-selected-date]");
+  if (!daysContainer || !monthLabel || !selectedDateLabel) return null;
+
+  const startOfDay = date => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const addDays = (date, days) => {
+    const result = new Date(date);
+    result.setDate(result.getDate() + days);
+    return result;
+  };
+  const startOfWeek = date => {
+    const result = startOfDay(date);
+    result.setDate(result.getDate() - (result.getDay() + 6) % 7);
+    return result;
+  };
+  const sameDay = (first, second) =>
+    first.getFullYear() === second.getFullYear() &&
+    first.getMonth() === second.getMonth() &&
+    first.getDate() === second.getDate();
+  const weekdayFormatter = new Intl.DateTimeFormat("en-IN", { weekday: "short" });
+  const fullDateFormatter = new Intl.DateTimeFormat("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+  const monthFormatter = new Intl.DateTimeFormat("en-IN", { month: "short" });
+  const monthYearFormatter = new Intl.DateTimeFormat("en-IN", { month: "short", year: "numeric" });
+  const minDate = options.minDate ? startOfDay(options.minDate) : null;
+  let selectedDate = startOfDay(options.initialDate || new Date());
+  if (minDate && selectedDate < minDate) selectedDate = minDate;
+  let weekStart = startOfWeek(selectedDate);
+
+  function renderCalendar() {
+    const weekEnd = addDays(weekStart, 6);
+    if (weekStart.getFullYear() === weekEnd.getFullYear()) {
+      const startMonth = monthFormatter.format(weekStart);
+      const endMonth = monthFormatter.format(weekEnd);
+      monthLabel.textContent = startMonth === endMonth
+        ? `${startMonth} ${weekEnd.getFullYear()}`
+        : `${startMonth} – ${endMonth} ${weekEnd.getFullYear()}`;
+    } else {
+      monthLabel.textContent = `${monthYearFormatter.format(weekStart)} – ${monthYearFormatter.format(weekEnd)}`;
+    }
+
+    selectedDateLabel.textContent = fullDateFormatter.format(selectedDate);
+    const today = startOfDay(new Date());
+    daysContainer.replaceChildren();
+
+    for (let index = 0; index < 7; index += 1) {
+      const date = addDays(weekStart, index);
+      const isToday = sameDay(date, today);
+      const dayButton = document.createElement("button");
+      dayButton.type = "button";
+      dayButton.className = "calendar-day";
+      dayButton.disabled = Boolean(minDate && date < minDate);
+      dayButton.setAttribute("aria-label", fullDateFormatter.format(date));
+      dayButton.setAttribute("aria-pressed", String(sameDay(date, selectedDate)));
+      if (isToday) dayButton.setAttribute("aria-current", "date");
+      dayButton.innerHTML = `<span class="calendar-weekday">${weekdayFormatter.format(date)}</span><strong class="calendar-day-number">${date.getDate()}</strong><span class="calendar-day-indicator">${isToday ? "Today" : ""}</span>`;
+      dayButton.addEventListener("click", () => {
+        selectedDate = date;
+        renderCalendar();
+        options.onSelect?.(new Date(selectedDate));
+      });
+      daysContainer.appendChild(dayButton);
+    }
+
+    const previousWeek = container.querySelector('[data-calendar-step="-1"]');
+    if (previousWeek && minDate) previousWeek.disabled = weekStart <= startOfWeek(minDate);
+  }
+
+  container.querySelectorAll("[data-calendar-step]").forEach(button => {
+    button.addEventListener("click", () => {
+      const days = Number(button.dataset.calendarStep) * 7;
+      const nextWeekStart = addDays(weekStart, days);
+      if (minDate && nextWeekStart < startOfWeek(minDate)) return;
+      weekStart = nextWeekStart;
+      selectedDate = addDays(selectedDate, days);
+      renderCalendar();
+      options.onSelect?.(new Date(selectedDate));
+    });
+  });
+  container.querySelector("[data-calendar-today]")?.addEventListener("click", () => {
+    selectedDate = startOfDay(new Date());
+    weekStart = startOfWeek(selectedDate);
+    renderCalendar();
+    options.onSelect?.(new Date(selectedDate));
+  });
+
+  renderCalendar();
+  options.onSelect?.(new Date(selectedDate));
+  return {
+    setSelectedDate(date) {
+      selectedDate = startOfDay(date);
+      if (minDate && selectedDate < minDate) selectedDate = minDate;
+      weekStart = startOfWeek(selectedDate);
+      renderCalendar();
+      options.onSelect?.(new Date(selectedDate));
+    }
+  };
+}

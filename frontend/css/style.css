@@ -19,6 +19,8 @@
 @media(max-width:620px){.main-content{padding:20px 14px 36px}.topbar{margin-bottom:20px;align-items:center}.topbar .btn{white-space:nowrap}.panel{padding:16px;margin-bottom:16px}.form-grid{gap:0 10px}.medicine-section{padding:12px}.medicine-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}.medicine-row>.medicine-picker,.medicine-row>.quantity-picker,.medicine-row>.measure-picker,.medicine-row>.component-picker,.medicine-row>.instructions-picker,.medicine-row>.dosage-picker,.medicine-row>.duration-picker{grid-column:span 2}.medicine-row>.remove-med{grid-column:span 2}.medicine-row>.dosage-picker{max-width:100%}.duration-slots{flex-wrap:wrap}}
 .prescription-card{border-top:1px solid #edf1ed}.prescription-card .prescription-row{border-top:0}.prescription-summary{flex:1;min-width:0}.prescription-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.prescription-action{border:1px solid #e1e9e3;border-radius:7px;padding:6px 9px;background:#fff;color:var(--green);font-size:10px;font-weight:700}.prescription-action:hover{background:var(--pale)}.prescription-action.danger{color:#aa5145;border-color:#f1ddda}.prescription-action.danger:hover{background:#fff0ed}.prescription-details{margin:0 0 12px;padding:14px;border:1px solid #e8eee9;border-radius:11px;background:#fbfdfb}.prescription-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.prescription-detail-grid p{margin:0;font-size:11px;line-height:1.55}.prescription-detail-grid strong,.prescription-detail-grid span{display:block}.prescription-detail-grid strong{margin-bottom:4px;color:var(--muted);font-size:10px}.prescription-medicine-details{display:grid;gap:8px;margin-top:12px}.prescription-medicine-detail{display:flex;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid #e8eee9;font-size:11px}.prescription-medicine-detail span{color:var(--muted);text-align:right}
 @media(max-width:620px){.prescription-row{align-items:flex-start;flex-wrap:wrap}.prescription-summary{flex-basis:calc(100% - 85px)}.prescription-row>.person-meta{margin-left:auto}.prescription-actions{width:100%;justify-content:flex-end}.prescription-detail-grid{grid-template-columns:1fr}.prescription-medicine-detail{flex-direction:column;gap:4px}.prescription-medicine-detail span{text-align:left}}
+.patient-detail-actions{display:flex;align-items:center;gap:9px}.patient-detail-actions .btn{white-space:nowrap}.patient-visit-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+@media(max-width:620px){.patient-details-topbar{flex-wrap:wrap}.patient-detail-actions{gap:6px;margin-left:auto}.patient-detail-actions .btn{padding:9px;font-size:10px}}
 .history-entry-field{display:flex;flex-direction:column;gap:8px;margin-bottom:17px;min-width:0;font-size:12px;font-weight:600}.history-field-label{font-size:12px}.history-input-row{display:grid;grid-template-columns:minmax(0,1.4fr) 12px minmax(0,.8fr);align-items:center;gap:8px;min-width:0}.disease-picker{position:relative;min-width:0}.disease-picker-toggle{width:100%;min-width:0;overflow:hidden;padding:11px 12px;border:1px solid #dfe7e1;border-radius:9px;background:#fff;color:var(--ink);font-size:13px;text-align:left;text-overflow:ellipsis;white-space:nowrap}.disease-picker-toggle:focus{outline:none;border-color:#5d9a76;box-shadow:0 0 0 3px #27765313}.disease-picker-panel{position:absolute;z-index:30;top:calc(100% + 6px);left:0;display:flex;flex-direction:column;gap:8px;width:min(380px,calc(100vw - 56px));max-height:min(390px,calc(100vh - 40px));padding:10px;border:1px solid #dbe6dd;border-radius:10px;background:#fff;box-shadow:0 10px 28px #1d402b1f}.disease-picker-search{flex:none;padding:9px 10px!important}.disease-picker-languages{display:flex;flex:none;flex-wrap:wrap;gap:4px}.disease-picker-languages .catalog-category{padding:7px 10px}.disease-picker-options{display:grid;align-content:start;gap:2px;min-height:0;overflow-y:auto}.disease-picker-option{width:100%;padding:8px 9px;border:0;border-radius:7px;background:#fff;color:var(--ink);font-size:12px;text-align:left}.disease-picker-option:hover,.disease-picker-option:focus{outline:none;background:#f1f7f2;color:var(--green)}.disease-picker-empty{margin:0;padding:12px 8px;color:var(--muted);font-size:12px}.history-colon{color:var(--muted);text-align:center}.history-description-input{min-width:0;padding:11px 10px!important}
 .patient-actions{display:flex;align-items:center;gap:8px;white-space:nowrap}.patient-view-action{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border:1px solid #dce9df;border-radius:7px;background:#f7fbf8;color:var(--green);font-size:11px;font-weight:700}.patient-view-action:hover{background:var(--pale)}.patient-back-link{white-space:nowrap}.patient-profile-panel{padding:26px}.patient-profile-head{display:flex;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}.patient-profile-head .eyebrow{margin-bottom:5px}.patient-profile-head h2{margin:0 0 4px;font-size:23px}.patient-profile-head .muted{margin:0;font-size:12px}.patient-avatar{width:54px;height:54px;font:800 21px Manrope}.patient-info-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:22px}.patient-info-item{min-width:0}.patient-info-item small{display:block;margin-bottom:6px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}.patient-info-item span{display:block;color:var(--ink);font-size:13px;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}.patient-info-wide{grid-column:span 2}.patient-visit-card{padding:18px 0;border-top:1px solid var(--line)}.patient-visit-card:first-child{padding-top:0;border-top:0}.patient-visit-head{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-right:22px;cursor:pointer;list-style:none}.patient-visit-head::-webkit-details-marker{display:none}.patient-visit-head::after{position:absolute;top:0;right:0;content:"+";color:var(--green);font-size:17px;font-weight:600;line-height:1}.patient-visit-card[open]>.patient-visit-head::after{content:"−"}.patient-visit-head .eyebrow{margin-bottom:4px}.patient-visit-head h4{margin:0;font:700 15px Manrope}.patient-visit-head time{color:var(--muted);font-size:11px;white-space:nowrap}.patient-visit-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:13px}.patient-visit-summary p{margin:0;font-size:11px;line-height:1.55}.patient-visit-summary strong,.patient-visit-summary span{display:block}.patient-visit-summary strong{margin-bottom:3px;color:var(--muted);font-size:10px}.patient-visit-medicines{margin-top:14px;font-size:11px}.patient-visit-medicines>strong{display:block;margin-bottom:7px}.patient-visit-medicines ul{display:grid;gap:7px;margin:0;padding:0;list-style:none}.patient-visit-medicines li{display:flex;justify-content:space-between;gap:12px;padding:9px 11px;border:1px solid #e8eee9;border-radius:9px;background:#fbfdfb}.patient-visit-medicines li span{font-weight:700}.patient-visit-medicines li small{color:var(--muted);text-align:right}.patient-empty-visits{display:grid;justify-items:center;gap:8px;padding:30px;text-align:center}.patient-empty-visits p{margin:0}
 @media(max-width:900px){.patient-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -372,3 +374,133 @@
 .patient-record-tab.active{background:#fff;color:var(--green);box-shadow:0 1px 4px #1d402b14}
 .patient-record-tab:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 @media(max-width:620px){.patient-record-tabs{width:100%}.patient-record-tab{flex:1}}
+
+@media screen{
+  .brand-mark .brand-icon{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+  .dashboard-calendar{margin:0 0 20px;padding:20px 22px 17px;border:1px solid #e3ece5;border-radius:16px;background:linear-gradient(115deg,#fff 10%,#f7fbf8 70%,#f2f7fa);box-shadow:0 8px 24px #264c3510}
+  .dashboard-side-column{display:grid;align-content:start;gap:18px}
+  .dashboard-side-column .panel{margin:0}
+  .upcoming-empty{display:grid;justify-items:center;gap:8px;padding:13px 10px 6px;text-align:center}
+  .upcoming-empty-icon{display:grid;width:38px;height:38px;place-items:center;border-radius:12px;background:linear-gradient(145deg,#eaf4ed,#eef4fb);color:var(--green);font-size:19px}
+  .upcoming-empty>strong{font-size:12px}
+  .upcoming-empty>p{max-width:240px;margin:0;color:var(--muted);font-size:10px;line-height:1.55}
+  .upcoming-list{display:grid;gap:10px}
+  .upcoming-appointment-card{display:grid;gap:9px;padding:10px;border:1px solid #e6eee8;border-radius:12px;background:linear-gradient(120deg,#fff,#f8fbf9)}
+  .upcoming-appointment-card.overdue{border-color:#ecd8bd;background:linear-gradient(120deg,#fff,#fcf8f2)}
+  .upcoming-appointment-main{display:flex;width:100%;min-width:0;align-items:center;gap:10px;padding:0;border:0;background:transparent;color:var(--ink);text-align:left}
+  .upcoming-appointment-main:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:8px}
+  .upcoming-date-badge{display:grid;width:42px;height:46px;flex:none;align-content:center;justify-items:center;gap:2px;border:1px solid #e0ebe3;border-radius:10px;background:linear-gradient(145deg,#edf6ef,#eff4fa);color:var(--green)}
+  .upcoming-date-badge small{font-size:9px;font-weight:700;text-transform:uppercase}
+  .upcoming-date-badge strong{font:800 17px Manrope,sans-serif}
+  .upcoming-appointment-copy{display:grid;min-width:0;gap:3px}
+  .upcoming-appointment-copy>strong{overflow:hidden;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+  .upcoming-appointment-copy>small{color:var(--muted);font-size:9px}
+  .upcoming-appointment-note{display:-webkit-box;overflow:hidden;color:var(--muted);font-size:10px;line-height:1.4;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  .upcoming-appointment-actions{display:flex;flex-wrap:wrap;gap:5px;padding-left:52px}
+  .upcoming-appointment-actions .prescription-action{padding:6px 8px}
+  .upcoming-appointment-actions .appointment-complete{border-color:#dbece0;background:#f0f8f2;color:#347653}
+  .appointment-dialog [hidden]{display:none!important}
+  .appointment-dialog{width:min(520px,calc(100% - 28px));max-width:none;max-height:88vh;overflow-y:auto;padding:0;border:1px solid #dfe8e1;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 24px 80px rgba(18,44,29,.28)}
+  .appointment-dialog::backdrop{background:rgba(18,37,26,.48);backdrop-filter:blur(2px)}
+  .appointment-dialog-form{display:grid;gap:16px;padding:24px}
+  .appointment-dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .appointment-dialog-heading .eyebrow{margin-bottom:5px}
+  .appointment-dialog-heading h2{margin:0 0 5px;font:800 19px Manrope,sans-serif}
+  .appointment-dialog-heading .muted{margin:0;font-size:11px}
+  .appointment-dialog-form>label,.appointment-edit-form>label{display:grid;gap:7px;font-size:11px;font-weight:700}
+  .appointment-dialog-form input,.appointment-dialog-form select,.appointment-dialog-form textarea{width:100%;padding:11px 12px;border:1px solid #dfe7e1;border-radius:9px;background:#fcfefc;color:var(--ink);font:500 13px 'DM Sans',sans-serif}
+  .appointment-dialog-form input:focus,.appointment-dialog-form select:focus,.appointment-dialog-form textarea:focus{outline:none;border-color:#71a886;box-shadow:0 0 0 3px #34855818}
+  .appointment-dialog-form textarea{resize:vertical}
+  .appointment-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .appointment-detail-grid>p{min-width:0;margin:0;padding:11px;border:1px solid #e6eee8;border-radius:9px;background:#f8fbf9;font-size:11px;overflow-wrap:anywhere}
+  .appointment-detail-grid>p strong,.appointment-detail-grid>p span{display:block}
+  .appointment-detail-grid>p strong{margin-bottom:5px;color:var(--muted);font-size:9px;text-transform:uppercase}
+  .appointment-detail-notes{grid-column:1/-1}
+  .appointment-detail-grid>a{align-self:start;justify-self:start}
+  .appointment-edit-form{display:grid;gap:14px}
+  .appointment-dialog-actions{display:flex;justify-content:flex-end;gap:9px}
+  .appointment-dialog-actions .btn{min-width:100px}
+  .calendar-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+  .calendar-heading .eyebrow{margin-bottom:4px;color:#568468}
+  .calendar-heading h2{margin:0;font:800 18px Manrope,sans-serif;letter-spacing:-.03em}
+  .calendar-selected-label{margin:4px 0 0;color:var(--muted);font-size:11px}
+  .calendar-selected-label strong{color:var(--green);font-weight:700}
+  .calendar-controls{display:flex;align-items:center;gap:6px}
+  .calendar-controls button{height:34px;border:1px solid #dfe9e2;border-radius:9px;background:#fff;color:var(--green);font-size:12px;font-weight:700}
+  .calendar-controls button:focus-visible,.calendar-day:focus-visible{outline:2px solid #4d9567;outline-offset:2px}
+  .calendar-today{padding:0 12px}
+  .calendar-nav{display:grid;width:34px;place-items:center;padding:0;font-size:21px!important;line-height:1}
+  .calendar-controls button:hover{border-color:#b9d6c1;background:#f1f8f3}
+  .calendar-controls button:disabled{opacity:.45;cursor:not-allowed}
+  .calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+  .calendar-day{display:grid;min-width:0;min-height:75px;justify-items:center;align-content:center;gap:3px;padding:8px 4px;border:1px solid #e6eee8;border-radius:12px;background:linear-gradient(155deg,#fff,#f8fbf9);color:var(--ink);transition:background .16s ease,border-color .16s ease,transform .16s ease}
+  .calendar-day:hover{transform:translateY(-1px);border-color:#b8d5c0;background:#f1f8f3}
+  .calendar-day:disabled,.calendar-day:disabled:hover{transform:none;opacity:.42;border-color:#e6eee8;background:#f8fbf9;cursor:not-allowed}
+  .calendar-weekday{color:var(--muted);font-size:10px;font-weight:700}
+  .calendar-day-number{font:800 20px Manrope,sans-serif}
+  .calendar-day-indicator{min-height:12px;color:#588666;font-size:9px;font-weight:700}
+  .calendar-day[aria-current="date"]:not([aria-pressed="true"]){border-color:#9fc6a9;background:#f0f7f1}
+  .calendar-day[aria-pressed="true"]{border-color:#2d7950;background:linear-gradient(145deg,#347f58,#246744);color:#fff;box-shadow:0 5px 13px #276d4826}
+  .calendar-day[aria-pressed="true"] .calendar-weekday,.calendar-day[aria-pressed="true"] .calendar-day-indicator{color:#e1f1e5}
+  :root{--bg:#f3f8f5;--pale:#eaf4ed;--line:#e2ebe5;--shadow:0 14px 36px rgba(31,83,54,.09)}
+  body{background:radial-gradient(ellipse at 92% 3%,#e9f2f8 0,transparent 28%),linear-gradient(145deg,#f5f9f6,#f3f7f8 58%,#f8f7f1);background-attachment:fixed}
+  .sidebar{background:linear-gradient(180deg,#f0f7f2,#f8faf8 62%,#f2f7f5)}
+  .side-brand .brand-mark.small{border-color:#ffffff75;background:linear-gradient(145deg,#36865c,#246748);box-shadow:0 5px 12px #276d4826}
+  .nav-link.active,.nav-link:hover{background:linear-gradient(110deg,#e1f1e6,#edf5f5)}
+  .main-content>.topbar .eyebrow{color:#568468}
+  .avatar{background:linear-gradient(145deg,#e2f1e6,#e7eff8);color:#347653}
+  .welcome-panel{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 88% 0%,#77aa7d 0,transparent 38%),linear-gradient(112deg,#225f43,#347e59 70%,#438568);box-shadow:0 14px 34px #28674424}
+  .welcome-panel>*{position:relative;z-index:1}
+  .welcome-panel::after{position:absolute;z-index:0;top:-86px;right:13%;width:210px;height:210px;border:1px solid #ffffff26;border-radius:50%;content:"";box-shadow:0 0 0 26px #ffffff0c,0 0 0 54px #ffffff09;pointer-events:none}
+  .clinic-chip{backdrop-filter:blur(8px)}
+  .stat-card,.panel{background:linear-gradient(145deg,#fff 15%,#f9fcfa);border-color:#e4ece6;box-shadow:0 8px 24px #264c3510}
+  .stat-card{transition:transform .18s ease,box-shadow .18s ease}
+  .stat-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px #264c3518}
+  .stats-grid .stat-card:nth-child(1){background:linear-gradient(145deg,#fff 20%,#f0f8f1)}
+  .stats-grid .stat-card:nth-child(2){background:linear-gradient(145deg,#fff 20%,#fff8ed)}
+  .stats-grid .stat-card:nth-child(3){background:linear-gradient(145deg,#fff 20%,#f0f5fb)}
+  .panel{border-radius:16px}
+  .quick-action{border-color:#e7eee8;background:linear-gradient(115deg,#fff,#f8fbf9);transition:border-color .18s ease,background .18s ease,transform .18s ease}
+  .quick-action:hover{transform:translateY(-1px);border-color:#c8dfcf;background:linear-gradient(115deg,#f0f8f2,#f1f7fa)}
+  .quick-action b{color:#6e9a7d}
+  .person-row,.prescription-row{border-color:#edf2ee}
+  .person-main .avatar{background:linear-gradient(145deg,#e3f2e7,#eef4fb)}
+  .form-panel{background:linear-gradient(145deg,#fff,#f4faf5);border-color:#d5e7d9}
+  .medicine-section{background:linear-gradient(145deg,#f1f8f3,#f6f9fc);border-color:#dfebe2}
+  .medicine-row{border-color:#e4ece6;box-shadow:0 4px 14px #264c3508}
+  .auth-page{background:radial-gradient(ellipse at 10% 12%,#79a88b 0,transparent 32%),linear-gradient(130deg,#173e30,#286b4b 56%,#b7cdb5)}
+  .auth-shell{background:linear-gradient(145deg,#fff,#f8fbf9);box-shadow:0 28px 80px #0d2d1e38}
+  .auth-brand{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 100% 0%,#4c9366 0,transparent 48%),linear-gradient(145deg,#174b34,#286e4b)}
+  .auth-brand>*{position:relative;z-index:1}
+  .auth-brand::after{position:absolute;z-index:0;right:-110px;bottom:-150px;width:300px;height:300px;border:1px solid #ffffff24;border-radius:50%;content:"";box-shadow:0 0 0 28px #ffffff0c,0 0 0 58px #ffffff08;pointer-events:none}
+  .auth-card{background:linear-gradient(150deg,#fff,#f7fbf8)}
+  .auth-card input,.form-grid input,.form-grid select,.form-grid textarea,.search-input{background:#fcfefc;border-color:#dce8df}
+  .auth-card input:focus,.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus,.search-input:focus{border-color:#71a886;box-shadow:0 0 0 3px #34855818}
+  .btn.primary{background:linear-gradient(110deg,#2c7951,#347f59);box-shadow:0 4px 12px #276d4821}
+  .btn.primary:hover{background:linear-gradient(110deg,#236744,#2d704e)}
+  .btn.secondary{background:linear-gradient(110deg,#e9f4ec,#eaf2f7)}
+  .search-input{background:#fff}
+  th{background:#f6faf7}
+  tbody tr:hover{background:#f4f9f5}
+  .tag{background:#eaf4ed;color:#3d7552}
+  .prescription-details,.patient-visit-medicines li{background:linear-gradient(120deg,#f5faf6,#f7f9fc)}
+}
+
+@media(max-width:620px){
+  .dashboard-calendar{padding:16px 12px 12px}
+  .appointment-dialog-form{padding:19px}
+  .appointment-dialog-actions{flex-wrap:wrap}
+  .appointment-dialog-actions .btn{flex:1}
+  .appointment-detail-grid{grid-template-columns:1fr}
+  .appointment-detail-notes{grid-column:auto}
+  .calendar-heading{align-items:flex-start}
+  .calendar-heading h2{font-size:16px}
+  .calendar-controls{gap:4px}
+  .calendar-controls button{height:32px}
+  .calendar-nav{width:32px}
+  .calendar-days{gap:5px}
+  .calendar-day{min-height:67px;padding:7px 2px;border-radius:9px}
+  .calendar-weekday{font-size:9px}
+  .calendar-day-number{font-size:18px}
+  .calendar-day-indicator{font-size:8px}
+}

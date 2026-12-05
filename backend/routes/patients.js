@@ -1,5 +1,6 @@
 const express = require("express");
 const Patient = require("../models/Patient");
+const Appointment = require("../models/Appointment");
 const Prescription = require("../models/Prescription");
 const auth = require("../middleware/auth");
 
@@ -238,12 +239,15 @@ router.delete("/:id", async (req, res) => {
     const patient = await Patient.findOne({ _id: req.params.id, clinicId: req.doctor.clinicId }).select("_id");
     if (!patient) return res.status(404).json({ message: "Patient not found." });
 
-    const hasPrescriptions = await Prescription.exists({
-      patient: patient._id,
-      clinicId: req.doctor.clinicId
-    });
+    const [hasPrescriptions, hasAppointments] = await Promise.all([
+      Prescription.exists({ patient: patient._id, clinicId: req.doctor.clinicId }),
+      Appointment.exists({ patient: patient._id, clinicId: req.doctor.clinicId })
+    ]);
     if (hasPrescriptions) {
       return res.status(409).json({ message: "This patient has saved prescriptions and cannot be deleted." });
+    }
+    if (hasAppointments) {
+      return res.status(409).json({ message: "This patient has appointments and cannot be deleted." });
     }
 
     await Patient.deleteOne({ _id: patient._id, clinicId: req.doctor.clinicId });

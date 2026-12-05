@@ -1,8 +1,7 @@
 if (requireLogin()) initPrescriptions();
 const newPanel = document.getElementById("newPanel");
 document.getElementById("showNew").addEventListener("click", () => {
-  prepareNewPrescription();
-  newPanel.classList.remove("hidden");
+  openNewPrescription();
 });
 document.getElementById("closeNew").addEventListener("click", () => newPanel.classList.add("hidden"));
 document.getElementById("addMedicine").addEventListener("click", () => addMedicineRow());
@@ -21,6 +20,19 @@ let symptomCatalogue = [];
 let symptomPickerControls = [];
 let allPrescriptions = [];
 let editingPrescriptionId = null;
+const prescriptionLaunchParams = new URLSearchParams(location.search);
+const requestedPatientId = prescriptionLaunchParams.get("patientId");
+const requestedPrescriptionId = prescriptionLaunchParams.get("editId");
+const prescriptionLaunchReturnUrl = localReturnPath(
+  prescriptionLaunchParams.get("returnTo"),
+  "/prescriptions.html"
+);
+const prescriptionLaunchReturn = new URL(prescriptionLaunchReturnUrl, location.origin);
+const launchedFromPatientDetails = Boolean(
+  requestedPatientId &&
+  prescriptionLaunchReturn.pathname === "/patient-details.html" &&
+  prescriptionLaunchReturn.searchParams.get("id") === requestedPatientId
+);
 let catalogsLoaded = false;
 let medicineRowNumber = 0;
 let compositionRowNumber = 0;
@@ -175,6 +187,36 @@ function prepareNewPrescription() {
   medicineRowsElement.appendChild(prescriptionItemsEmpty);
   updatePrescriptionItemsEmpty();
   form.querySelector('button[type="submit"]').textContent = "Save prescription";
+}
+
+function openNewPrescription() {
+  prepareNewPrescription();
+  const patientSelect = document.getElementById("patientSelect");
+  if (requestedPatientId) {
+    const patientOptionExists = [...patientSelect.options]
+      .some(option => option.value === requestedPatientId);
+    if (patientOptionExists) {
+      patientSelect.value = requestedPatientId;
+    } else {
+      showAlert("alert", "The patient selected for this visit is unavailable. Choose a patient before saving.");
+    }
+  }
+  newPanel.classList.remove("hidden");
+}
+
+function openRequestedPrescriptionForEdit() {
+  if (location.hash !== "#edit" || !requestedPrescriptionId) return;
+  const prescription = allPrescriptions.find(item => item._id === requestedPrescriptionId);
+  if (!prescription) {
+    showAlert("alert", "This prescription is unavailable or has already been deleted.");
+    return;
+  }
+  const prescriptionPatientId = prescription.patient?._id || prescription.patient;
+  if (requestedPatientId && prescriptionPatientId !== requestedPatientId) {
+    showAlert("alert", "This prescription does not belong to the selected patient.");
+    return;
+  }
+  populatePrescriptionForm(prescription);
 }
 
 function addPrescribedTestRow(prescribedTest = {}) {
@@ -854,8 +896,7 @@ async function initPrescriptions() {
     select.innerHTML = '<option value="">Choose a patient</option>' + patients.map(p => `<option value="${p._id}">${escapeHTML(p.name)} — ${escapeHTML(p.patientNumber)}</option>`).join("");
     renderPrescriptions(prescriptions);
     if (location.hash === "#new") {
-      prepareNewPrescription();
-      newPanel.classList.remove("hidden");
+      openNewPrescription();
     }
   } catch (error) { showAlert("alert", error.message); }
   try {
@@ -887,6 +928,7 @@ async function initPrescriptions() {
     document.getElementById("addPrescribedTest").disabled = false;
     if (!prescribedTestRowsElement.children.length) addPrescribedTestRow();
     catalogsLoaded = true;
+    openRequestedPrescriptionForEdit();
   } catch (error) { showAlert("alert", error.message); }
   updatePrescriptionItemsEmpty();
 }
@@ -1325,7 +1367,18 @@ document.getElementById("prescriptionForm").addEventListener("submit", async eve
   button.textContent = isEditing ? "Updating…" : "Saving…";
   try {
     const path = isEditing ? `/prescriptions/${encodeURIComponent(editingPrescriptionId)}` : "/prescriptions";
-    await api(path, { method: isEditing ? "PUT" : "POST", body: JSON.stringify(data) });
+    const savedPrescription = await api(path, { method: isEditing ? "PUT" : "POST", body: JSON.stringify(data) });
+    if (launchedFromPatientDetails) {
+      if (isEditing) {
+        window.location.assign(prescriptionLaunchReturnUrl);
+      } else {
+        window.location.assign(withReturnTo(
+          `/prescription-view.html?id=${encodeURIComponent(savedPrescription._id)}`,
+          prescriptionLaunchReturnUrl
+        ));
+      }
+      return;
+    }
     editingPrescriptionId = null;
     medicineRowNumber = 0;
     compositionRowNumber = 0;

@@ -1,11 +1,47 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dashboard — AushadhiSetu</title><link rel="stylesheet" href="/css/style.css"></head>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dashboard — AushadhiSetu</title><link rel="icon" type="image/png" href="/favicon.png?v=2"><link rel="shortcut icon" href="/favicon.ico?v=2"><link rel="stylesheet" href="/css/style.css"></head>
 <body><div class="app-layout"><aside class="sidebar">
-<a class="side-brand" href="/dashboard.html"><span class="brand-mark small">A<span>S</span></span><span>AushadhiSetu<small>CLINIC PORTAL</small></span></a>
+<a class="side-brand" href="/dashboard.html"><span class="brand-mark small"><img class="brand-icon" src="/favicon.png" alt=""></span><span>AushadhiSetu<small>CLINIC PORTAL</small></span></a>
 <nav><p class="nav-label">WORKSPACE</p><a class="nav-link active" href="/dashboard.html">▦ <span>Dashboard</span></a><a class="nav-link" href="/patients.html">♙ <span>Patients</span></a><a class="nav-link" href="/prescriptions.html">▤ <span>Prescriptions</span></a></nav>
 <div class="sidebar-bottom"><div class="side-doctor"><div class="avatar" id="sideAvatar">D</div><div><strong id="sideName">Doctor</strong><small id="sideClinic">Clinic</small></div></div><button class="logout" data-logout>↪ Sign out</button></div></aside>
 <main class="main-content"><header class="topbar"><div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1></div><div class="top-doctor"><span id="welcomeName">Doctor</span><div class="avatar">✦</div></div></header>
+<section class="dashboard-calendar" aria-label="Weekly calendar">
+  <div class="calendar-heading">
+    <div><p class="eyebrow">YOUR WEEK</p><h2 id="calendarMonth" data-calendar-month aria-live="polite"></h2><p class="calendar-selected-label">Selected date: <strong id="calendarSelectedDate" data-calendar-selected-date></strong></p></div>
+    <div class="calendar-controls"><button type="button" class="calendar-today" data-calendar-today>Today</button><button type="button" class="calendar-nav" data-calendar-step="-1" aria-label="Previous week">‹</button><button type="button" class="calendar-nav" data-calendar-step="1" aria-label="Next week">›</button></div>
+  </div>
+  <div class="calendar-days" id="calendarDays" role="group" aria-label="Choose a date"></div>
+</section>
 <section class="welcome-panel"><div><p class="eyebrow">YOUR PRACTICE AT A GLANCE</p><h2 id="welcomeTitle">Welcome back, Doctor</h2><p>Here’s what’s happening at your clinic today.</p></div><div class="clinic-chip"><small>YOUR CLINIC ID</small><strong id="clinicId">CLN-000000</strong></div></section>
 <section class="stats-grid"><article class="stat-card"><div class="stat-icon green">♙</div><p>Total patients</p><strong id="patientCount">—</strong><small>Registered in your clinic</small></article><article class="stat-card"><div class="stat-icon amber">▤</div><p>Prescriptions</p><strong id="prescriptionCount">—</strong><small>Visits recorded</small></article><article class="stat-card"><div class="stat-icon blue">✚</div><p>Clinic workspace</p><strong>Active</strong><small>Your clinic records are isolated</small></article></section>
 <section class="content-grid"><article class="panel"><div class="panel-head"><div><h3>Recently added patients</h3><p class="muted">Latest patient registrations</p></div><a class="text-link" href="/patients.html">View all →</a></div><div id="recentPatients" class="list-area"><p class="muted">Loading patients…</p></div></article>
-<article class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p class="muted">Common clinic tasks</p></div></div><div class="quick-actions"><a href="/patients.html#add" class="quick-action"><span class="quick-icon green">＋</span><span><strong>Add patient</strong><small>Register a new patient</small></span><b>→</b></a><a href="/prescriptions.html#new" class="quick-action"><span class="quick-icon amber">▤</span><span><strong>New prescription</strong><small>Record a patient visit</small></span><b>→</b></a></div></article></section>
-</main></div><script src="/js/common.js"></script><script src="/js/dashboard.js"></script></body></html>
+<div class="dashboard-side-column">
+  <article class="panel upcoming-panel"><div class="panel-head"><div><h3>Upcoming appointments and sessions</h3><p class="muted">Your next scheduled visits</p></div></div><div id="appointmentAlert" class="alert hidden" role="alert"></div><div class="upcoming-list" id="upcomingAppointments"><div class="upcoming-empty" role="status"><span class="upcoming-empty-icon" aria-hidden="true">▦</span><strong>No appointments or sessions scheduled</strong><p>Newly booked appointments and sessions will appear here.</p></div></div></article>
+  <article class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p class="muted">Common clinic tasks</p></div></div><div class="quick-actions"><a href="/patients.html#add" class="quick-action"><span class="quick-icon green">＋</span><span><strong>Add patient</strong><small>Register a new patient</small></span><b>→</b></a><a href="/prescriptions.html#new" class="quick-action"><span class="quick-icon amber">▤</span><span><strong>New prescription</strong><small>Record a patient visit</small></span><b>→</b></a></div></article>
+</div></section>
+<dialog id="dashboardAppointmentDialog" class="appointment-dialog" aria-labelledby="dashboardAppointmentTitle">
+  <div class="appointment-dialog-form">
+    <header class="appointment-dialog-heading">
+      <div><p class="eyebrow">SCHEDULED VISIT</p><h2 id="dashboardAppointmentTitle">Appointment details</h2><p id="dashboardAppointmentPatient" class="muted"></p></div>
+      <button class="icon-btn" type="button" data-close-dashboard-appointment aria-label="Close appointment details">✕</button>
+    </header>
+    <div id="dashboardAppointmentAlert" class="alert hidden" role="alert"></div>
+    <div id="dashboardAppointmentDetails" class="appointment-detail-grid">
+      <p><strong>Date</strong><span id="dashboardAppointmentDate"></span></p>
+      <p><strong>Visit type</strong><span id="dashboardAppointmentType"></span></p>
+      <p class="appointment-detail-notes"><strong>Notes</strong><span id="dashboardAppointmentNotes"></span></p>
+      <a id="dashboardAppointmentPatientLink" class="prescription-action" href="#">Open patient record</a>
+    </div>
+    <form id="dashboardAppointmentEditForm" class="appointment-edit-form" hidden>
+      <label>Appointment date<input name="scheduledDate" type="date" required></label>
+      <label>Visit type<select name="type" required><option value="appointment">Appointment</option><option value="session">Session</option></select></label>
+      <label>Notes (optional)<textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+    </form>
+    <footer class="appointment-dialog-actions">
+      <button class="btn secondary" type="button" data-close-dashboard-appointment>Close</button>
+      <button class="btn secondary" id="editDashboardAppointment" type="button">Edit / reschedule</button>
+      <button class="btn secondary" id="cancelDashboardAppointmentEdit" type="button" hidden>Cancel edit</button>
+      <button class="btn primary" id="saveDashboardAppointment" type="submit" form="dashboardAppointmentEditForm" hidden>Save changes</button>
+    </footer>
+  </div>
+</dialog>
+</main></div><script src="/js/common.js?v=appointment-calendar"></script><script src="/js/dashboard.js?v=appointments"></script></body></html>

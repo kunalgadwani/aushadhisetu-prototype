@@ -1,4 +1,66 @@
 const patientDetailsReturnUrl = `${location.pathname}${location.search}`;
+const patientDetailsId = new URLSearchParams(location.search).get("id");
+const appointmentBookingDialog = document.getElementById("appointmentBookingDialog");
+const appointmentBookingForm = document.getElementById("appointmentBookingForm");
+const appointmentBookingDate = appointmentBookingForm.elements.scheduledDate;
+const appointmentBookingAlert = document.getElementById("appointmentBookingAlert");
+const bookingCalendar = initializeWeekCalendar(document.querySelector("[data-booking-calendar]"), {
+  minDate: new Date(),
+  onSelect(date) {
+    appointmentBookingDate.value = [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, "0"),
+      String(date.getDate()).padStart(2, "0")
+    ].join("-");
+  }
+});
+
+document.getElementById("bookNextAppointment").addEventListener("click", () => {
+  bookingCalendar.setSelectedDate(new Date());
+  appointmentBookingAlert.classList.add("hidden");
+  appointmentBookingDialog.showModal();
+});
+
+document.querySelectorAll("[data-close-appointment-dialog]").forEach(button => {
+  button.addEventListener("click", () => appointmentBookingDialog.close());
+});
+
+appointmentBookingForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!patientDetailsId || !appointmentBookingDate.value || !appointmentBookingForm.reportValidity()) return;
+
+  const submitButton = document.getElementById("bookAppointmentSubmit");
+  submitButton.disabled = true;
+  appointmentBookingAlert.classList.add("hidden");
+  try {
+    const appointment = await api("/appointments", {
+      method: "POST",
+      body: JSON.stringify({
+        patientId: patientDetailsId,
+        scheduledDate: appointmentBookingDate.value,
+        type: appointmentBookingForm.elements.type.value,
+        notes: appointmentBookingForm.elements.notes.value
+      })
+    });
+    appointmentBookingDialog.close();
+    appointmentBookingForm.reset();
+    const visitType = appointment.type === "session" ? "Session" : "Appointment";
+    showAlert("alert", `${visitType} booked for ${formatAppointmentDate(appointment.scheduledDate)}.`, "success");
+  } catch (error) {
+    showAlert(appointmentBookingAlert, error.message);
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+
+function formatAppointmentDate(value) {
+  const [year, month, day] = value.split("-").map(Number);
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  }).format(new Date(year, month - 1, day));
+}
 
 document.querySelector(".patient-record-tabs").addEventListener("click", event => {
   const selectedTab = event.target.closest("[data-patient-record-tab]");
@@ -13,17 +75,44 @@ document.querySelector(".patient-record-tabs").addEventListener("click", event =
   });
 });
 
+document.getElementById("patientVisits").addEventListener("click", async event => {
+  const deleteButton = event.target.closest("[data-delete-visit]");
+  if (!deleteButton || !window.confirm("Delete this prescription? This action cannot be undone.")) return;
+
+  deleteButton.disabled = true;
+  try {
+    await api(`/prescriptions/${encodeURIComponent(deleteButton.dataset.deleteVisit)}`, { method: "DELETE" });
+    const visits = await api(`/patients/${encodeURIComponent(patientDetailsId)}/prescriptions`);
+    renderPatientVisits(visits);
+    renderPatientBills(visits);
+    showAlert("alert", "Prescription deleted successfully.", "success");
+  } catch (error) {
+    showAlert("alert", error.message);
+  } finally {
+    if (deleteButton.isConnected) deleteButton.disabled = false;
+  }
+});
+
 if (requireLogin()) initPatientDetails();
 
 async function initPatientDetails() {
-  const patientId = new URLSearchParams(location.search).get("id");
+  const patientId = patientDetailsId;
   if (!patientId) {
+    document.getElementById("bookNextAppointment").classList.add("hidden");
+    document.getElementById("newVisitLink").classList.add("hidden");
     showAlert("alert", "Select a patient from the patient directory.");
     document.getElementById("patientProfile").innerHTML = '<p class="muted">Patient details are unavailable.</p>';
     document.getElementById("patientVisits").innerHTML = '<p class="muted">Visit history is unavailable.</p>';
     document.getElementById("patientBills").innerHTML = '<p class="muted">Bill history is unavailable.</p>';
     return;
   }
+
+  const newVisitUrl = new URL("/prescriptions.html", location.origin);
+  newVisitUrl.searchParams.set("patientId", patientId);
+  newVisitUrl.searchParams.set("returnTo", patientDetailsReturnUrl);
+  newVisitUrl.hash = "new";
+  document.getElementById("newVisitLink").href =
+    `${newVisitUrl.pathname}${newVisitUrl.search}${newVisitUrl.hash}`;
 
   try {
     const encodedId = encodeURIComponent(patientId);
@@ -32,6 +121,8 @@ async function initPatientDetails() {
       api(`/patients/${encodedId}/prescriptions`)
     ]);
     renderPatient(patient);
+    document.getElementById("appointmentBookingPatient").textContent = patient.name;
+    document.getElementById("bookNextAppointment").disabled = false;
     renderPatientVisits(visits);
     renderPatientBills(visits);
     document.title = `${patient.name} — AushadhiSetu`;
@@ -41,6 +132,7 @@ async function initPatientDetails() {
     document.getElementById("patientVisits").innerHTML = '<p class="muted">Could not load visit history.</p>';
     document.getElementById("patientBills").innerHTML = '<p class="muted">Could not load bills.</p>';
   }
+
 }
 
 function renderPatient(patient) {
@@ -99,9 +191,22 @@ function renderPatientVisits(visits) {
           return `<li><span>${escapeHTML(medicine.name || "Prescription item")}</span><small>${escapeHTML(details || "No dosage details")}</small></li>`;
         }).join("")}</ul>` : '<p class="muted">No medicines recorded.</p>'}
       </div>
-      <a class="prescription-action" href="${withReturnTo(`/prescription-view.html?id=${encodeURIComponent(visit._id)}`, patientDetailsReturnUrl)}">View prescription</a>
+      <div class="patient-visit-actions">
+        <a class="prescription-action" href="${withReturnTo(`/prescription-view.html?id=${encodeURIComponent(visit._id)}`, patientDetailsReturnUrl)}">View prescription</a>
+        <a class="prescription-action" href="${patientPrescriptionEditUrl(visit._id)}">Edit</a>
+        <button type="button" class="prescription-action danger" data-delete-visit="${escapeHTML(visit._id)}">Delete</button>
+      </div>
     </details>
   `).join("") : '<div class="patient-empty-visits"><span class="quick-icon green">▤</span><strong>No visits recorded yet</strong><p class="muted">Prescriptions for this patient will appear here.</p></div>';
+}
+
+function patientPrescriptionEditUrl(prescriptionId) {
+  const url = new URL("/prescriptions.html", location.origin);
+  url.searchParams.set("editId", prescriptionId);
+  url.searchParams.set("patientId", patientDetailsId);
+  url.searchParams.set("returnTo", patientDetailsReturnUrl);
+  url.hash = "edit";
+  return `${url.pathname}${url.search}${url.hash}`;
 }
 
 function renderPatientBills(visits) {

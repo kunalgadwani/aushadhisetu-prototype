@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Patient details — AushadhiSetu</title>
+  <link rel="icon" type="image/png" href="/favicon.png?v=2">
+  <link rel="shortcut icon" href="/favicon.ico?v=2">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <div class="app-layout">
     <aside class="sidebar">
-      <a class="side-brand" href="/dashboard.html"><span class="brand-mark small">A<span>S</span></span><span>AushadhiSetu<small>CLINIC PORTAL</small></span></a>
+      <a class="side-brand" href="/dashboard.html"><span class="brand-mark small"><img class="brand-icon" src="/favicon.png" alt=""></span><span>AushadhiSetu<small>CLINIC PORTAL</small></span></a>
       <nav>
         <p class="nav-label">WORKSPACE</p>
         <a class="nav-link" href="/dashboard.html">▦ <span>Dashboard</span></a>
@@ -22,9 +24,13 @@
       </div>
     </aside>
     <main class="main-content">
-      <header class="topbar">
+      <header class="topbar patient-details-topbar">
         <div><p class="eyebrow">CLINIC RECORDS</p><h1>Patient details</h1></div>
-        <a class="btn secondary patient-back-link" href="/patients.html">← Patients</a>
+        <div class="patient-detail-actions">
+          <button class="btn secondary" id="bookNextAppointment" type="button" disabled>＋ Book next appointment</button>
+          <a class="btn primary" id="newVisitLink" href="/prescriptions.html#new">＋ New visit</a>
+          <a class="btn secondary patient-back-link" href="/patients.html">← Patients</a>
+        </div>
       </header>
       <div id="alert" class="alert hidden"></div>
       <section id="patientProfile" class="panel patient-profile-panel"><p class="muted">Loading patient details…</p></section>
@@ -45,7 +51,30 @@
       </section>
     </main>
   </div>
-  <script src="/js/common.js"></script>
-  <script src="/js/patient-details.js"></script>
+  <dialog id="appointmentBookingDialog" class="appointment-dialog" aria-labelledby="appointmentBookingTitle">
+    <form id="appointmentBookingForm" class="appointment-dialog-form">
+      <header class="appointment-dialog-heading">
+        <div><p class="eyebrow">SCHEDULE A VISIT</p><h2 id="appointmentBookingTitle">Book next appointment</h2><p class="muted">For <strong id="appointmentBookingPatient"></strong></p></div>
+        <button class="icon-btn" type="button" data-close-appointment-dialog aria-label="Close appointment form">✕</button>
+      </header>
+      <div id="appointmentBookingAlert" class="alert hidden" role="alert"></div>
+      <div class="dashboard-calendar booking-calendar" data-booking-calendar>
+        <div class="calendar-heading">
+          <div><p class="eyebrow">CHOOSE A DATE</p><h2 data-calendar-month aria-live="polite"></h2><p class="calendar-selected-label">Selected date: <strong data-calendar-selected-date></strong></p></div>
+          <div class="calendar-controls"><button type="button" class="calendar-today" data-calendar-today>Today</button><button type="button" class="calendar-nav" data-calendar-step="-1" aria-label="Previous week">‹</button><button type="button" class="calendar-nav" data-calendar-step="1" aria-label="Next week">›</button></div>
+        </div>
+        <div class="calendar-days" role="group" aria-label="Choose appointment date"></div>
+      </div>
+      <input name="scheduledDate" type="hidden">
+      <label>Visit type<select name="type" required><option value="appointment">Appointment</option><option value="session">Session</option></select></label>
+      <label>Notes (optional)<textarea name="notes" rows="3" maxlength="1000" placeholder="Add a short note for this visit"></textarea></label>
+      <footer class="appointment-dialog-actions">
+        <button class="btn secondary" type="button" data-close-appointment-dialog>Cancel</button>
+        <button class="btn primary" id="bookAppointmentSubmit" type="submit">Book appointment</button>
+      </footer>
+    </form>
+  </dialog>
+  <script src="/js/common.js?v=appointment-calendar"></script>
+  <script src="/js/patient-details.js?v=appointment-confirmation"></script>
 </body>
 </html>
