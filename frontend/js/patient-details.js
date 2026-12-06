@@ -77,15 +77,25 @@ document.querySelector(".patient-record-tabs").addEventListener("click", event =
 
 document.getElementById("patientVisits").addEventListener("click", async event => {
   const deleteButton = event.target.closest("[data-delete-visit]");
-  if (!deleteButton || !window.confirm("Delete this prescription? This action cannot be undone.")) return;
+  const hasBill = deleteButton?.dataset.hasBill === "true";
+  const isBillOnly = deleteButton?.dataset.recordType === "bill";
+  const confirmation = isBillOnly
+    ? "Delete this standalone bill? Its bill number will be available for reuse."
+    : hasBill
+    ? "Delete this visit and its recorded bill? The bill number will be available for reuse."
+    : "Delete this visit? This action cannot be undone.";
+  if (!deleteButton || !window.confirm(confirmation)) return;
 
   deleteButton.disabled = true;
   try {
-    await api(`/prescriptions/${encodeURIComponent(deleteButton.dataset.deleteVisit)}`, { method: "DELETE" });
+    const recordId = encodeURIComponent(deleteButton.dataset.deleteVisit);
+    await api(`${isBillOnly ? "/bills" : "/prescriptions"}/${recordId}`, { method: "DELETE" });
     const visits = await api(`/patients/${encodeURIComponent(patientDetailsId)}/prescriptions`);
     renderPatientVisits(visits);
     renderPatientBills(visits);
-    showAlert("alert", "Prescription deleted successfully.", "success");
+    showAlert("alert", isBillOnly
+      ? "Bill deleted successfully."
+      : hasBill ? "Visit and bill deleted successfully." : "Visit deleted successfully.", "success");
   } catch (error) {
     showAlert("alert", error.message);
   } finally {
@@ -170,34 +180,60 @@ function formatPatientHistory(disease, description) {
 
 function renderPatientVisits(visits) {
   const host = document.getElementById("patientVisits");
-  host.innerHTML = visits.length ? visits.map(visit => `
-    <details class="patient-visit-card">
-      <summary class="patient-visit-head">
-        <div><p class="eyebrow">VISIT</p><h4>${escapeHTML(visit.diagnosis || "Visit recorded")}</h4></div>
-        <time>${formatDate(visit.visitDate)}</time>
-      </summary>
-      <div class="patient-visit-summary">
-        <p><strong>Complaints</strong><span>${escapeHTML(visit.complaints || "—")}</span></p>
-        <p><strong>Clinical assessment</strong><span>${escapeHTML(formatVisitAssessments(visit))}</span></p>
-        <p><strong>Advice / follow-up</strong><span>${escapeHTML(visit.advice || "—")}</span></p>
-      </div>
-      <div class="patient-visit-medicines">
-        <strong>Prescribed items</strong>
-        ${(visit.medicines || []).length ? `<ul>${visit.medicines.map(medicine => {
-          const composition = medicine.kind === "composition" && Array.isArray(medicine.ingredients)
-            ? `Ingredients: ${medicine.ingredients.map(ingredient => `${ingredient.quantity} ${ingredient.unit} ${ingredient.name}`).join(" + ")}`
-            : medicine.dosage;
-          const details = [composition, medicine.duration, medicine.instructions].filter(Boolean).join(" · ");
-          return `<li><span>${escapeHTML(medicine.name || "Prescription item")}</span><small>${escapeHTML(details || "No dosage details")}</small></li>`;
-        }).join("")}</ul>` : '<p class="muted">No medicines recorded.</p>'}
-      </div>
-      <div class="patient-visit-actions">
-        <a class="prescription-action" href="${withReturnTo(`/prescription-view.html?id=${encodeURIComponent(visit._id)}`, patientDetailsReturnUrl)}">View prescription</a>
-        <a class="prescription-action" href="${patientPrescriptionEditUrl(visit._id)}">Edit</a>
-        <button type="button" class="prescription-action danger" data-delete-visit="${escapeHTML(visit._id)}">Delete</button>
-      </div>
-    </details>
-  `).join("") : '<div class="patient-empty-visits"><span class="quick-icon green">▤</span><strong>No visits recorded yet</strong><p class="muted">Prescriptions for this patient will appear here.</p></div>';
+  host.innerHTML = visits.length ? visits.map(visit => {
+    if (visit.recordType === "bill") {
+      return `
+        <details class="patient-visit-card patient-bill-history-card">
+          <summary class="patient-visit-head">
+            <div><p class="eyebrow">STANDALONE BILL</p><h4>${escapeHTML(visit.bill?.diagnosis || "Bill recorded")}</h4></div>
+            <time>${formatDate(visit.visitDate)}</time>
+          </summary>
+          <div class="patient-visit-summary">
+            <p><strong>Bill number</strong><span>${escapeHTML(visit.bill?.billNumber || "—")}</span></p>
+            <p><strong>Total</strong><span>${formatPatientBillCurrency((visit.bill?.diagnosisFee || 0) +
+              (visit.bill?.medicineItems || []).reduce((sum, item) => sum + item.price, 0))}</span></p>
+          </div>
+          <div class="patient-visit-actions">
+            <a class="prescription-action" href="${withReturnTo(`/prescription-bill.html?id=${encodeURIComponent(visit._id)}`, patientDetailsReturnUrl)}">View bill</a>
+            <a class="prescription-action" href="/bills.html?editId=${encodeURIComponent(visit._id)}">Edit bill</a>
+            <button type="button" class="prescription-action danger" data-delete-visit="${escapeHTML(visit._id)}" data-record-type="bill" data-has-bill="true">Delete bill</button>
+          </div>
+        </details>
+      `;
+    }
+
+    return `
+      <details class="patient-visit-card">
+        <summary class="patient-visit-head">
+          <div><p class="eyebrow">VISIT</p><h4>${escapeHTML(visit.diagnosis || "Visit recorded")}</h4></div>
+          <time>${formatDate(visit.visitDate)}</time>
+        </summary>
+        <div class="patient-visit-summary">
+          <p><strong>Complaints</strong><span>${escapeHTML(visit.complaints || "—")}</span></p>
+          <p><strong>Clinical assessment</strong><span>${escapeHTML(formatVisitAssessments(visit))}</span></p>
+          <p><strong>Advice / follow-up</strong><span>${escapeHTML(visit.advice || "—")}</span></p>
+        </div>
+        <div class="patient-visit-medicines">
+          <strong>Prescribed items</strong>
+          ${(visit.medicines || []).length ? `<ul>${visit.medicines.map(medicine => {
+            const composition = medicine.kind === "composition" && Array.isArray(medicine.ingredients)
+              ? `Ingredients: ${medicine.ingredients.map(ingredient => `${ingredient.quantity} ${ingredient.unit} ${ingredient.name}`).join(" + ")}`
+              : medicine.dosage;
+            const details = [composition, medicine.duration, medicine.instructions].filter(Boolean).join(" · ");
+            return `<li><span>${escapeHTML(medicine.name || "Prescription item")}</span><small>${escapeHTML(details || "No dosage details")}</small></li>`;
+          }).join("")}</ul>` : '<p class="muted">No medicines recorded.</p>'}
+        </div>
+        <div class="patient-visit-actions">
+          ${visit.medicines?.length
+            ? `<a class="prescription-action" href="${withReturnTo(`/prescription-view.html?id=${encodeURIComponent(visit._id)}`, patientDetailsReturnUrl)}">View prescription</a><a class="prescription-action" href="${patientPrescriptionEditUrl(visit._id)}">Edit</a>`
+            : visit.bill?.billNumber
+              ? `<a class="prescription-action" href="${withReturnTo(`/prescription-bill.html?id=${encodeURIComponent(visit._id)}`, patientDetailsReturnUrl)}">View bill</a><a class="prescription-action" href="/bills.html?editId=${encodeURIComponent(visit._id)}">Edit bill</a>`
+              : ""}
+          <button type="button" class="prescription-action danger" data-delete-visit="${escapeHTML(visit._id)}" data-record-type="visit" data-has-bill="${Boolean(visit.bill?.billNumber)}">Delete</button>
+        </div>
+      </details>
+    `;
+  }).join("") : '<div class="patient-empty-visits"><span class="quick-icon green">▤</span><strong>No visits recorded yet</strong><p class="muted">Visits and standalone bills for this patient will appear here.</p></div>';
 }
 
 function patientPrescriptionEditUrl(prescriptionId) {

@@ -3,7 +3,6 @@ const mongoose = require("mongoose");
 const patientSchema = new mongoose.Schema({
   clinicId: { type: String, required: true, index: true },
   patientNumber: { type: String, required: true, trim: true, maxlength: 50 },
-  billSequence: { type: Number, min: 0, max: 999999, default: 0, select: false },
   name: { type: String, required: true, trim: true, maxlength: 100 },
   dateOfBirth: { type: Date, default: null },
   // Retained for existing records; new entries use dateOfBirth.

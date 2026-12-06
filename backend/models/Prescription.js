@@ -33,6 +33,7 @@ const billSchema = new mongoose.Schema({
 const prescriptionSchema = new mongoose.Schema({
   clinicId: { type: String, required: true, index: true },
   patient: { type: mongoose.Schema.Types.ObjectId, ref: "Patient", required: true },
+  recordType: { type: String, enum: ["visit", "bill"], default: "visit" },
   diagnosis: { type: String, trim: true, maxlength: 2000, default: "" },
   symptomDescription: { type: String, trim: true, maxlength: 2000, default: "" },
   symptomAssessments: { type: [symptomAssessmentSchema], default: [] },
@@ -50,5 +51,14 @@ const prescriptionSchema = new mongoose.Schema({
   bill: { type: billSchema, default: undefined },
   visitDate: { type: Date, default: Date.now }
 }, { timestamps: true });
+
+prescriptionSchema.index(
+  { clinicId: 1, patient: 1, "bill.billNumber": 1 },
+  {
+    unique: true,
+    partialFilterExpression: { "bill.billNumber": { $type: "string" } },
+    name: "unique_bill_number_per_patient"
+  }
+);
 
 module.exports = mongoose.model("Prescription", prescriptionSchema);

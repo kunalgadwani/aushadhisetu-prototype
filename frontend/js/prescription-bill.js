@@ -80,7 +80,7 @@ function renderBill(prescription, bill, doctor) {
         <p><strong>Patient name</strong><span>${escapeHTML(patient.name || "—")}</span></p>
         <p><strong>Patient ID</strong><span>${escapeHTML(patient.patientNumber || "—")}</span></p>
         <p><strong>Mobile</strong><span>${escapeHTML(patient.mobile || "—")}</span></p>
-        <p><strong>Visit date</strong><span>${prescription.visitDate ? escapeHTML(formatDate(prescription.visitDate)) : "—"}</span></p>
+        <p><strong>Bill / visit date</strong><span>${prescription.visitDate ? escapeHTML(formatDate(prescription.visitDate)) : "—"}</span></p>
         <p class="prescription-patient-wide"><strong>Address</strong><span>${escapeHTML(patient.address || "—")}</span></p>
       </div>
     </section>
@@ -102,7 +102,7 @@ function renderBill(prescription, bill, doctor) {
           `).join("")}
         </tbody>
       </table>
-      <p class="bill-price-note">Prices are entered per prescribed medicine or composition.</p>
+      <p class="bill-price-note">Prices reflect the items and charges entered by the clinic.</p>
       <div class="bill-total-box">
         <p><span>Diagnosis / consultation fee</span><strong>${formatCurrency(bill.diagnosisFee)}</strong></p>
         <p><span>Medicines and compositions</span><strong>${formatCurrency(medicineTotal)}</strong></p>

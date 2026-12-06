@@ -9,11 +9,16 @@ router.use(auth);
 router.get("/summary", async (req, res) => {
   try {
     const clinicId = req.doctor.clinicId;
+    const prescriptionFilter = {
+      clinicId,
+      recordType: { $ne: "bill" },
+      "medicines.0": { $exists: true }
+    };
     const [patients, prescriptions, recentPatients, recentPrescriptions] = await Promise.all([
       Patient.countDocuments({ clinicId }),
-      Prescription.countDocuments({ clinicId }),
+      Prescription.countDocuments(prescriptionFilter),
       Patient.find({ clinicId }).sort({ createdAt: -1 }).limit(5).lean(),
-      Prescription.find({ clinicId }).populate("patient", "name").sort({ visitDate: -1 }).limit(5).lean()
+      Prescription.find(prescriptionFilter).populate("patient", "name").sort({ visitDate: -1 }).limit(5).lean()
     ]);
     res.json({ patients, prescriptions, recentPatients, recentPrescriptions });
   } catch (error) {

@@ -60,6 +60,22 @@ function updateSidebarDoctor(doctor) {
   document.querySelectorAll("#sideClinic").forEach(el => el.textContent = doctor?.clinicId || "Clinic");
   document.querySelectorAll("#sideAvatar").forEach(el => el.textContent = (doctor?.name || "D").charAt(0).toUpperCase());
 }
+document.querySelectorAll(".sidebar nav").forEach(nav => {
+  let billsLink = nav.querySelector('a[href="/bills.html"]');
+  if (!billsLink) {
+    const prescriptionsLink = nav.querySelector('a[href="/prescriptions.html"]');
+    if (!prescriptionsLink) return;
+    billsLink = document.createElement("a");
+    billsLink.className = "nav-link";
+    billsLink.href = "/bills.html";
+    billsLink.innerHTML = '▣ <span>Bills</span>';
+    prescriptionsLink.insertAdjacentElement("afterend", billsLink);
+  }
+  if (location.pathname === "/bills.html") {
+    nav.querySelectorAll(".nav-link").forEach(link => link.classList.remove("active"));
+    billsLink.classList.add("active");
+  }
+});
 function requireLogin() {
   if (!token()) { window.location.href = "/"; return false; }
   updateSidebarDoctor(savedDoctor());
@@ -87,9 +103,9 @@ function localReturnPath(value, fallback) {
   if (!value) return fallback;
   try {
     const url = new URL(value, location.origin);
-    const allowedPaths = ["/prescriptions.html", "/patient-details.html", "/prescription-view.html"];
+    const allowedPaths = ["/prescriptions.html", "/bills.html", "/patient-details.html", "/prescription-view.html"];
     if (url.origin !== location.origin || !allowedPaths.includes(url.pathname)) return fallback;
-    if (url.pathname !== "/prescriptions.html" && !url.searchParams.has("id")) return fallback;
+    if (!["/prescriptions.html", "/bills.html"].includes(url.pathname) && !url.searchParams.has("id")) return fallback;
     return `${url.pathname}${url.search}${url.hash}`;
   } catch {
     return fallback;
@@ -99,6 +115,7 @@ function returnLinkText(value) {
   const pathname = new URL(value, location.origin).pathname;
   if (pathname === "/patient-details.html") return "← Back to patient details";
   if (pathname === "/prescription-view.html") return "← Back to prescription";
+  if (pathname === "/bills.html") return "← Back to bills";
   return "← Back to prescriptions";
 }
 function withReturnTo(path, returnTo) {

@@ -14,6 +14,7 @@ app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/patients", require("./routes/patients"));
 app.use("/api/appointments", require("./routes/appointments"));
+app.use("/api/bills", require("./routes/bills"));
 app.use("/api/prescriptions", require("./routes/prescriptions"));
 app.use("/api/dashboard", require("./routes/dashboard"));
 

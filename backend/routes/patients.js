@@ -179,6 +179,13 @@ router.put("/:id", async (req, res) => {
       }).select("patientNumber");
       if (!currentPatient) return res.status(404).json({ message: "Patient not found." });
       patientNumberChanged = currentPatient.patientNumber !== normalizedPatientNumber;
+      if (patientNumberChanged && await Prescription.exists({
+        patient: req.params.id,
+        clinicId: req.doctor.clinicId,
+        "bill.billNumber": { $exists: true }
+      })) {
+        return res.status(409).json({ message: "Patient ID cannot be changed while a visit has a recorded bill." });
+      }
     }
 
     const changes = {
@@ -208,12 +215,6 @@ router.put("/:id", async (req, res) => {
       update.$unset = { dateOfBirth: "" };
     }
     const patientFilter = { _id: req.params.id, clinicId: req.doctor.clinicId };
-    if (patientNumberChanged) {
-      patientFilter.$or = [
-        { billSequence: 0 },
-        { billSequence: { $exists: false } }
-      ];
-    }
     const patient = await Patient.findOneAndUpdate(
       patientFilter,
       update,
@@ -222,7 +223,7 @@ router.put("/:id", async (req, res) => {
     if (!patient) {
       const exists = await Patient.exists({ _id: req.params.id, clinicId: req.doctor.clinicId });
       if (!exists) return res.status(404).json({ message: "Patient not found." });
-      return res.status(409).json({ message: "Patient ID cannot be changed after a bill has been issued." });
+      return res.status(409).json({ message: "Patient details changed while being saved. Refresh and try again." });
     }
     res.json(patientResponse(patient));
   } catch (error) {
@@ -244,7 +245,7 @@ router.delete("/:id", async (req, res) => {
       Appointment.exists({ patient: patient._id, clinicId: req.doctor.clinicId })
     ]);
     if (hasPrescriptions) {
-      return res.status(409).json({ message: "This patient has saved prescriptions and cannot be deleted." });
+      return res.status(409).json({ message: "This patient has saved visits or bills and cannot be deleted." });
     }
     if (hasAppointments) {
       return res.status(409).json({ message: "This patient has appointments and cannot be deleted." });

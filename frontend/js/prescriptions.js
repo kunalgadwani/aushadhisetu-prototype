@@ -365,9 +365,7 @@ function addMedicineRow() {
       </div>
     </div>
   `;
-  const nameInput = row.querySelector('[name="medicineName"]');
-  const dropdown = row.querySelector(".medicine-dropdown");
-  const searchInput = row.querySelector(".medicine-search");
+  initializeMedicinePicker(row.querySelector(".medicine-picker"));
   const dosagePicker = row.querySelector(".dosage-picker");
   const quantityPicker = row.querySelector(".quantity-picker");
   const quantityTrigger = row.querySelector(".quantity-trigger");
@@ -378,10 +376,6 @@ function addMedicineRow() {
   const componentPicker = row.querySelector(".component-picker");
   const componentTrigger = row.querySelector(".component-trigger");
   const componentDropdown = row.querySelector(".component-dropdown");
-  nameInput.addEventListener("click", () => openMedicineDropdown(dropdown, searchInput));
-  nameInput.addEventListener("focus", () => openMedicineDropdown(dropdown, searchInput));
-  nameInput.addEventListener("input", () => openMedicineDropdown(dropdown, searchInput, nameInput.value));
-  searchInput.addEventListener("input", () => renderMedicineOptions(dropdown, searchInput.value, nameInput));
   initializeUnitPicker(dosagePicker);
   quantityTrigger.addEventListener("click", () => {
     const isOpen = !quantityDropdown.classList.contains("hidden");
@@ -506,7 +500,13 @@ function addCompositionIngredientRow(compositionRow) {
   ingredient.innerHTML = `
     <div class="composition-field">
       <label for="${nameInputId}">Medicine or herb *</label>
-      <input id="${nameInputId}" name="ingredientName" required maxlength="150" placeholder="Ingredient name">
+      <div class="medicine-picker">
+        <input id="${nameInputId}" name="ingredientName" required maxlength="150" placeholder="Search or enter an ingredient" autocomplete="off">
+        <div class="medicine-dropdown hidden">
+          <input class="medicine-search" type="search" placeholder="Search medicines…" aria-label="Search medicines for composition ingredient">
+          <div class="medicine-options"></div>
+        </div>
+      </div>
     </div>
     <div class="composition-field">
       <label for="${quantityInputId}">Quantity *</label>
@@ -526,6 +526,7 @@ function addCompositionIngredientRow(compositionRow) {
     </div>
     <button type="button" class="remove-composition-ingredient" aria-label="Remove ingredient ${ingredientNumber}">×</button>
   `;
+  initializeMedicinePicker(ingredient.querySelector(".medicine-picker"));
   initializeUnitPicker(ingredient.querySelector(".ingredient-unit-picker"));
   ingredient.querySelector(".remove-composition-ingredient").addEventListener("click", () => {
     ingredient.remove();
@@ -836,7 +837,25 @@ function renderUnitOptions(dropdown, category) {
   });
 }
 
-function openMedicineDropdown(dropdown, searchInput, query = "") {
+function initializeMedicinePicker(picker) {
+  const nameInput = picker.querySelector('[name="medicineName"], [name="ingredientName"]');
+  const dropdown = picker.querySelector(".medicine-dropdown");
+  const searchInput = picker.querySelector(".medicine-search");
+  nameInput.addEventListener("click", () => openMedicineDropdown(dropdown, searchInput, nameInput));
+  nameInput.addEventListener("focus", () => {
+    if (nameInput.dataset.skipPickerFocus === "true") {
+      delete nameInput.dataset.skipPickerFocus;
+      return;
+    }
+    openMedicineDropdown(dropdown, searchInput, nameInput);
+  });
+  nameInput.addEventListener("input", () =>
+    openMedicineDropdown(dropdown, searchInput, nameInput, nameInput.value));
+  searchInput.addEventListener("input", () =>
+    renderMedicineOptions(dropdown, searchInput.value, nameInput));
+}
+
+function openMedicineDropdown(dropdown, searchInput, nameInput, query = "") {
   closeUnitDropdowns();
   closeQuantityDropdowns();
   closeMeasureDropdowns();
@@ -848,7 +867,6 @@ function openMedicineDropdown(dropdown, searchInput, query = "") {
   });
   dropdown.classList.remove("hidden");
   searchInput.value = query;
-  const nameInput = dropdown.parentElement.querySelector('[name="medicineName"]');
   renderMedicineOptions(dropdown, query, nameInput);
   searchInput.focus();
 }
@@ -873,8 +891,9 @@ function renderMedicineOptions(dropdown, query, nameInput) {
     option.addEventListener("mousedown", event => event.preventDefault());
     option.addEventListener("click", () => {
       nameInput.value = option.dataset.medicineName;
-      dropdown.classList.add("hidden");
+      nameInput.dataset.skipPickerFocus = "true";
       nameInput.focus();
+      dropdown.classList.add("hidden");
     });
   });
 }
@@ -1137,7 +1156,7 @@ function renderPrescriptions(items) {
         <div class="prescription-actions">
           <a class="prescription-action" href="${withReturnTo(`/prescription-view.html?id=${encodeURIComponent(p._id)}`, "/prescriptions.html")}">View prescription</a>
           <button type="button" class="prescription-action" data-edit-prescription="${escapeHTML(p._id)}">Edit</button>
-          <button type="button" class="prescription-action danger" data-delete-prescription="${escapeHTML(p._id)}">Delete</button>
+          <button type="button" class="prescription-action danger" data-delete-prescription="${escapeHTML(p._id)}" data-has-bill="${Boolean(p.bill?.billNumber)}">Delete</button>
         </div>
       </div>
     </article>
@@ -1323,11 +1342,15 @@ document.getElementById("prescriptionList").addEventListener("click", async even
   }
 
   const deleteButton = event.target.closest("[data-delete-prescription]");
-  if (!deleteButton || !window.confirm("Delete this prescription? This action cannot be undone.")) return;
+  const hasBill = deleteButton?.dataset.hasBill === "true";
+  const confirmation = hasBill
+    ? "Delete this visit and its recorded bill? The bill number will be available for reuse."
+    : "Delete this visit? This action cannot be undone.";
+  if (!deleteButton || !window.confirm(confirmation)) return;
   deleteButton.disabled = true;
   try {
     await api(`/prescriptions/${encodeURIComponent(deleteButton.dataset.deletePrescription)}`, { method: "DELETE" });
-    showAlert("alert", "Prescription deleted successfully.", "success");
+    showAlert("alert", hasBill ? "Visit and bill deleted successfully." : "Visit deleted successfully.", "success");
     await refreshPrescriptions();
   } catch (error) {
     showAlert("alert", error.message);

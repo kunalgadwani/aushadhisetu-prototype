@@ -295,7 +295,7 @@ async function handlePatientAction(event) {
   }
 
   const deleteButton = event.target.closest("[data-delete-patient]");
-  if (!deleteButton || !window.confirm("Delete this patient? Patients with saved prescriptions cannot be deleted.")) return;
+  if (!deleteButton || !window.confirm("Delete this patient? Patients with saved visits or bills cannot be deleted.")) return;
 
   deleteButton.disabled = true;
   try {

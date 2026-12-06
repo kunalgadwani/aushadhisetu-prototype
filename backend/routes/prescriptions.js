@@ -2,6 +2,7 @@ const express = require("express");
 const Patient = require("../models/Patient");
 const Prescription = require("../models/Prescription");
 const auth = require("../middleware/auth");
+const { saveWithNextBillNumber } = require("../utils/billNumbers");
 const unitCatalogue = require("../../data/units.json");
 const testCatalogue = require("../../data/tests.json");
 
@@ -115,7 +116,11 @@ function validBillAmount(amount) {
 
 router.get("/", async (req, res) => {
   try {
-    const items = await Prescription.find({ clinicId: req.doctor.clinicId })
+    const items = await Prescription.find({
+      clinicId: req.doctor.clinicId,
+      recordType: { $ne: "bill" },
+      "medicines.0": { $exists: true }
+    })
       .populate({ path: "patient", select: "name patientNumber", match: { clinicId: req.doctor.clinicId } })
       .sort({ visitDate: -1 }).lean();
     res.json(items.filter(item => item.patient));
@@ -149,7 +154,8 @@ router.post("/:id/bill", async (req, res) => {
   try {
     const prescription = await Prescription.findOne({
       _id: req.params.id,
-      clinicId: req.doctor.clinicId
+      clinicId: req.doctor.clinicId,
+      recordType: { $ne: "bill" }
     }).select("patient diagnosis medicines bill updatedAt");
     if (!prescription) return res.status(404).json({ message: "Prescription not found." });
     if (prescription.bill?.billNumber) {
@@ -177,48 +183,47 @@ router.post("/:id/bill", async (req, res) => {
       return res.status(400).json({ message: "Prescription item details exceed the bill limit." });
     }
 
-    const patient = await Patient.findOneAndUpdate({
+    const patient = await Patient.findOne({
       _id: prescription.patient,
-      clinicId: req.doctor.clinicId,
-      $or: [
-        { billSequence: { $lt: 999999 } },
-        { billSequence: { $exists: false } }
-      ]
-    }, {
-      $inc: { billSequence: 1 }
-    }, {
-      new: true
-    }).select("patientNumber +billSequence");
+      clinicId: req.doctor.clinicId
+    }).select("patientNumber");
     if (!patient) {
-      return res.status(409).json({ message: "No more bill numbers can be issued for this patient." });
+      return res.status(404).json({ message: "Patient not found." });
     }
 
-    const sequence = patient.billSequence || 1;
-    const bill = {
-      billNumber: `${patient.patientNumber}-${String(sequence).padStart(6, "0")}`,
+    const billDetails = {
       diagnosis: prescription.diagnosis,
       diagnosisFee,
       medicineItems,
       issuedAt: new Date()
     };
-    const updatedPrescription = await Prescription.findOneAndUpdate({
-      _id: prescription._id,
+    const { record: updatedPrescription, collision } = await saveWithNextBillNumber({
       clinicId: req.doctor.clinicId,
-      patient: patient._id,
-      updatedAt: prescription.updatedAt,
-      "bill.billNumber": { $exists: false }
-    }, {
-      $set: { bill }
-    }, {
-      new: true,
-      runValidators: true
-    }).populate({
-      path: "patient",
-      select: "name patientNumber",
-      match: { clinicId: req.doctor.clinicId }
+      patientId: patient._id,
+      patientNumber: patient.patientNumber,
+      save: billNumber => Prescription.findOneAndUpdate({
+          _id: prescription._id,
+          clinicId: req.doctor.clinicId,
+          patient: patient._id,
+          updatedAt: prescription.updatedAt,
+          "bill.billNumber": { $exists: false }
+        }, {
+          $set: { bill: { ...billDetails, billNumber } }
+        }, {
+          new: true,
+          runValidators: true
+        }).populate({
+          path: "patient",
+          select: "name patientNumber",
+          match: { clinicId: req.doctor.clinicId }
+        })
     });
     if (!updatedPrescription) {
-      return res.status(409).json({ message: "This visit changed while its bill was being saved. Refresh and try again." });
+      return res.status(409).json({
+        message: collision
+          ? "Could not assign a unique bill number. Please try again."
+          : "This visit changed while its bill was being saved. Refresh and try again."
+      });
     }
     res.status(201).json(updatedPrescription);
   } catch (error) {
@@ -280,7 +285,8 @@ router.put("/:id", async (req, res) => {
 
     const currentPrescription = await Prescription.findOne({
       _id: req.params.id,
-      clinicId: req.doctor.clinicId
+      clinicId: req.doctor.clinicId,
+      recordType: { $ne: "bill" }
     }).select("patient bill.billNumber");
     if (!currentPrescription) return res.status(404).json({ message: "Prescription not found." });
     const changingPatient = currentPrescription.patient.toString() !== patient._id.toString();
@@ -299,7 +305,11 @@ router.put("/:id", async (req, res) => {
     };
     if (normalizedTests) updateFields.prescribedTests = normalizedTests.prescribedTests;
 
-    const prescriptionFilter = { _id: req.params.id, clinicId: req.doctor.clinicId };
+    const prescriptionFilter = {
+      _id: req.params.id,
+      clinicId: req.doctor.clinicId,
+      recordType: { $ne: "bill" }
+    };
     if (changingPatient) prescriptionFilter["bill.billNumber"] = { $exists: false };
     const prescription = await Prescription.findOneAndUpdate(
       prescriptionFilter,
@@ -325,15 +335,9 @@ router.delete("/:id", async (req, res) => {
     const prescription = await Prescription.findOneAndDelete({
       _id: req.params.id,
       clinicId: req.doctor.clinicId,
-      "bill.billNumber": { $exists: false }
+      recordType: { $ne: "bill" }
     });
     if (!prescription) {
-      const billedVisit = await Prescription.exists({
-        _id: req.params.id,
-        clinicId: req.doctor.clinicId,
-        "bill.billNumber": { $exists: true }
-      });
-      if (billedVisit) return res.status(409).json({ message: "A visit with a recorded bill cannot be deleted." });
       return res.status(404).json({ message: "Prescription not found." });
     }
     res.json({ message: "Prescription deleted." });
