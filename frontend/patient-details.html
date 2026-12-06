@@ -27,6 +27,7 @@
       <header class="topbar patient-details-topbar">
         <div><p class="eyebrow">CLINIC RECORDS</p><h1>Patient details</h1></div>
         <div class="patient-detail-actions">
+          <button class="btn secondary" id="openPariksha" type="button" disabled>Rugna Pariksha</button>
           <button class="btn secondary" id="bookNextAppointment" type="button" disabled>＋ Book next appointment</button>
           <a class="btn primary" id="newVisitLink" href="/prescriptions.html#new">＋ New visit</a>
           <a class="btn secondary patient-back-link" href="/patients.html">← Patients</a>
@@ -51,6 +52,20 @@
       </section>
     </main>
   </div>
+  <dialog id="parikshaDialog" class="appointment-dialog pariksha-dialog" aria-labelledby="parikshaTitle">
+    <form id="parikshaForm" class="appointment-dialog-form">
+      <header class="appointment-dialog-heading">
+        <div><p class="eyebrow">PATIENT ASSESSMENT</p><h2 id="parikshaTitle">Rugna Pariksha</h2><p class="muted">Select one value for each parameter.</p></div>
+        <button class="icon-btn" type="button" data-close-pariksha aria-label="Close Rugna Pariksha chart">✕</button>
+      </header>
+      <div id="parikshaAlert" class="alert hidden" role="alert"></div>
+      <div id="parikshaSections"><p class="muted">Loading Pariksha chart…</p></div>
+      <footer class="appointment-dialog-actions">
+        <button class="btn secondary" type="button" data-close-pariksha>Cancel</button>
+        <button class="btn primary" id="savePariksha" type="submit">Save Pariksha</button>
+      </footer>
+    </form>
+  </dialog>
   <dialog id="appointmentBookingDialog" class="appointment-dialog" aria-labelledby="appointmentBookingTitle">
     <form id="appointmentBookingForm" class="appointment-dialog-form">
       <header class="appointment-dialog-heading">

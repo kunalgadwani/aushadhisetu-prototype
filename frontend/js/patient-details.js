@@ -1,5 +1,9 @@
 const patientDetailsReturnUrl = `${location.pathname}${location.search}`;
 const patientDetailsId = new URLSearchParams(location.search).get("id");
+const parikshaDialog = document.getElementById("parikshaDialog");
+const parikshaForm = document.getElementById("parikshaForm");
+const parikshaSections = document.getElementById("parikshaSections");
+let parikshaCatalog;
 const appointmentBookingDialog = document.getElementById("appointmentBookingDialog");
 const appointmentBookingForm = document.getElementById("appointmentBookingForm");
 const appointmentBookingDate = appointmentBookingForm.elements.scheduledDate;
@@ -20,6 +24,12 @@ document.getElementById("bookNextAppointment").addEventListener("click", () => {
   appointmentBookingAlert.classList.add("hidden");
   appointmentBookingDialog.showModal();
 });
+
+document.getElementById("openPariksha").addEventListener("click", openParikshaChart);
+document.querySelectorAll("[data-close-pariksha]").forEach(button => {
+  button.addEventListener("click", () => parikshaDialog.close());
+});
+parikshaForm.addEventListener("submit", savePariksha);
 
 document.querySelectorAll("[data-close-appointment-dialog]").forEach(button => {
   button.addEventListener("click", () => appointmentBookingDialog.close());
@@ -108,6 +118,7 @@ if (requireLogin()) initPatientDetails();
 async function initPatientDetails() {
   const patientId = patientDetailsId;
   if (!patientId) {
+    document.getElementById("openPariksha").classList.add("hidden");
     document.getElementById("bookNextAppointment").classList.add("hidden");
     document.getElementById("newVisitLink").classList.add("hidden");
     showAlert("alert", "Select a patient from the patient directory.");
@@ -133,6 +144,7 @@ async function initPatientDetails() {
     renderPatient(patient);
     document.getElementById("appointmentBookingPatient").textContent = patient.name;
     document.getElementById("bookNextAppointment").disabled = false;
+    document.getElementById("openPariksha").disabled = false;
     renderPatientVisits(visits);
     renderPatientBills(visits);
     document.title = `${patient.name} — AushadhiSetu`;
@@ -143,6 +155,83 @@ async function initPatientDetails() {
     document.getElementById("patientBills").innerHTML = '<p class="muted">Could not load bills.</p>';
   }
 
+}
+
+async function openParikshaChart() {
+  const alert = document.getElementById("parikshaAlert");
+  document.getElementById("savePariksha").disabled = true;
+  alert.classList.add("hidden");
+  parikshaSections.innerHTML = '<p class="muted">Loading Pariksha chart…</p>';
+  parikshaDialog.showModal();
+  try {
+    if (!parikshaCatalog) {
+      const response = await fetch("/data/pariksha.json");
+      if (!response.ok) throw new Error("Could not load the Pariksha parameters.");
+      parikshaCatalog = await response.json();
+    }
+    const savedDetails = await api(`/patients/${encodeURIComponent(patientDetailsId)}/pariksha`);
+    renderParikshaChart(savedDetails || {});
+    document.getElementById("savePariksha").disabled = false;
+  } catch (error) {
+    parikshaSections.replaceChildren();
+    showAlert(alert, error.message);
+  }
+}
+
+function renderParikshaChart(savedDetails) {
+  const sectionTitles = {
+    "Samprapti": "Samprapti",
+    "Ashtvidh Pariksha": "Ashtavidh Pariksha",
+    "Dashavidha Pariksha": "Dashavidh Pariksha"
+  };
+  parikshaSections.innerHTML = `<div class="pariksha-sections">
+    ${Object.entries(parikshaCatalog).map(([section, details]) => `
+      <section class="pariksha-section">
+        <h3>${escapeHTML(sectionTitles[section] || section)}</h3>
+        <div class="table-wrap">
+          <table class="pariksha-table">
+            <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead>
+            <tbody>${details.rows.map(row => {
+              const selectedValue = savedDetails[section]?.[row.parameter] || "";
+              return `<tr>
+                <th scope="row">${escapeHTML(row.parameter)}</th>
+                <td><select required data-pariksha-section="${escapeHTML(section)}" data-pariksha-parameter="${escapeHTML(row.parameter)}" aria-label="${escapeHTML(`${sectionTitles[section] || section}: ${row.parameter}`)}">
+                  <option value="">Select a value</option>
+                  ${row.values.map(value => `<option value="${escapeHTML(value)}"${value === selectedValue ? " selected" : ""}>${escapeHTML(value)}</option>`).join("")}
+                </select></td>
+              </tr>`;
+            }).join("")}</tbody>
+          </table>
+        </div>
+      </section>
+    `).join("")}
+  </div>`;
+}
+
+async function savePariksha(event) {
+  event.preventDefault();
+  if (!parikshaForm.reportValidity()) return;
+  const submitButton = document.getElementById("savePariksha");
+  submitButton.disabled = true;
+  document.getElementById("parikshaAlert").classList.add("hidden");
+  const pariksha = {};
+  parikshaSections.querySelectorAll("[data-pariksha-section]").forEach(select => {
+    const section = select.dataset.parikshaSection;
+    if (!pariksha[section]) pariksha[section] = {};
+    pariksha[section][select.dataset.parikshaParameter] = select.value;
+  });
+  try {
+    await api(`/patients/${encodeURIComponent(patientDetailsId)}/pariksha`, {
+      method: "PUT",
+      body: JSON.stringify(pariksha)
+    });
+    parikshaDialog.close();
+    showAlert("alert", "Rugna Pariksha saved successfully.", "success");
+  } catch (error) {
+    showAlert("parikshaAlert", error.message);
+  } finally {
+    submitButton.disabled = false;
+  }
 }
 
 function renderPatient(patient) {

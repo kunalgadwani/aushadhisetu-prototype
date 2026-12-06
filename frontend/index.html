@@ -18,11 +18,16 @@
       <div class="brand-note">Simple clinic records. Better-connected care.</div>
     </section>
     <section class="auth-card">
-      <p class="eyebrow">WELCOME BACK</p><h2>Doctor login</h2><p class="muted">Sign in to continue to your clinic.</p>
+      <p class="eyebrow">WELCOME BACK</p><h2 id="loginHeading">Doctor login</h2><p class="muted">Sign in to continue to your clinic.</p>
       <div id="alert" class="alert hidden"></div>
+      <div class="auth-role-options" role="group" aria-label="Choose account type">
+        <button class="btn secondary auth-role-option active" type="button" data-login-role="doctor" aria-pressed="true">Doctor login</button>
+        <button class="btn secondary auth-role-option" type="button" data-login-role="receptionist" aria-pressed="false">Receptionist login</button>
+      </div>
       <form id="loginForm">
-        <label>Email address<input name="email" type="email" placeholder="doctor@example.com" required></label>
-        <label>Password<input name="password" type="password" placeholder="Enter your password" required></label>
+        <label id="loginIdentityLabel">Email address<input name="email" type="email" placeholder="doctor@example.com" required></label>
+        <label id="receptionistIdentityLabel" class="hidden">Username<input name="username" type="text" placeholder="Enter your username" autocomplete="username" disabled></label>
+        <label>Password<input name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required></label>
         <button class="btn primary full" type="submit">Sign in <span>→</span></button>
       </form>
       <p class="auth-foot">New to AushadhiSetu? <a href="/register.html">Create a doctor account</a></p>

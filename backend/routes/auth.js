@@ -2,6 +2,7 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const Doctor = require("../models/Doctor");
+const Receptionist = require("../models/Receptionist");
 const Patient = require("../models/Patient");
 const Prescription = require("../models/Prescription");
 const auth = require("../middleware/auth");
@@ -22,10 +23,30 @@ function duplicateKeyField(error) {
   return Object.keys(fields)[0];
 }
 
+async function findSmallestAvailableReceptionistId() {
+  const receptionistIds = new Set(await Receptionist.distinct("receptionistId"));
+  for (let sequence = 1; ; sequence++) {
+    const receptionistId = `REC-${String(sequence).padStart(6, "0")}`;
+    if (!receptionistIds.has(receptionistId)) return receptionistId;
+  }
+}
+
 function makeToken(doctor) {
-  return jwt.sign({ doctorId: doctor._id }, process.env.JWT_SECRET, {
+  return jwt.sign({ doctorId: doctor._id, role: "doctor" }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN || "1d"
   });
+}
+
+function publicReceptionist(receptionist) {
+  return {
+    id: receptionist._id,
+    receptionistId: receptionist.receptionistId,
+    name: receptionist.name,
+    age: receptionist.age,
+    gender: receptionist.gender,
+    education: receptionist.education,
+    username: receptionist.username
+  };
 }
 
 function publicDoctor(doctor) {
@@ -108,6 +129,80 @@ router.get("/profile", auth, (req, res) => {
   res.json(publicDoctor(req.doctor));
 });
 
+router.get("/receptionists", auth, async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can manage receptionists." });
+  try {
+    const receptionists = await Receptionist.find({ doctor: req.doctor._id })
+      .sort({ createdAt: -1 })
+      .lean();
+    res.json(receptionists.map(publicReceptionist));
+  } catch (error) {
+    console.error("Receptionist list error:", error);
+    res.status(500).json({ message: "Could not load receptionists." });
+  }
+});
+
+router.post("/receptionists", auth, async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can add receptionists." });
+  try {
+    const { receptionistId = "", name, age, gender, education = "", username, password } = req.body || {};
+    if (![name, gender, username, password].every(value => typeof value === "string" && value.trim()) ||
+        typeof age !== "number" || !Number.isInteger(age) ||
+        typeof receptionistId !== "string" ||
+        typeof education !== "string") {
+      return res.status(400).json({ message: "Complete the required receptionist details." });
+    }
+    if (name.trim().length > 100 || age < 16 || age > 100 ||
+        education.trim().length > 160) {
+      return res.status(400).json({ message: "Receptionist details exceed the allowed limits." });
+    }
+    if (!["female", "male", "non-binary", "prefer-not-to-say"].includes(gender)) {
+      return res.status(400).json({ message: "Choose a valid gender." });
+    }
+    if (!/^[a-zA-Z0-9._-]{3,32}$/.test(username.trim())) {
+      return res.status(400).json({ message: "Username must be 3–32 characters using letters, numbers, dots, underscores or hyphens." });
+    }
+    if (receptionistId.trim() && !/^[a-zA-Z0-9._-]{3,40}$/.test(receptionistId.trim())) {
+      return res.status(400).json({ message: "Receptionist ID must be 3–40 characters using letters, numbers, dots, underscores or hyphens." });
+    }
+    if (password.length < 8 || password.length > 128) {
+      return res.status(400).json({ message: "Password must contain 8–128 characters." });
+    }
+
+    const normalizedReceptionistId = receptionistId.trim().toUpperCase();
+    const passwordHash = await bcrypt.hash(password, 12);
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const generatedId = normalizedReceptionistId || await findSmallestAvailableReceptionistId();
+      try {
+        const receptionist = await Receptionist.create({
+          doctor: req.doctor._id,
+          clinicId: req.doctor.clinicId,
+          receptionistId: generatedId,
+          name: name.trim(),
+          age,
+          gender,
+          education: education.trim(),
+          username: username.trim().toLowerCase(),
+          passwordHash
+        });
+        return res.status(201).json(publicReceptionist(receptionist));
+      } catch (error) {
+        if (error.code !== 11000) throw error;
+        const field = duplicateKeyField(error);
+        if (field === "receptionistId" && !normalizedReceptionistId) continue;
+        if (field === "receptionistId") return res.status(409).json({ message: "That receptionist ID is already in use." });
+        if (field === "username") return res.status(409).json({ message: "That username is already in use." });
+        throw error;
+      }
+    }
+    return res.status(503).json({ message: "Could not generate a unique receptionist ID. Please try again." });
+  } catch (error) {
+    if (error.name === "ValidationError") return res.status(400).json({ message: "Receptionist details are invalid." });
+    console.error("Receptionist creation error:", error);
+    res.status(500).json({ message: "Could not add receptionist." });
+  }
+});
+
 router.put("/profile", auth, async (req, res) => {
   try {
     const {
@@ -179,6 +274,7 @@ router.delete("/account", auth, async (req, res) => {
     // Keep the account available for a retry if any part of the cascade fails.
     await Prescription.deleteMany({ clinicId: doctor.clinicId });
     await Patient.deleteMany({ clinicId: doctor.clinicId });
+    await Receptionist.deleteMany({ doctor: doctor._id });
     const result = await Doctor.deleteOne({ _id: doctor._id, clinicId: doctor.clinicId });
     if (result.deletedCount !== 1) {
       return res.status(404).json({ message: "Doctor account was not found after clinic records were removed." });
@@ -241,6 +337,35 @@ router.post("/login", async (req, res) => {
     res.json({ token: makeToken(doctor), doctor: publicDoctor(doctor) });
   } catch (error) {
     console.error("Login error:", error);
+    res.status(500).json({ message: "Could not log in. Please try again." });
+  }
+});
+
+router.post("/receptionist-login", async (req, res) => {
+  try {
+    const { username, password } = req.body || {};
+    if (typeof username !== "string" || typeof password !== "string") {
+      return res.status(400).json({ message: "Enter your username and password." });
+    }
+    const receptionist = await Receptionist.findOne({ username: username.trim().toLowerCase() })
+      .select("+passwordHash");
+    if (!receptionist || !(await bcrypt.compare(password, receptionist.passwordHash))) {
+      return res.status(401).json({ message: "Incorrect username or password." });
+    }
+    const doctor = await Doctor.findById(receptionist.doctor).select(
+      "_id name email mobile qualification specialization clinicId clinicName clinicAddress clinicHours registrationNumber"
+    );
+    if (!doctor) return res.status(401).json({ message: "Clinic account not found. Please contact your doctor." });
+    const token = jwt.sign({
+      doctorId: doctor._id,
+      receptionistId: receptionist._id,
+      role: "receptionist"
+    }, process.env.JWT_SECRET, {
+      expiresIn: process.env.JWT_EXPIRES_IN || "1d"
+    });
+    res.json({ token, doctor: publicDoctor(doctor), receptionist: publicReceptionist(receptionist) });
+  } catch (error) {
+    console.error("Receptionist login error:", error);
     res.status(500).json({ message: "Could not log in. Please try again." });
   }
 });

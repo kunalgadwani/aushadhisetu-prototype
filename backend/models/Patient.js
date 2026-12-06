@@ -15,7 +15,8 @@ const patientSchema = new mongoose.Schema({
   familyHistoryDisease: { type: String, trim: true, maxlength: 200, default: "" },
   familyHistory: { type: String, trim: true, maxlength: 2000, default: "" },
   menstrualObstetricalHistory: { type: String, trim: true, maxlength: 2000, default: "" },
-  notes: { type: String, trim: true, maxlength: 2000, default: "" }
+  notes: { type: String, trim: true, maxlength: 2000, default: "" },
+  pariksha: { type: mongoose.Schema.Types.Mixed, default: null }
 }, { timestamps: true });
 
 patientSchema.index({ clinicId: 1, patientNumber: 1 }, { unique: true });

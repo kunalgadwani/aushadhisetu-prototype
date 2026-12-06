@@ -3,9 +3,37 @@ const Patient = require("../models/Patient");
 const Appointment = require("../models/Appointment");
 const Prescription = require("../models/Prescription");
 const auth = require("../middleware/auth");
+const parikshaCatalog = require("../../data/pariksha.json");
 
 const router = express.Router();
 router.use(auth);
+
+function validateParikshaDetails(details) {
+  const sections = Object.keys(parikshaCatalog);
+  if (!details || typeof details !== "object" || Array.isArray(details) ||
+      Object.keys(details).length !== sections.length ||
+      sections.some(section => !Object.prototype.hasOwnProperty.call(details, section))) {
+    return null;
+  }
+
+  const validatedDetails = {};
+  for (const section of sections) {
+    const sectionDetails = details[section];
+    const rows = parikshaCatalog[section].rows;
+    if (!sectionDetails || typeof sectionDetails !== "object" || Array.isArray(sectionDetails) ||
+        Object.keys(sectionDetails).length !== rows.length) {
+      return null;
+    }
+
+    validatedDetails[section] = {};
+    for (const row of rows) {
+      const value = sectionDetails[row.parameter];
+      if (typeof value !== "string" || !row.values.includes(value)) return null;
+      validatedDetails[section][row.parameter] = value;
+    }
+  }
+  return validatedDetails;
+}
 
 function calculateAge(dateOfBirth) {
   const birthDate = new Date(dateOfBirth);
@@ -59,6 +87,7 @@ function patientResponse(patient) {
   const result = typeof patient.toObject === "function" ? patient.toObject() : patient;
   const patientDetails = { ...result };
   delete patientDetails.billSequence;
+  delete patientDetails.pariksha;
   return {
     ...patientDetails,
     age: result.dateOfBirth ? calculateAge(result.dateOfBirth) : result.age ?? null
@@ -267,6 +296,41 @@ router.get("/:id", async (req, res) => {
     res.json(patientResponse(patient));
   } catch (error) {
     res.status(400).json({ message: "Invalid patient ID." });
+  }
+});
+
+router.get("/:id/pariksha", async (req, res) => {
+  try {
+    const patient = await Patient.findOne({
+      _id: req.params.id,
+      clinicId: req.doctor.clinicId
+    }).select("pariksha").lean();
+    if (!patient) return res.status(404).json({ message: "Patient not found." });
+    res.json(patient.pariksha || null);
+  } catch (error) {
+    if (error.name === "CastError") return res.status(400).json({ message: "Invalid patient ID." });
+    console.error("Patient Pariksha load error:", error);
+    res.status(500).json({ message: "Could not load Pariksha details." });
+  }
+});
+
+router.put("/:id/pariksha", async (req, res) => {
+  const pariksha = validateParikshaDetails(req.body);
+  if (!pariksha) {
+    return res.status(400).json({ message: "Select one valid value for every Pariksha parameter." });
+  }
+  try {
+    const patient = await Patient.findOneAndUpdate(
+      { _id: req.params.id, clinicId: req.doctor.clinicId },
+      { $set: { pariksha } },
+      { new: true, runValidators: true }
+    ).select("pariksha").lean();
+    if (!patient) return res.status(404).json({ message: "Patient not found." });
+    res.json(patient.pariksha);
+  } catch (error) {
+    if (error.name === "CastError") return res.status(400).json({ message: "Invalid patient ID." });
+    console.error("Patient Pariksha save error:", error);
+    res.status(500).json({ message: "Could not save Pariksha details." });
   }
 });
 

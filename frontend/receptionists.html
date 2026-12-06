@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receptionists — AushadhiSetu</title>
+  <link rel="icon" type="image/png" href="/favicon.png?v=2">
+  <link rel="shortcut icon" href="/favicon.ico?v=2">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <a class="side-brand" href="/dashboard.html"><span class="brand-mark small"><img class="brand-icon" src="/favicon.png" alt=""></span><span>AushadhiSetu<small>CLINIC PORTAL</small></span></a>
+      <nav>
+        <p class="nav-label">WORKSPACE</p>
+        <a class="nav-link" href="/dashboard.html">▦ <span>Dashboard</span></a>
+        <a class="nav-link" href="/patients.html">♙ <span>Patients</span></a>
+        <a class="nav-link" href="/prescriptions.html">▤ <span>Prescriptions</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-doctor"><div class="avatar" id="sideAvatar">D</div><div><strong id="sideName">Doctor</strong><small id="sideClinic">Clinic</small></div></div>
+        <button class="logout" data-logout>↪ Sign out</button>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">CLINIC TEAM</p><h1>Receptionists</h1></div>
+        <button class="btn primary" id="showReceptionistForm" type="button">＋ Add receptionist</button>
+      </header>
+      <div id="receptionistAlert" class="alert hidden" role="alert"></div>
+      <section class="panel form-panel hidden" id="receptionistPanel">
+        <div class="panel-head">
+          <div><h3>Add receptionist</h3><p class="muted">Create a receptionist account for your clinic.</p></div>
+          <button class="icon-btn" id="closeReceptionistForm" type="button" aria-label="Close receptionist form">✕</button>
+        </div>
+        <form id="receptionistForm" class="form-grid">
+          <label>Receptionist ID (optional)<input name="receptionistId" type="text" maxlength="40" pattern="[a-zA-Z0-9._-]{3,40}" placeholder="Leave blank to generate automatically" aria-describedby="receptionistIdHint"><small id="receptionistIdHint" class="muted">Enter an ID or leave blank for an automatically generated one.</small></label>
+          <label>Name *<input name="name" type="text" maxlength="100" required autocomplete="name"></label>
+          <label>Age *<input name="age" type="number" min="16" max="100" step="1" required></label>
+          <label>Gender *
+            <select name="gender" required>
+              <option value="">Choose gender</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="non-binary">Non-binary</option>
+              <option value="prefer-not-to-say">Prefer not to say</option>
+            </select>
+          </label>
+          <label>Education (optional)<input name="education" type="text" maxlength="160" placeholder="Education or qualification"></label>
+          <label>Username *<input name="username" type="text" minlength="3" maxlength="32" pattern="[a-zA-Z0-9._-]{3,32}" required autocomplete="username"></label>
+          <label>Password *<input name="password" type="password" minlength="8" maxlength="128" required autocomplete="new-password"></label>
+          <div class="span-2">
+            <p class="muted">The receptionist can use these credentials with the Receptionist login option.</p>
+            <button class="btn primary" id="saveReceptionist" type="submit">Add receptionist</button>
+          </div>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h3>Your receptionists</h3><p class="muted">Receptionist accounts for this clinic</p></div></div>
+        <div id="receptionistList" class="list-area"><p class="muted">Loading receptionists…</p></div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/common.js?v=receptionists-navigation"></script>
+  <script src="/js/receptionists.js?v=receptionists"></script>
+</body>
+</html>

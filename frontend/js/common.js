@@ -49,10 +49,14 @@ const savedDoctor = () => {
 function setSession(data) {
   localStorage.setItem("as_token", data.token);
   localStorage.setItem("as_doctor", JSON.stringify(data.doctor));
+  if (data.receptionist) localStorage.setItem("as_role", "receptionist");
+  else if (data.role) localStorage.setItem("as_role", data.role);
+  else if (!localStorage.getItem("as_role")) localStorage.setItem("as_role", "doctor");
 }
 function logout() {
   localStorage.removeItem("as_token");
   localStorage.removeItem("as_doctor");
+  localStorage.removeItem("as_role");
   window.location.href = "/";
 }
 function updateSidebarDoctor(doctor) {
@@ -71,10 +75,34 @@ document.querySelectorAll(".sidebar nav").forEach(nav => {
     billsLink.innerHTML = '▣ <span>Bills</span>';
     prescriptionsLink.insertAdjacentElement("afterend", billsLink);
   }
+  let panchakarmaLink = nav.querySelector('a[href="/panchakarma.html"]');
+  if (!panchakarmaLink) {
+    panchakarmaLink = document.createElement("a");
+    panchakarmaLink.className = "nav-link";
+    panchakarmaLink.href = "/panchakarma.html";
+    panchakarmaLink.innerHTML = '✚ <span>Panchakarma &amp; Therapies</span>';
+    billsLink.insertAdjacentElement("afterend", panchakarmaLink);
+  }
   if (location.pathname === "/bills.html") {
     nav.querySelectorAll(".nav-link").forEach(link => link.classList.remove("active"));
     billsLink.classList.add("active");
+  } else if (location.pathname === "/panchakarma.html") {
+    nav.querySelectorAll(".nav-link").forEach(link => link.classList.remove("active"));
+    panchakarmaLink.classList.add("active");
   }
+  let receptionistsLink = nav.querySelector('a[href="/receptionists.html"]');
+  if (!receptionistsLink) {
+    receptionistsLink = document.createElement("a");
+    receptionistsLink.className = "nav-link";
+    receptionistsLink.href = "/receptionists.html";
+    receptionistsLink.innerHTML = '♙ <span>Receptionists</span>';
+    panchakarmaLink.insertAdjacentElement("afterend", receptionistsLink);
+  }
+  if (location.pathname === "/receptionists.html") {
+    nav.querySelectorAll(".nav-link").forEach(link => link.classList.remove("active"));
+    receptionistsLink.classList.add("active");
+  }
+  if (localStorage.getItem("as_role") === "receptionist") receptionistsLink.hidden = true;
 });
 function requireLogin() {
   if (!token()) { window.location.href = "/"; return false; }
