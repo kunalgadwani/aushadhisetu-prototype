@@ -17,6 +17,7 @@ app.use("/api/appointments", require("./routes/appointments"));
 app.use("/api/bills", require("./routes/bills"));
 app.use("/api/prescriptions", require("./routes/prescriptions"));
 app.use("/api/dashboard", require("./routes/dashboard"));
+app.use("/api/therapies", require("./routes/therapies"));
 
 app.get("/", (req, res) => res.sendFile(path.join(__dirname, "../frontend/index.html")));
 
