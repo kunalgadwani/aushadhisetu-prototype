@@ -29,7 +29,6 @@ async function initializeTherapyPricing() {
 
 function renderTherapyList() {
   therapyList.innerHTML = therapyCatalog.map((section, index) => {
-    const sectionName = section.name;
     return `
       <section class="therapy-section" aria-labelledby="therapy-section-${escapeHTML(section.id)}">
         <h3 class="therapy-section-title" id="therapy-section-${escapeHTML(section.id)}">
