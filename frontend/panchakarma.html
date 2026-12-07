@@ -23,25 +23,24 @@
         <button class="logout" data-logout>↪ Sign out</button>
       </div>
     </aside>
-    <main class="main-content therapy-main">
+    <main class="main-content">
       <header class="topbar">
         <div><p class="eyebrow">CLINICAL SERVICES</p><h1>Panchakarma &amp; Therapies</h1></div>
       </header>
       <div id="therapyAlert" class="alert hidden" role="status" aria-live="polite"></div>
-      <section class="therapy-workspace" aria-label="Therapy prices">
-        <div class="therapy-toolbar">
+      <section class="panel">
+        <div class="panel-head">
           <div>
-            <h2>Therapy list</h2>
-            <p class="muted">Enter your clinic's price beside each therapy, then save your changes.</p>
+            <h3>Therapy list</h3>
+            <p class="muted" id="therapySubtitle">Browse Panchakarma procedures and therapies</p>
           </div>
-          <button class="btn primary" id="saveTherapyPrices" type="button">Save prices</button>
+          <input id="therapySearch" class="search-input" type="search" placeholder="Search therapies…" aria-label="Search therapies">
         </div>
-        <div id="therapyList" class="therapy-list">
-          <p class="muted">Loading therapies…</p>
-        </div>
-        <div class="therapy-save-footer">
-          <span class="muted" id="therapySaveStatus">Prices are saved for this clinic.</span>
-          <button class="btn primary" id="saveTherapyPricesBottom" type="button">Save prices</button>
+        <div class="table-wrap">
+          <table>
+            <thead id="therapyHeaders"></thead>
+            <tbody id="therapyRows"><tr><td class="empty">Loading therapies…</td></tr></tbody>
+          </table>
         </div>
       </section>
     </main>
