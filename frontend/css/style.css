@@ -570,3 +570,42 @@
   .bill-list-actions{grid-column:1/-1;width:100%;justify-content:flex-start}
   .patient-bill-history-card .patient-visit-summary{grid-template-columns:1fr}
 }
+
+
+/* Panchakarma and therapies classification chart */
+.therapy-page-tabs{display:flex;gap:7px;width:max-content;max-width:100%;margin:0 0 20px;padding:5px;border:1px solid #dfe8dd;border-radius:12px;background:#f7faf6}
+.therapy-page-tab{display:inline-flex;align-items:center;justify-content:center;min-width:125px;padding:10px 18px;border-radius:8px;color:var(--muted);font-size:12px;font-weight:800;text-decoration:none;transition:background .16s ease,color .16s ease}
+.therapy-page-tab:hover{background:#edf4e9;color:var(--green)}
+.therapy-page-tab.active{background:#2e7049;color:#fff;box-shadow:0 3px 9px rgba(38,88,54,.13)}
+.therapy-chart{display:grid;gap:22px;padding-bottom:30px}
+.therapy-chart-heading h2{margin:0 0 5px;font:800 20px Manrope,sans-serif;letter-spacing:-.03em}
+.therapy-chart-heading .eyebrow{margin:0 0 5px;color:#568468}
+.therapy-chart-heading .muted{margin:0;font-size:11px}
+.therapy-group{display:grid;gap:13px}
+.therapy-group-heading{display:grid;grid-template-columns:1fr auto;align-items:end;gap:3px 12px;padding:15px 17px;border:1px solid #dfe8dd;border-radius:13px;background:linear-gradient(110deg,#edf5eb,#f8f5e9)}
+.therapy-group-kicker{grid-column:1/-1;color:#568468;font-size:9px;font-weight:800;letter-spacing:.09em}
+.therapy-group-heading h3{margin:0;color:#244f36;font:800 17px Manrope,sans-serif}
+.therapy-group-heading h3 span{color:#66806d;font-size:12px;font-weight:600}
+.therapy-group-heading>p{margin:0;color:#66806d;font-size:10px;font-weight:700}
+.therapy-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.therapy-card-grid-five{grid-template-columns:repeat(3,minmax(0,1fr))}
+.therapy-node{min-width:0;padding:15px;border:1px solid #dfe8dd;border-radius:12px;background:linear-gradient(145deg,#fff,#f8fbf6);box-shadow:0 5px 16px rgba(38,76,48,.045)}
+.therapy-node-featured{grid-row:span 4}
+.therapy-node h4{margin:0 0 11px;color:#285f3e;font:800 14px Manrope,sans-serif}
+.therapy-node h5{margin:0 0 7px;color:#345b40;font-size:11px;font-weight:800}
+.therapy-subnode{margin-top:11px;padding:11px;border:1px solid #e4ece2;border-radius:9px;background:#fbfdf9}
+.therapy-node ul{display:grid;gap:6px;margin:0;padding-left:17px;color:#4d6252;font-size:11px;line-height:1.5}
+.therapy-node li::marker{color:#739477}
+.therapy-node .therapy-branch-list{gap:8px}
+.therapy-branch-list>li>strong{color:#285f3e}
+.therapy-branch-list ul{margin-top:5px;padding-left:18px}
+.therapy-no-children{margin:0;color:#89958b;font-size:10px;font-style:italic}
+@media(max-width:900px){.therapy-card-grid-five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+  .therapy-page-tabs{display:grid;width:100%;grid-template-columns:1fr 1fr}
+  .therapy-page-tab{min-width:0;padding:10px 8px}
+  .therapy-card-grid,.therapy-card-grid-five{grid-template-columns:1fr}
+  .therapy-node-featured{grid-row:auto}
+  .therapy-group-heading{grid-template-columns:1fr}
+  .therapy-group-heading>p{grid-column:1}
+}
