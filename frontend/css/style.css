@@ -687,3 +687,8 @@ details[open]>summary>.therapy-chevron{transform:rotate(45deg)}
   .therapy-accordion-children{padding-left:13px;margin-left:12px}
   .therapy-accordion-leaf{font-size:11px}
 }
+
+
+/* Non-expandable categories directly under the two main Panchakarma sections */
+.therapy-category-leaf{font-weight:700;color:#315f40}
+.therapy-category-leaf .therapy-leaf-dot{background:#789d79}
