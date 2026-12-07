@@ -42,7 +42,8 @@ function renderTherapyNode(node, depth, query) {
 
   const safeName = escapeHTML(node.name);
   if (!hasChildren) {
-    return `<div class="therapy-accordion-leaf therapy-depth-${Math.min(depth, 5)}">
+    const isMainCategoryPart = depth === 1;
+    return `<div class="therapy-accordion-leaf therapy-depth-${Math.min(depth, 5)}${isMainCategoryPart ? " therapy-category-leaf" : ""}">
       <span class="therapy-leaf-dot" aria-hidden="true"></span>
       <span>${safeName}</span>
     </div>`;
