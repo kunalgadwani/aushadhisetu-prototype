@@ -1,87 +1,87 @@
-if (requireLogin()) initializeTherapyPricing();
+const therapyRows = document.getElementById("therapyRows");
+const therapyHeaders = document.getElementById("therapyHeaders");
+const therapySearch = document.getElementById("therapySearch");
+const therapySubtitle = document.getElementById("therapySubtitle");
+let therapyEntries = [];
 
-const therapyList = document.getElementById("therapyList");
-const therapyAlert = document.getElementById("therapyAlert");
-const saveTherapyPricesButton = document.getElementById("saveTherapyPrices");
-const saveTherapyPricesBottom = document.getElementById("saveTherapyPricesBottom");
-const therapySaveStatus = document.getElementById("therapySaveStatus");
-let therapyCatalog = [];
-let savedTherapyPrices = {};
+if (requireLogin()) initializeTherapyCatalogue();
 
-async function initializeTherapyPricing() {
-  saveTherapyPricesButton.addEventListener("click", saveTherapyPrices);
-  saveTherapyPricesBottom.addEventListener("click", saveTherapyPrices);
-
+async function initializeTherapyCatalogue() {
   try {
-    const [catalogResponse, pricesResponse] = await Promise.all([
-      fetch("/data/therapies.json"),
-      api("/therapies/prices")
-    ]);
-    if (!catalogResponse.ok) throw new Error("Could not load the therapy list.");
-    therapyCatalog = await catalogResponse.json();
-    savedTherapyPrices = pricesResponse.prices || {};
-    renderTherapyList();
+    const response = await fetch("/data/therapies.json");
+    if (!response.ok) throw new Error("Could not load the therapy list.");
+
+    const catalogue = await response.json();
+    if (!Array.isArray(catalogue)) throw new Error("The therapies data is not a list.");
+
+    therapyEntries = [];
+    catalogue.forEach(section => {
+      (section.children || []).forEach(node => {
+        flattenTherapyNode(node, {
+          category: section.name,
+          parent: section.name,
+          level: 1
+        });
+      });
+      therapyEntries.push({
+        id: section.id,
+        name: section.name,
+        category: section.name,
+        parent: "—",
+        level: 0
+      });
+    });
+
+    therapyEntries.sort((first, second) =>
+      first.category.localeCompare(second.category) ||
+      first.name.localeCompare(second.name)
+    );
+    renderTherapyCatalogue();
+    therapySearch.addEventListener("input", renderTherapyCatalogue);
   } catch (error) {
-    therapyList.innerHTML = "";
-    showAlert(therapyAlert, error.message);
+    therapyRows.innerHTML = '<tr><td class="empty">Unable to load therapies.</td></tr>';
+    showAlert("therapyAlert", error.message);
   }
 }
 
-function renderTherapyList() {
-  therapyList.innerHTML = therapyCatalog.map(section => {
-    return `
-      <section class="therapy-section" aria-labelledby="therapy-section-${escapeHTML(section.id)}">
-        <h3 class="therapy-section-title" id="therapy-section-${escapeHTML(section.id)}">
-          ${escapeHTML(section.name)}
-        </h3>
-        <div class="therapy-tree">
-          ${(section.children || []).map(node => renderTherapyNode(node, 1)).join("")}
-        </div>
-      </section>
-    `;
-  }).join("");
+function flattenTherapyNode(node, context) {
+  therapyEntries.push({
+    id: node.id,
+    name: node.name,
+    category: context.category,
+    parent: context.parent,
+    level: context.level
+  });
+
+  (node.children || []).forEach(child => {
+    flattenTherapyNode(child, {
+      category: context.category,
+      parent: node.name,
+      level: context.level + 1
+    });
+  });
 }
 
-function renderTherapyNode(node, depth) {
-  const children = Array.isArray(node.children) ? node.children : [];
-  const price = savedTherapyPrices[node.id] ?? "";
-  const depthClass = depth === 1 ? "therapy-level-one" : depth === 2 ? "therapy-level-two" : "therapy-level-three";
-  return `
-    <div class="therapy-item ${depthClass}" data-therapy-id="${escapeHTML(node.id)}">
-      <div class="therapy-item-main">
-        <div class="therapy-item-name">${escapeHTML(node.name)}</div>
-        <label class="therapy-price-field">
-          <span>₹</span>
-          <input type="number" min="0" max="10000000" step="0.01" inputmode="decimal"
-            data-therapy-price="${escapeHTML(node.id)}" value="${price === "" ? "" : escapeHTML(price)}"
-            placeholder="Set price" aria-label="Price for ${escapeHTML(node.name)}">
-        </label>
-      </div>
-      ${children.length ? `<div class="therapy-children">${children.map(child => renderTherapyNode(child, depth + 1)).join("")}</div>` : ""}
-    </div>
-  `;
-}
+function renderTherapyCatalogue() {
+  const query = therapySearch.value.trim().toLowerCase();
+  const columns = ["name", "category", "parent", "level"];
+  const filtered = therapyEntries.filter(entry =>
+    columns.map(column => String(entry[column] ?? "")).join(" ").toLowerCase().includes(query)
+  );
 
-async function saveTherapyPrices() {
-  const buttons = [saveTherapyPricesButton, saveTherapyPricesBottom];
-  buttons.forEach(button => { button.disabled = true; button.textContent = "Saving…"; });
-  try {
-    const prices = {};
-    document.querySelectorAll("[data-therapy-price]").forEach(input => {
-      const value = input.value.trim();
-      if (value !== "") prices[input.dataset.therapyPrice] = value;
-    });
-    const result = await api("/therapies/prices", {
-      method: "PUT",
-      body: JSON.stringify({ prices })
-    });
-    savedTherapyPrices = result.prices || {};
-    therapySaveStatus.textContent = "Saved to your clinic.";
-    showAlert(therapyAlert, "Therapy prices saved successfully.", "success");
-  } catch (error) {
-    showAlert(therapyAlert, error.message);
-    therapySaveStatus.textContent = "Changes have not been saved.";
-  } finally {
-    buttons.forEach(button => { button.disabled = false; button.textContent = "Save prices"; });
-  }
+  therapySubtitle.textContent = `${filtered.length} of ${therapyEntries.length} therapies`;
+  therapyHeaders.innerHTML = `<tr>${columns.map(column =>
+    `<th>${column === "name" ? "Therapy" : column === "category" ? "Group" : column === "parent" ? "Parent" : "Level"} </th>`
+  ).join("")}</tr>`;
+
+  therapyRows.innerHTML = filtered.length
+    ? filtered.map(entry => `
+        <tr>
+          <td>${escapeHTML(entry.name)}</td>
+          <td>${escapeHTML(entry.category)}</td>
+          <td>${escapeHTML(entry.parent)}</td>
+          <td>${entry.level}</td>
+        </tr>
+      `).join("")
+    : '<tr><td colspan="4" class="empty">No matching therapies found.</td></tr>';
 }
