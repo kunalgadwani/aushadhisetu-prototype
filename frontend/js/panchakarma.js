@@ -32,10 +32,8 @@ async function initializeTherapyCatalogue() {
       });
     });
 
-    therapyEntries.sort((first, second) =>
-      first.category.localeCompare(second.category) ||
-      first.name.localeCompare(second.name)
-    );
+    // Keep the hierarchy and sequence exactly as defined in therapies.json.
+    // This follows the category order in the supplied reference pages.
     renderTherapyCatalogue();
     therapySearch.addEventListener("input", renderTherapyCatalogue);
   } catch (error) {
