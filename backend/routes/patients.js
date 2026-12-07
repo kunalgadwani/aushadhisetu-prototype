@@ -28,7 +28,7 @@ function validateParikshaDetails(details) {
     validatedDetails[section] = {};
     for (const row of rows) {
       const value = sectionDetails[row.parameter];
-      if (typeof value !== "string" || !row.values.includes(value)) return null;
+      if (typeof value !== "string" || (value !== "" && !row.values.includes(value))) return null;
       validatedDetails[section][row.parameter] = value;
     }
   }
