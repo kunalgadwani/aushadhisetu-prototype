@@ -28,12 +28,11 @@ async function initializeTherapyPricing() {
 }
 
 function renderTherapyList() {
-  therapyList.innerHTML = therapyCatalog.map((section, index) => {
+  therapyList.innerHTML = therapyCatalog.map(section => {
     return `
       <section class="therapy-section" aria-labelledby="therapy-section-${escapeHTML(section.id)}">
         <h3 class="therapy-section-title" id="therapy-section-${escapeHTML(section.id)}">
-          <span class="therapy-section-accent">${index === 0 ? "Upakrama" : "Pradhana Karma"}</span>
-          <span>${index === 0 ? "(Dipana-Pachana)" : ""}</span>
+          ${escapeHTML(section.name)}
         </h3>
         <div class="therapy-tree">
           ${(section.children || []).map(node => renderTherapyNode(node, 1)).join("")}
