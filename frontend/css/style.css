@@ -651,3 +651,39 @@
  .therapy-price-field input{padding:8px 7px}
  .therapy-level-one>.therapy-item-main .therapy-item-name{font-size:13px}
 }
+
+
+/* Expandable Panchakarma therapy hierarchy */
+.therapy-accordion{display:grid;gap:12px}
+.therapy-accordion-node{min-width:0;overflow:hidden;border:1px solid #dce7dc;border-radius:12px;background:#fff}
+.therapy-accordion-node>summary{display:flex;align-items:center;gap:11px;min-height:58px;padding:13px 17px;list-style:none;cursor:pointer;user-select:none}
+.therapy-accordion-node>summary::-webkit-details-marker{display:none}
+.therapy-accordion-node>summary:hover{background:#f7faf5}
+.therapy-accordion-node[open]>summary{border-bottom:1px solid #e7eee5;background:linear-gradient(100deg,#edf5eb,#f8f5e9)}
+.therapy-depth-0{border-color:#cbdcc9;background:linear-gradient(145deg,#fff,#f8fbf6);box-shadow:0 5px 16px rgba(38,76,48,.045)}
+.therapy-depth-0>summary{min-height:68px;padding:16px 19px}
+.therapy-depth-0>summary .therapy-node-label{color:#245b3b;font:800 17px Manrope,sans-serif}
+.therapy-depth-1{border:0;border-radius:0;background:transparent}
+.therapy-depth-1>summary{min-height:48px;padding:10px 13px}
+.therapy-depth-1>summary .therapy-node-label{color:#315f40;font:700 13px 'DM Sans',sans-serif}
+.therapy-depth-2,.therapy-depth-3,.therapy-depth-4,.therapy-depth-5{border:0;border-radius:0;background:transparent}
+.therapy-depth-2>summary,.therapy-depth-3>summary,.therapy-depth-4>summary,.therapy-depth-5>summary{min-height:42px;padding:8px 12px}
+.therapy-depth-2>summary .therapy-node-label,.therapy-depth-3>summary .therapy-node-label,.therapy-depth-4>summary .therapy-node-label,.therapy-depth-5>summary .therapy-node-label{color:#536b58;font-size:12px;font-weight:600}
+.therapy-chevron{width:9px;height:9px;flex:none;border-right:2px solid #78917b;border-bottom:2px solid #78917b;transform:rotate(-45deg);transition:transform .16s ease}
+details[open]>summary>.therapy-chevron{transform:rotate(45deg)}
+.therapy-node-label{min-width:0;flex:1}
+.therapy-node-count{flex:none;padding:3px 8px;border-radius:20px;background:#edf4e9;color:#5d7c60;font-size:10px;font-weight:700}
+.therapy-accordion-children{padding:3px 17px 12px 26px;margin-left:20px;border-left:2px solid #e4ece1}
+.therapy-depth-0>.therapy-accordion-children{padding:7px 17px 15px 25px;margin:0 0 0 22px;border-left:2px solid #dce9d9}
+.therapy-depth-1>.therapy-accordion-children,.therapy-depth-2>.therapy-accordion-children,.therapy-depth-3>.therapy-accordion-children,.therapy-depth-4>.therapy-accordion-children{padding:2px 0 5px 14px;margin-left:13px;border-left:1px solid #e6ede3}
+.therapy-accordion-leaf{display:flex;align-items:center;gap:10px;min-height:38px;padding:7px 12px;color:#627267;font-size:12px;line-height:1.45}
+.therapy-leaf-dot{width:6px;height:6px;flex:none;border-radius:50%;background:#9ab49a}
+.therapy-depth-0>.therapy-accordion-children>.therapy-accordion-leaf{padding-left:13px}
+.therapy-depth-1>.therapy-accordion-children>.therapy-accordion-leaf{color:#536b58;font-weight:500}
+@media(max-width:620px){
+  .therapy-depth-0>summary{min-height:62px;padding:14px}
+  .therapy-depth-0>summary .therapy-node-label{font-size:15px}
+  .therapy-depth-0>.therapy-accordion-children{padding:5px 10px 12px 14px;margin-left:14px}
+  .therapy-accordion-children{padding-left:13px;margin-left:12px}
+  .therapy-accordion-leaf{font-size:11px}
+}
