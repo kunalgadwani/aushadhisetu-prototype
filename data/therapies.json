@@ -1,0 +1,257 @@
+[
+  {
+    "id": "upakrama",
+    "name": "Upakrama (Dipana-Pachana)",
+    "level": 0,
+    "children": [
+      {
+        "id": "snehana",
+        "name": "Snehana",
+        "children": [
+          {
+            "id": "abhyantara-sneha",
+            "name": "Abhyantara Sneha",
+            "children": [
+              {
+                "id": "achchhapeya-sneha",
+                "name": "Achchhapeya Sneha"
+              },
+              {
+                "id": "vicharana-sneha",
+                "name": "Vicharana Sneha"
+              },
+              {
+                "id": "sadyah-sneha",
+                "name": "Sadyah Sneha"
+              }
+            ]
+          },
+          {
+            "id": "bahya-sneha",
+            "name": "Bahya Sneha",
+            "children": [
+              {
+                "id": "murdha-taila",
+                "name": "Murdha Taila",
+                "children": [
+                  {
+                    "id": "shiro-abhyanga",
+                    "name": "Shiro-abhyanga"
+                  },
+                  {
+                    "id": "shirahseka",
+                    "name": "Shirahseka"
+                  },
+                  {
+                    "id": "shiropichu",
+                    "name": "Shiropichu"
+                  },
+                  {
+                    "id": "shirobasti",
+                    "name": "Shirobasti"
+                  }
+                ]
+              },
+              {
+                "id": "sharirabhyanga",
+                "name": "Sharirabhyanga"
+              },
+              {
+                "id": "padabhyanga",
+                "name": "Padabhyanga"
+              },
+              {
+                "id": "akshitarpana",
+                "name": "Akshitarpana"
+              },
+              {
+                "id": "karnapurana",
+                "name": "Karnapurana"
+              },
+              {
+                "id": "nasatarpana",
+                "name": "Nasatarpana"
+              },
+              {
+                "id": "gandusha",
+                "name": "Gandusha"
+              },
+              {
+                "id": "kavala",
+                "name": "Kavala"
+              },
+              {
+                "id": "udvartana",
+                "name": "Udvartana"
+              },
+              {
+                "id": "mardana",
+                "name": "Mardana"
+              },
+              {
+                "id": "lepa",
+                "name": "Lepa"
+              },
+              {
+                "id": "padaghata",
+                "name": "Padaghata"
+              },
+              {
+                "id": "snehavagaha",
+                "name": "Snehavagaha"
+              },
+              {
+                "id": "parisheka",
+                "name": "Parisheka"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "svedana",
+        "name": "Svedana",
+        "children": [
+          {
+            "id": "shashtikashali-pinda-sveda",
+            "name": "Shashtikashali-pinda Sveda"
+          },
+          {
+            "id": "valuka-sveda",
+            "name": "Valuka Sveda"
+          },
+          {
+            "id": "patrapinda-sveda",
+            "name": "Patrapinda Sveda"
+          },
+          {
+            "id": "nadi-sveda",
+            "name": "Nadi Sveda"
+          },
+          {
+            "id": "bashpa-sveda",
+            "name": "Bashpa Sveda"
+          },
+          {
+            "id": "upanaha-sveda",
+            "name": "Upanaha Sveda"
+          },
+          {
+            "id": "pariseka-sveda",
+            "name": "Pariseka Sveda"
+          },
+          {
+            "id": "avagaha-sveda",
+            "name": "Avagaha Sveda"
+          },
+          {
+            "id": "kati-basti",
+            "name": "Kati Basti"
+          },
+          {
+            "id": "griva-basti",
+            "name": "Griva Basti"
+          },
+          {
+            "id": "janu-basti",
+            "name": "Janu Basti"
+          },
+          {
+            "id": "uro-basti",
+            "name": "Uro Basti"
+          },
+          {
+            "id": "annalepana",
+            "name": "Annalepana"
+          }
+        ]
+      },
+      {
+        "id": "samvahana",
+        "name": "Samvahana"
+      },
+      {
+        "id": "taladharana",
+        "name": "Taladharana"
+      },
+      {
+        "id": "dhumapana",
+        "name": "Dhumapana"
+      },
+      {
+        "id": "mukhalepa",
+        "name": "Mukhalepa"
+      },
+      {
+        "id": "netra-prasadana",
+        "name": "Netra-prasadana"
+      }
+    ]
+  },
+  {
+    "id": "pradhana-karma",
+    "name": "Pradhana Karma",
+    "children": [
+      {
+        "id": "vamana-karma",
+        "name": "Vamana Karma"
+      },
+      {
+        "id": "virechana-karma",
+        "name": "Virechana Karma"
+      },
+      {
+        "id": "basti-karma",
+        "name": "Basti Karma",
+        "children": [
+          {
+            "id": "niruha-basti",
+            "name": "Niruha Basti"
+          },
+          {
+            "id": "anuvasana-basti",
+            "name": "Anuvasana Basti"
+          },
+          {
+            "id": "uttara-basti",
+            "name": "Uttara Basti"
+          }
+        ]
+      },
+      {
+        "id": "nasya-karma",
+        "name": "Nasya Karma"
+      },
+      {
+        "id": "raktamokshana",
+        "name": "Raktamokshana",
+        "children": [
+          {
+            "id": "siravyadha",
+            "name": "Siravyadha"
+          },
+          {
+            "id": "jalaukavacharana",
+            "name": "Jalaukavacharana"
+          },
+          {
+            "id": "pracchhana",
+            "name": "Pracchhana"
+          },
+          {
+            "id": "shringavacharana",
+            "name": "Shringavacharana"
+          },
+          {
+            "id": "alabu-avacharana",
+            "name": "Alabu-avacharana"
+          },
+          {
+            "id": "ghatiyantra-avacharana",
+            "name": "Ghatiyantra-avacharana"
+          }
+        ]
+      }
+    ]
+  }
+]
