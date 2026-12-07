@@ -23,106 +23,26 @@
         <button class="logout" data-logout>↪ Sign out</button>
       </div>
     </aside>
-    <main class="main-content">
+    <main class="main-content therapy-main">
       <header class="topbar">
         <div><p class="eyebrow">CLINICAL SERVICES</p><h1>Panchakarma &amp; Therapies</h1></div>
       </header>
-
-      <nav class="therapy-page-tabs" aria-label="Panchakarma sections">
-        <a class="therapy-page-tab active" href="/panchakarma.html" aria-current="page">Therapies</a>
-        <a class="therapy-page-tab" href="/prescriptions.html">Prescriptions</a>
-      </nav>
-
-      <section class="therapy-chart" aria-labelledby="therapy-chart-title">
-        <div class="therapy-chart-heading">
+      <div id="therapyAlert" class="alert hidden" role="status" aria-live="polite"></div>
+      <section class="therapy-workspace" aria-label="Therapy prices">
+        <div class="therapy-toolbar">
           <div>
-            <p class="eyebrow">AYURVEDIC TREATMENT CLASSIFICATION</p>
-            <h2 id="therapy-chart-title">Therapies Chart</h2>
-            <p class="muted">Structured according to the Upakrama and Pradhanakarma categories.</p>
+            <h2>Therapy list</h2>
+            <p class="muted">Enter your clinic's price beside each therapy, then save your changes.</p>
           </div>
+          <button class="btn primary" id="saveTherapyPrices" type="button">Save prices</button>
         </div>
-
-        <section class="therapy-group" aria-labelledby="upakrama-title">
-          <div class="therapy-group-heading">
-            <span class="therapy-group-kicker">01 · UPKRAMA</span>
-            <h3 id="upakrama-title">Upakrama <span>(Dipana-Pachana)</span></h3>
-            <p>Seven parts</p>
-          </div>
-          <div class="therapy-card-grid">
-            <article class="therapy-node therapy-node-featured">
-              <h4>Snehana</h4>
-              <div class="therapy-subnode">
-                <h5>Abhyantara Sneha</h5>
-                <ul>
-                  <li>Achchhapeya Sneha</li>
-                  <li>Vicharana Sneha</li>
-                  <li>Sadyah Sneha</li>
-                </ul>
-              </div>
-              <div class="therapy-subnode">
-                <h5>Bahya Sneha</h5>
-                <ul class="therapy-branch-list">
-                  <li>
-                    <strong>Murdha Taila</strong>
-                    <ul>
-                      <li>Shiro-abhyanga</li>
-                      <li>Shirahseka</li>
-                      <li>Shiropichu</li>
-                      <li>Shirobasti</li>
-                    </ul>
-                  </li>
-                  <li>Sharirabhyanga</li>
-                  <li>Padabhyanga</li>
-                  <li>Akshitarpana</li>
-                  <li>Karnapurana</li>
-                  <li>Nasatarpana</li>
-                  <li>Gandusha</li>
-                  <li>Kavala</li>
-                  <li>Udvartana</li>
-                  <li>Mardana</li>
-                  <li>Lepa</li>
-                  <li>Padaghata</li>
-                  <li>Snehavagaha</li>
-                  <li>Parisheka</li>
-                </ul>
-              </div>
-            </article>
-            <article class="therapy-node"><h4>Svedana</h4><p class="therapy-no-children">No subdivisions</p></article>
-            <article class="therapy-node"><h4>Samvahana</h4><p class="therapy-no-children">No subdivisions</p></article>
-            <article class="therapy-node"><h4>Taladharana</h4><p class="therapy-no-children">No subdivisions</p></article>
-            <article class="therapy-node"><h4>Dhumapana</h4><p class="therapy-no-children">No subdivisions</p></article>
-            <article class="therapy-node"><h4>Mukhalepa</h4><p class="therapy-no-children">No subdivisions</p></article>
-            <article class="therapy-node"><h4>Netra-prasadana</h4><p class="therapy-no-children">No subdivisions</p></article>
-          </div>
-        </section>
-
-        <section class="therapy-group" aria-labelledby="pradhanakarma-title">
-          <div class="therapy-group-heading">
-            <span class="therapy-group-kicker">02 · PRADHANA KARMA</span>
-            <h3 id="pradhanakarma-title">Pradhanakarma <span>(Panchakarma)</span></h3>
-            <p>Five parts</p>
-          </div>
-          <div class="therapy-card-grid therapy-card-grid-five">
-            <article class="therapy-node"><h4>Vamana Karma</h4><p class="therapy-no-children">No subdivisions</p></article>
-            <article class="therapy-node"><h4>Virechana Karma</h4><p class="therapy-no-children">No subdivisions</p></article>
-            <article class="therapy-node">
-              <h4>Basti Karma</h4>
-              <ul><li>Niruha Basti</li><li>Anuvasana Basti</li><li>Uttara Basti</li></ul>
-            </article>
-            <article class="therapy-node"><h4>Nasya Karma</h4><p class="therapy-no-children">No subdivisions</p></article>
-            <article class="therapy-node">
-              <h4>Raktamokshana</h4>
-              <ul>
-                <li>Siravyadha</li>
-                <li>Jalaukavacharana</li>
-                <li>Pracchhana</li>
-                <li>Shringavacharana</li>
-                <li>Alabu-avacharana</li>
-                <li>Ghatiyantra-avacharana</li>
-              </ul>
-            </article>
-          </div>
-        </section>
+        <div id="therapyList" class="therapy-list">
+          <p class="muted">Loading therapies…</p>
+        </div>
+        <div class="therapy-save-footer">
+          <span class="muted" id="therapySaveStatus">Prices are saved for this clinic.</span>
+          <button class="btn primary" id="saveTherapyPricesBottom" type="button">Save prices</button>
+        </div>
       </section>
     </main>
   </div>
