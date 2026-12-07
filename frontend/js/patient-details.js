@@ -195,7 +195,7 @@ function renderParikshaChart(savedDetails) {
               const selectedValue = savedDetails[section]?.[row.parameter] || "";
               return `<tr>
                 <th scope="row">${escapeHTML(row.parameter)}</th>
-                <td><select required data-pariksha-section="${escapeHTML(section)}" data-pariksha-parameter="${escapeHTML(row.parameter)}" aria-label="${escapeHTML(`${sectionTitles[section] || section}: ${row.parameter}`)}">
+                <td><select data-pariksha-section="${escapeHTML(section)}" data-pariksha-parameter="${escapeHTML(row.parameter)}" aria-label="${escapeHTML(`${sectionTitles[section] || section}: ${row.parameter}`)}">
                   <option value="">Select a value</option>
                   ${row.values.map(value => `<option value="${escapeHTML(value)}"${value === selectedValue ? " selected" : ""}>${escapeHTML(value)}</option>`).join("")}
                 </select></td>
@@ -210,7 +210,6 @@ function renderParikshaChart(savedDetails) {
 
 async function savePariksha(event) {
   event.preventDefault();
-  if (!parikshaForm.reportValidity()) return;
   const submitButton = document.getElementById("savePariksha");
   submitButton.disabled = true;
   document.getElementById("parikshaAlert").classList.add("hidden");
