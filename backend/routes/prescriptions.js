@@ -62,7 +62,7 @@ function normalizePrescriptionMedicines(medicines) {
 
 function normalizeSymptomAssessments(symptomAssessments, diagnosis, symptomDescription) {
   const assessments = symptomAssessments == null
-    ? (diagnosis || symptomDescription ? [{ symptom: diagnosis || "", description: symptomDescription || "" }] : [])
+    ? []
     : symptomAssessments;
   if (!Array.isArray(assessments)) return { error: "Invalid clinical assessment details." };
   const normalized = [];
@@ -238,6 +238,10 @@ router.post("/", async (req, res) => {
   try {
     const { patientId, diagnosis, symptomDescription, symptomAssessments, complaints, medicines, prescribedTests, advice, visitDate } = req.body;
     if (!patientId) return res.status(400).json({ message: "Select a patient." });
+    if (diagnosis != null && typeof diagnosis !== "string") {
+      return res.status(400).json({ message: "Invalid diagnosis details." });
+    }
+    const normalizedDiagnosis = (diagnosis || "").trim();
     const normalizedAssessments = normalizeSymptomAssessments(symptomAssessments, diagnosis, symptomDescription);
     if (normalizedAssessments.error) return res.status(400).json({ message: normalizedAssessments.error });
     const normalizedTests = normalizePrescribedTests(prescribedTests == null ? [] : prescribedTests);
@@ -249,7 +253,7 @@ router.post("/", async (req, res) => {
     const prescription = await Prescription.create({
       clinicId: req.doctor.clinicId,
       patient: patient._id,
-      diagnosis: normalizedAssessments.assessments[0]?.symptom || "",
+      diagnosis: normalizedDiagnosis || normalizedAssessments.assessments[0]?.symptom || "",
       symptomDescription: normalizedAssessments.assessments[0]?.description || "",
       symptomAssessments: normalizedAssessments.assessments,
       complaints: complaints || "",
@@ -270,6 +274,10 @@ router.put("/:id", async (req, res) => {
   try {
     const { patientId, diagnosis, symptomDescription, symptomAssessments, complaints, medicines, prescribedTests, advice } = req.body || {};
     if (!patientId) return res.status(400).json({ message: "Select a patient." });
+    if (diagnosis != null && typeof diagnosis !== "string") {
+      return res.status(400).json({ message: "Invalid diagnosis details." });
+    }
+    const normalizedDiagnosis = (diagnosis || "").trim();
     if ([complaints, advice].some(value => value != null && typeof value !== "string")) {
       return res.status(400).json({ message: "Invalid prescription details." });
     }
@@ -296,7 +304,7 @@ router.put("/:id", async (req, res) => {
 
     const updateFields = {
       patient: patient._id,
-      diagnosis: normalizedAssessments.assessments[0]?.symptom || "",
+      diagnosis: normalizedDiagnosis || normalizedAssessments.assessments[0]?.symptom || "",
       symptomDescription: normalizedAssessments.assessments[0]?.description || "",
       symptomAssessments: normalizedAssessments.assessments,
       complaints: complaints || "",

@@ -11,23 +11,27 @@ router.use(auth);
 function validateParikshaDetails(details) {
   const sections = Object.keys(parikshaCatalog);
   if (!details || typeof details !== "object" || Array.isArray(details) ||
-      Object.keys(details).length !== sections.length ||
-      sections.some(section => !Object.prototype.hasOwnProperty.call(details, section))) {
+      Object.keys(details).some(section => !sections.includes(section))) {
     return null;
   }
 
   const validatedDetails = {};
   for (const section of sections) {
-    const sectionDetails = details[section];
+    const sectionDetails = Object.prototype.hasOwnProperty.call(details, section)
+      ? details[section]
+      : {};
     const rows = parikshaCatalog[section].rows;
-    if (!sectionDetails || typeof sectionDetails !== "object" || Array.isArray(sectionDetails) ||
-        Object.keys(sectionDetails).length !== rows.length) {
+    if (!sectionDetails || typeof sectionDetails !== "object" || Array.isArray(sectionDetails)) {
+      return null;
+    }
+    const parameters = new Set(rows.map(row => row.parameter));
+    if (Object.keys(sectionDetails).some(parameter => !parameters.has(parameter))) {
       return null;
     }
 
     validatedDetails[section] = {};
     for (const row of rows) {
-      const value = sectionDetails[row.parameter];
+      const value = sectionDetails[row.parameter] ?? "";
       if (typeof value !== "string" || (value !== "" && !row.values.includes(value))) return null;
       validatedDetails[section][row.parameter] = value;
     }

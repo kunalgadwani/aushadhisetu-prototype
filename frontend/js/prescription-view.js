@@ -59,7 +59,7 @@ function renderPrescription(prescription, doctor) {
   const prescribedTests = Array.isArray(prescription.prescribedTests) ? prescription.prescribedTests : [];
   const symptomAssessments = Array.isArray(prescription.symptomAssessments) && prescription.symptomAssessments.length
     ? prescription.symptomAssessments
-    : (prescription.diagnosis || prescription.symptomDescription)
+    : (!Array.isArray(prescription.symptomAssessments) && (prescription.diagnosis || prescription.symptomDescription))
       ? [{ symptom: prescription.diagnosis || "", description: prescription.symptomDescription || "" }]
       : [];
 
@@ -101,6 +101,10 @@ function renderPrescription(prescription, doctor) {
           ${assessment.description ? `<p><strong>Description</strong><span>${escapeHTML(assessment.description)}</span></p>` : ""}
         `).join("") : `<p><strong>Clinical assessment</strong><span>—</span></p>`}
       </div>
+    </section>
+    <section class="prescription-print-section prescription-diagnosis">
+      <h3>Diagnosis</h3>
+      <p>${escapeHTML(prescription.diagnosis || "—")}</p>
     </section>
     <section class="prescription-print-section">
       <h3 class="prescription-medicine-title"><span>Medicine plan</span><span>Rx</span></h3>

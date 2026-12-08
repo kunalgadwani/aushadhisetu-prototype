@@ -215,6 +215,7 @@ async function savePariksha(event) {
   document.getElementById("parikshaAlert").classList.add("hidden");
   const pariksha = {};
   parikshaSections.querySelectorAll("[data-pariksha-section]").forEach(select => {
+    if (!select.value) return;
     const section = select.dataset.parikshaSection;
     if (!pariksha[section]) pariksha[section] = {};
     pariksha[section][select.dataset.parikshaParameter] = select.value;
@@ -225,7 +226,7 @@ async function savePariksha(event) {
       body: JSON.stringify(pariksha)
     });
     parikshaDialog.close();
-    showAlert("alert", "Rugna Pariksha saved successfully.", "success");
+    showAlert("alert", "Rugna Pariksha progress saved. Reopen it to complete or edit it.", "success");
   } catch (error) {
     showAlert("parikshaAlert", error.message);
   } finally {

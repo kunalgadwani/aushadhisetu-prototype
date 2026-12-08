@@ -66,6 +66,38 @@
         "category": "english"
     },
     {
+        "unit_name": "qtn",
+        "category": "english"
+    },
+    {
+        "unit_name": "Local Application",
+        "category": "english"
+    },
+    {
+        "unit_name": "Tsf",
+        "category": "english"
+    },
+    {
+        "unit_name": "Vati",
+        "category": "english"
+    },
+    {
+        "unit_name": "kg",
+        "category": "english"
+    },
+    {
+        "unit_name": "ml",
+        "category": "english"
+    },
+    {
+        "unit_name": "lt",
+        "category": "english"
+    },
+    {
+        "unit_name": "Bottle",
+        "category": "english"
+    },
+    {
         "unit_name" : "cup",
         "category": "english",
         "sub_category": "with"

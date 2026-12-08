@@ -1236,9 +1236,10 @@ function populatePrescriptionForm(prescription) {
   editingPrescriptionId = prescription._id;
   form.elements.patientId.value = prescription.patient?._id || prescription.patient || "";
   form.elements.complaints.value = prescription.complaints || "";
+  form.elements.diagnosis.value = prescription.diagnosis || "";
   const assessments = Array.isArray(prescription.symptomAssessments) && prescription.symptomAssessments.length
     ? prescription.symptomAssessments
-    : (prescription.diagnosis || prescription.symptomDescription)
+    : (!Array.isArray(prescription.symptomAssessments) && (prescription.diagnosis || prescription.symptomDescription))
       ? [{ symptom: prescription.diagnosis || "", description: prescription.symptomDescription || "" }]
       : [];
   symptomAssessmentRows.replaceChildren();

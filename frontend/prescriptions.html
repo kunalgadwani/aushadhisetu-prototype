@@ -65,7 +65,18 @@
         <section class="prescription-form-section medicine-section">
           <div class="medicine-head">
             <div class="prescription-section-heading">
-              <span class="prescription-step">02</span> 
+              <span class="prescription-step">02</span>
+              <div><h4>Diagnosis</h4><p>Record the diagnosis or clinical conclusion for this visit.</p></div>
+            </div>
+          </div>
+          <label>Diagnosis
+            <textarea name="diagnosis" rows="3" maxlength="2000" placeholder="Enter the diagnosis"></textarea>
+          </label>
+        </section>
+        <section class="prescription-form-section medicine-section">
+          <div class="medicine-head">
+            <div class="prescription-section-heading">
+              <span class="prescription-step">03</span>
               <!--The medicine section-->
               <div><h4>Medicine plan</h4><p>Choose whether to add an individual medicine or a multi-ingredient composition.</p></div>
             </div>
@@ -81,7 +92,7 @@
         <section class="prescription-form-section prescribed-tests-section">
           <div class="medicine-head">
             <div class="prescription-section-heading">
-              <span class="prescription-step">03</span>
+              <span class="prescription-step">04</span>
               <div><h4>Tests prescribed</h4><p>Add any tests recommended for this visit.</p></div>
             </div>
             <button class="btn secondary small-btn" type="button" id="addPrescribedTest" disabled>＋ Add test</button>
@@ -90,7 +101,7 @@
         </section>
         <section class="prescription-form-section">
           <div class="prescription-section-heading">
-            <span class="prescription-step">04</span>
+            <span class="prescription-step">05</span>
             <div><h4>Advice and follow-up</h4><p>Include any additional guidance for the patient.</p></div>
           </div>
           <label>Advice / follow-up<textarea name="advice" rows="3" placeholder="Diet, lifestyle, or follow-up advice"></textarea></label>
