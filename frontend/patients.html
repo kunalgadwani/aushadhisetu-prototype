@@ -6,6 +6,7 @@
   <label>Patient name *<input name="name" required maxlength="100" placeholder="Full name"></label>
   <label>Patient ID<input name="patientNumber" maxlength="50" placeholder="Leave blank to auto-generate"><small class="muted" id="patientIdHint">Leave blank to assign an ID automatically.</small></label>
   <label>Date of birth<input name="dateOfBirth" type="text" inputmode="numeric" maxlength="10" pattern="(?:0[1-9]|[12][0-9]|3[01])/(?:0[1-9]|1[0-2])/[0-9]{4}" placeholder="DD/MM/YYYY" title="Enter the date as DD/MM/YYYY"></label>
+  <label class="receptionist-age-field" hidden>Age<input name="age" type="number" min="0" max="120" step="1" placeholder="Age in years"></label>
   <label>Gender<select name="gender"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Other</option></select></label>
   <div class="span-2 hidden" id="menstrualHistoryField">
     <label>Menstrual/obstetrical history<textarea name="menstrualObstetricalHistory" rows="2" maxlength="2000" placeholder="Optional history"></textarea></label>
