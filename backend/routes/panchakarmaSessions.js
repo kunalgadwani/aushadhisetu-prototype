@@ -8,6 +8,17 @@ const { saveWithNextBillNumber } = require("../utils/billNumbers");
 const router = express.Router();
 router.use(auth);
 
+function receptionistSessionPatient(patient) {
+  if (!patient || typeof patient !== "object") return patient;
+  const age = patient.dateOfBirth ? (() => { const birth = new Date(patient.dateOfBirth); const now = new Date(); let years = now.getFullYear() - birth.getUTCFullYear(); if (now.getMonth() < birth.getUTCMonth() || (now.getMonth() === birth.getUTCMonth() && now.getDate() < birth.getUTCDate())) years--; return years; })() : patient.age ?? null;
+  return { _id: patient._id, name: patient.name, patientNumber: patient.patientNumber, age, gender: patient.gender || "", mobile: patient.mobile || "" };
+}
+
+function receptionistSessionResponse(session) {
+  if (session?.patient) session.patient = receptionistSessionPatient(session.patient);
+  return session;
+}
+
 function parseDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const date = new Date(`${value}T00:00:00.000Z`);
@@ -66,7 +77,7 @@ router.get("/", async (req, res) => {
     const sessions = await PanchakarmaSession.find({ clinicId: req.doctor.clinicId })
       .populate("patient", "name patientNumber dateOfBirth age gender mobile address")
       .sort({ createdAt: -1 }).lean();
-    res.json(sessions.filter(item => item.patient));
+    res.json(sessions.filter(item => item.patient).map(item => req.userRole === "receptionist" ? receptionistSessionResponse(item) : item));
   } catch (error) {
     console.error("Panchakarma session list error:", error);
     res.status(500).json({ message: "Could not load Panchakarma sessions." });
@@ -118,6 +129,7 @@ router.post("/", async (req, res) => {
       billRecord: billRecord._id
     });
     await session.populate("patient", "name patientNumber dateOfBirth age gender mobile address");
+    if (req.userRole === "receptionist") receptionistSessionResponse(session);
     res.status(201).json({ session, bill: await billRecord.populate("patient", "name patientNumber") });
   } catch (error) {
     if (createdBillId) await Prescription.deleteOne({ _id: createdBillId, clinicId: req.doctor.clinicId }).catch(() => {});
