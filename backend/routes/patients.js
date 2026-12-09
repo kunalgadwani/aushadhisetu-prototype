@@ -123,12 +123,24 @@ router.post("/", async (req, res) => {
       if (Object.keys(body).some(key => !allowed.includes(key))) {
         return res.status(403).json({ message: "Receptionists may only submit name, age, date of birth, gender and mobile number." });
       }
+      if (typeof body.name !== "string" || !body.name.trim() || body.name.trim().length > 100) {
+        return res.status(400).json({ message: "Enter a patient name (up to 100 characters)." });
+      }
+      if (body.dateOfBirth != null && typeof body.dateOfBirth !== "string") {
+        return res.status(400).json({ message: "Enter the birthdate as DD/MM/YYYY." });
+      }
+      if (body.gender != null && !["", "Male", "Female", "Other"].includes(body.gender)) {
+        return res.status(400).json({ message: "Select a valid gender." });
+      }
+      if (body.mobile != null && (typeof body.mobile !== "string" || body.mobile.trim().length > 30)) {
+        return res.status(400).json({ message: "Enter a valid mobile number (up to 30 characters)." });
+      }
       req.body = {
-        name: body.name,
+        name: body.name.trim(),
         dateOfBirth: body.dateOfBirth || "",
         age: body.age,
         gender: body.gender || "",
-        mobile: body.mobile || "",
+        mobile: (body.mobile || "").trim(),
         address: "",
         pastHistoryDisease: "",
         pastHistory: "",
