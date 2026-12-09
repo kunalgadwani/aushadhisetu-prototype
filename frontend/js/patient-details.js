@@ -150,9 +150,11 @@ async function initPatientDetails() {
       // Receptionists can view billing history, but not clinical visits or sessions.
       document.querySelectorAll('[data-patient-record-tab="visits"], [data-patient-record-tab="sessions"]').forEach(tab => {
         tab.hidden = true;
+        tab.classList.add("hidden");
       });
       document.querySelectorAll('[data-patient-record-panel="visits"], [data-patient-record-panel="sessions"]').forEach(panel => {
         panel.hidden = true;
+        panel.classList.add("hidden");
       });
       const billsTab = document.querySelector('[data-patient-record-tab="bills"]');
       billsTab?.classList.add("active");
