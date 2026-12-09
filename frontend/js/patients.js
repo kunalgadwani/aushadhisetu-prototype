@@ -67,12 +67,37 @@ async function loadPatients() {
 function renderPatients() {
   const query = document.getElementById("searchPatients").value.trim().toLowerCase();
   const rows = allPatients.filter(p => [p.name, p.patientNumber, p.mobile].join(" ").toLowerCase().includes(query));
-  patientRows.innerHTML = rows.length ? rows.map(p => `
-    <tr><td><strong>${escapeHTML(p.name)}</strong></td><td>${escapeHTML(p.patientNumber)}</td><td>${escapeHTML(formatPatientAge(p.age))} / ${escapeHTML(p.gender || "—")}</td><td>${escapeHTML(p.mobile || "—")}</td><td>${formatDate(p.createdAt)}</td><td><div class="patient-actions"><a class="receptionist-action view" href="/patient-details.html?id=${encodeURIComponent(p._id)}" aria-label="View ${escapeHTML(p.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg><span>View</span></a><button type="button" class="receptionist-action edit" data-edit-patient="${escapeHTML(p._id)}" aria-label="Edit ${escapeHTML(p.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>Edit</span></button><button type="button" class="receptionist-action delete" data-delete-patient="${escapeHTML(p._id)}" aria-label="Delete ${escapeHTML(p.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg><span>Delete</span></button></div></td></tr>
-  `).join("") : '<tr><td colspan="6" class="empty">No matching patients found.</td></tr>';
+  const isReceptionist = localStorage.getItem("as_role") === "receptionist";
+  const header = patientRows.closest("table")?.querySelector("thead th:last-child");
+  if (header) header.textContent = isReceptionist ? "Waiting" : "Actions";
+  patientRows.innerHTML = rows.length ? rows.map(p => {
+    const actions = isReceptionist
+      ? '<button type="button" class="receptionist-action ' + (p.isWaiting ? "delete" : "edit") + '" data-toggle-waiting="' + escapeHTML(p._id) + '" data-waiting="' + String(Boolean(p.isWaiting)) + '"><span>' + (p.isWaiting ? "Remove from waiting" : "Patient waiting") + '</span></button>'
+      : '<div class="patient-actions"><a class="receptionist-action view" href="/patient-details.html?id=' + encodeURIComponent(p._id) + '"><span>View</span></a><button type="button" class="receptionist-action edit" data-edit-patient="' + escapeHTML(p._id) + '"><span>Edit</span></button><button type="button" class="receptionist-action delete" data-delete-patient="' + escapeHTML(p._id) + '"><span>Delete</span></button></div>';
+    return '<tr><td><strong>' + escapeHTML(p.name) + '</strong></td><td>' + escapeHTML(p.patientNumber) + '</td><td>' + escapeHTML(formatPatientAge(p.age)) + ' / ' + escapeHTML(p.gender || "—") + '</td><td>' + escapeHTML(p.mobile || "—") + '</td><td>' + formatDate(p.createdAt) + '</td><td>' + actions + '</td></tr>';
+  }).join("") : '<tr><td colspan="6" class="empty">No matching patients found.</td></tr>';
 }
-
 async function handlePatientAction(event) {
+  const waitingButton = event.target.closest("[data-toggle-waiting]");
+  if (waitingButton) {
+    const nextWaiting = waitingButton.dataset.waiting !== "true";
+    waitingButton.disabled = true;
+    try {
+      await api("/patients/" + encodeURIComponent(waitingButton.dataset.toggleWaiting) + "/waiting", {
+        method: "PATCH",
+        body: JSON.stringify({ isWaiting: nextWaiting })
+      });
+      const patient = allPatients.find(item => item._id === waitingButton.dataset.toggleWaiting);
+      if (patient) patient.isWaiting = nextWaiting;
+      renderPatients();
+      showAlert("alert", nextWaiting ? "Patient added to the doctor's waiting list." : "Patient removed from the waiting list.", "success");
+    } catch (error) {
+      showAlert("alert", error.message);
+      waitingButton.disabled = false;
+    }
+    return;
+  }
+  if (localStorage.getItem("as_role") === "receptionist") return;
   const editButton = event.target.closest("[data-edit-patient]");
   if (editButton) {
     const patient = allPatients.find(item => item._id === editButton.dataset.editPatient);
