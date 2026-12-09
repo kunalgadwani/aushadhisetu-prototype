@@ -227,13 +227,11 @@ router.put("/:id", async (req, res) => {
       gender,
       mobile,
       address,
-      pastHistoryDisease,
-      pastHistory,
-      familyHistoryDisease,
-      familyHistory,
-      menstrualObstetricalHistory: gender === "Female" ? menstrualObstetricalHistory : "",
-      notes
+      menstrualObstetricalHistory: gender === "Female" ? menstrualObstetricalHistory : ""
     };
+    for (const field of ["pastHistoryDisease", "pastHistory", "familyHistoryDisease", "familyHistory", "notes"]) {
+      if (Object.prototype.hasOwnProperty.call(body, field)) changes[field] = body[field];
+    }
     if (patientNumberProvided) changes.patientNumber = normalizedPatientNumber;
     const update = { $set: changes };
     if (birthDateProvided) {
@@ -305,13 +303,16 @@ router.get("/:id", async (req, res) => {
 });
 
 function validatePastHistoryDetails(details) {
-  const allowedFields = ["pastHistory", "familyHistory", "height", "weight", "bloodPressure", "spo2", "bloodGroup"];
+  const limits = {
+    pastHistoryDisease: 200, pastHistory: 2000,
+    familyHistoryDisease: 200, familyHistory: 2000,
+    notes: 2000, height: 50, weight: 50, bloodPressure: 50, spo2: 50, bloodGroup: 20
+  };
   if (!details || typeof details !== "object" || Array.isArray(details) ||
-      Object.keys(details).some(field => !allowedFields.includes(field))) return null;
+      Object.keys(details).some(field => !Object.prototype.hasOwnProperty.call(limits, field))) return null;
   const validated = {};
-  for (const field of allowedFields) {
+  for (const [field, maxLength] of Object.entries(limits)) {
     const value = details[field] ?? "";
-    const maxLength = field === "pastHistory" || field === "familyHistory" ? 2000 : 50;
     if (typeof value !== "string" || value.length > maxLength) return null;
     validated[field] = value.trim();
   }
@@ -325,14 +326,18 @@ router.get("/:id/past-history", async (req, res) => {
       clinicId: req.doctor.clinicId
     }).select("pastHistoryDetails pastHistoryDisease pastHistory familyHistoryDisease familyHistory").lean();
     if (!patient) return res.status(404).json({ message: "Patient not found." });
-    res.json(patient.pastHistoryDetails || {
-      pastHistory: [patient.pastHistoryDisease, patient.pastHistory].filter(Boolean).join(": "),
-      familyHistory: [patient.familyHistoryDisease, patient.familyHistory].filter(Boolean).join(": "),
-      height: "",
-      weight: "",
-      bloodPressure: "",
-      spo2: "",
-      bloodGroup: ""
+    const saved = patient.pastHistoryDetails || {};
+    res.json({
+      pastHistoryDisease: saved.pastHistoryDisease ?? patient.pastHistoryDisease ?? "",
+      pastHistory: saved.pastHistory ?? patient.pastHistory ?? "",
+      familyHistoryDisease: saved.familyHistoryDisease ?? patient.familyHistoryDisease ?? "",
+      familyHistory: saved.familyHistory ?? patient.familyHistory ?? "",
+      notes: saved.notes ?? patient.notes ?? "",
+      height: saved.height ?? "",
+      weight: saved.weight ?? "",
+      bloodPressure: saved.bloodPressure ?? "",
+      spo2: saved.spo2 ?? "",
+      bloodGroup: saved.bloodGroup ?? ""
     });
   } catch (error) {
     if (error.name === "CastError") return res.status(400).json({ message: "Invalid patient ID." });
