@@ -54,6 +54,14 @@ billForm.addEventListener("submit", saveBill);
 if (requireLogin()) initializeBills();
 
 async function initializeBills() {
+  const receptionist = localStorage.getItem("as_role") === "receptionist";
+  if (receptionist) {
+    document.getElementById("billLinkOptions").hidden = true;
+    document.getElementById("billPrescriptionFields").hidden = true;
+    billForm.elements.diagnosisFee.value = "0";
+    billForm.elements.diagnosisFee.disabled = true;
+    document.getElementById("billFormDescription").textContent = "Create a standalone medicine bill without a consultation or prescription.";
+  }
   try {
     const [patients, bills] = await Promise.all([api("/patients"), api("/bills")]);
     const patientSelect = document.getElementById("billPatientSelect");
@@ -221,10 +229,11 @@ async function saveBill(event) {
   };
   if (!editingBillId) {
     payload.patientId = billForm.elements.patientId.value;
-    payload.includeInVisit = includeInVisitInput.checked;
-    payload.addPrescription = includeInVisitInput.checked && addPrescriptionInput.checked;
-    payload.complaints = billForm.elements.complaints.value.trim();
-    payload.advice = billForm.elements.advice.value.trim();
+    const receptionist = localStorage.getItem("as_role") === "receptionist";
+    payload.includeInVisit = receptionist ? false : includeInVisitInput.checked;
+    payload.addPrescription = receptionist ? false : includeInVisitInput.checked && addPrescriptionInput.checked;
+    payload.complaints = receptionist ? "" : billForm.elements.complaints.value.trim();
+    payload.advice = receptionist ? "" : billForm.elements.advice.value.trim();
     if (payload.addPrescription) {
       const prescriptionItems = readPrescriptionItems();
       if (prescriptionItems.error) {
@@ -276,9 +285,9 @@ function renderBills() {
         </div>
         <strong class="bill-list-total">${formatBillCurrency(total)}</strong>
         <div class="prescription-actions bill-list-actions">
-          <a class="prescription-action" href="${withReturnTo(`/prescription-bill.html?id=${encodeURIComponent(record._id)}`, "/bills.html")}">View</a>
+          ${localStorage.getItem("as_role") === "receptionist" ? "" : `<a class="prescription-action" href="${withReturnTo(`/prescription-bill.html?id=${encodeURIComponent(record._id)}`, "/bills.html")}">View</a>
           <button type="button" class="prescription-action" data-edit-bill="${escapeHTML(record._id)}">Edit</button>
-          <button type="button" class="prescription-action danger" data-delete-bill="${escapeHTML(record._id)}" data-standalone="${standalone}">Delete</button>
+          <button type="button" class="prescription-action danger" data-delete-bill="${escapeHTML(record._id)}" data-standalone="${standalone}">Delete</button>`}
         </div>
       </article>
     `;
