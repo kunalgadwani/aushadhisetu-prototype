@@ -50,13 +50,14 @@ async function initializePage() {
   } catch(error) { showAlert("therapyAlert",error.message); }
 }
 function openForm() {
-  form.reset(); patientSelect.value=""; chosenDates=[]; rowsHost.replaceChildren(); datePicker.replaceChildren(); scheduleSection.hidden=true;
+  form.reset(); patientSelect.value=""; startDate.disabled=true; endDate.disabled=true; manualDates.disabled=true; chosenDates=[]; rowsHost.replaceChildren(); datePicker.replaceChildren(); scheduleSection.hidden=true;
   document.getElementById("selectedSessionPatient").textContent="Select a patient to continue.";
   document.getElementById("bookedSessionsPanel").classList.add("hidden"); panel.classList.remove("hidden");
   panel.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function showPatient() {
   const p=pPatients.find(item=>item._id===patientSelect.value), host=document.getElementById("selectedSessionPatient");
+  startDate.disabled=!p; endDate.disabled=!p; manualDates.disabled=!p;
   host.textContent=p ? `${p.name} · ${p.patientNumber}${p.mobile ? " · "+p.mobile : ""}` : "Select a patient to continue.";
 }
 function localDate(value) { if(!value)return null; const [y,m,d]=value.split("-").map(Number); return new Date(y,m-1,d); }
