@@ -102,7 +102,13 @@ router.get("/", async (req, res) => {
       select: "name patientNumber",
       match: { clinicId: req.doctor.clinicId }
     }).sort({ "bill.issuedAt": -1, visitDate: -1 }).lean();
-    res.json(records.filter(record => record.patient));
+    const visibleRecords = records.filter(record => record.patient);
+    if (req.userRole === "receptionist") {
+      visibleRecords.forEach(record => {
+        record.patient = { _id: record.patient._id, name: record.patient.name };
+      });
+    }
+    res.json(visibleRecords);
   } catch (error) {
     console.error("Bill list error:", error);
     res.status(500).json({ message: "Could not load bills." });
