@@ -8,6 +8,7 @@ const testCatalogue = require("../../data/tests.json");
 
 const router = express.Router();
 router.use(auth);
+router.use((req, res, next) => req.userRole === "doctor" ? next() : res.status(403).json({ message: "Prescriptions are managed by the doctor." }));
 const medicineUnits = new Set(unitCatalogue
   .filter(unit => ["hindi", "english", "marathi"].includes(unit.category) && unit.sub_category !== "with")
   .map(unit => unit.unit_name));
