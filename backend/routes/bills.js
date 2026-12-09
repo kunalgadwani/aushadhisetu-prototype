@@ -129,6 +129,9 @@ router.post("/", async (req, res) => {
   try {
     const body = req.body || {};
     const { patientId, includeInVisit, addPrescription } = body;
+    if (req.userRole === "receptionist" && (includeInVisit !== false || addPrescription !== false)) {
+      return res.status(403).json({ message: "Receptionists can create standalone bills only." });
+    }
     if (typeof patientId !== "string" || !patientId) {
       return res.status(400).json({ message: "Select a patient." });
     }
@@ -187,6 +190,7 @@ router.post("/", async (req, res) => {
 });
 
 router.put("/:id", async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can edit bills." });
   try {
     const normalizedBill = normalizeBillDetails(req.body);
     if (normalizedBill.error) return res.status(400).json({ message: normalizedBill.error });
@@ -220,6 +224,7 @@ router.put("/:id", async (req, res) => {
 });
 
 router.delete("/:id", async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can delete bills." });
   try {
     const visit = await Prescription.findOneAndUpdate({
       _id: req.params.id,
