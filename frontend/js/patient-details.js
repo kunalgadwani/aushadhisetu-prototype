@@ -248,6 +248,7 @@ async function savePariksha(event) {
 }
 
 function renderPatient(patient) {
+  const isReceptionist = localStorage.getItem("as_role") === "receptionist";
   const fields = [
     ["Patient ID", patient.patientNumber || "—"],
     ["Date of birth", formatDateOfBirth(patient.dateOfBirth) || "—"],
@@ -256,10 +257,12 @@ function renderPatient(patient) {
     ...(patient.gender === "Female" ? [["Menstrual/obstetrical history", patient.menstrualObstetricalHistory || "—"]] : []),
     ["Mobile", patient.mobile || "—"],
     ["Address", patient.address || "—"],
-    ["Past history", formatPatientHistory(patient.pastHistoryDisease, patient.pastHistory)],
-    ["Family history", formatPatientHistory(patient.familyHistoryDisease, patient.familyHistory)],
+    ...(!isReceptionist ? [
+      ["Past history", formatPatientHistory(patient.pastHistoryDisease, patient.pastHistory)],
+      ["Family history", formatPatientHistory(patient.familyHistoryDisease, patient.familyHistory)]
+    ] : []),
     ["Registered", patient.createdAt ? formatDate(patient.createdAt) : "—"],
-    ["Relevant notes", patient.notes || "—"]
+    ...(!isReceptionist ? [["Relevant notes", patient.notes || "—"]] : [])
   ];
 
   document.getElementById("patientProfile").innerHTML = `
