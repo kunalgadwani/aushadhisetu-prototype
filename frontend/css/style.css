@@ -850,3 +850,11 @@ details[open]>summary>.therapy-chevron{transform:rotate(45deg)}
   .person-row>.patient-actions{width:100%;justify-content:flex-end;padding-top:4px}
   .receptionist-action{min-width:96px;padding:9px 12px}
 }
+
+
+/* Patient directory actions */
+.table-wrap .patient-actions{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+.receptionist-action.view{background:linear-gradient(135deg,#eef4fa,#e7f0f8);border-color:#d9e5f0;color:#426b91}
+.receptionist-action.view:hover{background:#dfeaf5;border-color:#bfd2e5}
+.table-wrap .receptionist-action{min-width:78px;padding:8px 11px}
+@media(max-width:760px){.table-wrap .patient-actions{gap:6px}.table-wrap .receptionist-action{min-width:72px;padding:8px 9px}}
