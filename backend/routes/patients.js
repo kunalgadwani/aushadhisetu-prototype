@@ -8,6 +8,24 @@ const parikshaCatalog = require("../../data/pariksha.json");
 
 const router = express.Router();
 router.use(auth);
+router.use((req, res, next) => {
+  if (req.userRole !== "receptionist") return next();
+  if (req.method !== "GET" || /\\/(pariksha|prescriptions|sessions)(\\/|$)/.test(req.path)) {
+    return res.status(403).json({ message: "Receptionists can only view basic patient details." });
+  }
+  next();
+});
+
+function receptionistPatientResponse(patient) {
+  const record = typeof patient.toObject === "function" ? patient.toObject() : patient;
+  return {
+    _id: record._id,
+    name: record.name,
+    age: record.dateOfBirth ? calculateAge(record.dateOfBirth) : record.age ?? null,
+    gender: record.gender || "",
+    mobile: record.mobile || ""
+  };
+}
 
 function validateParikshaDetails(details) {
   const sections = Object.keys(parikshaCatalog);
@@ -102,7 +120,7 @@ function patientResponse(patient) {
 router.get("/", async (req, res) => {
   try {
     const patients = await Patient.find({ clinicId: req.doctor.clinicId }).sort({ createdAt: -1 }).lean();
-    res.json(patients.map(patientResponse));
+    res.json(patients.map(req.userRole === "receptionist" ? receptionistPatientResponse : patientResponse));
   } catch (error) {
     res.status(500).json({ message: "Could not load patients." });
   }
@@ -259,7 +277,7 @@ router.put("/:id", async (req, res) => {
       if (!exists) return res.status(404).json({ message: "Patient not found." });
       return res.status(409).json({ message: "Patient details changed while being saved. Refresh and try again." });
     }
-    res.json(patientResponse(patient));
+    res.json(req.userRole === "receptionist" ? receptionistPatientResponse(patient) : patientResponse(patient));
   } catch (error) {
     if (error.code === 11000) return res.status(409).json({ message: "That patient ID is already in use in your clinic." });
     if (error.name === "CastError") return res.status(400).json({ message: "Invalid patient ID or details." });
