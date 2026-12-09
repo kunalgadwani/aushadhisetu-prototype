@@ -96,7 +96,7 @@ function renderBill(prescription, bill, doctor) {
               <td>
                 <strong>${escapeHTML(item.name || `Medicine ${index + 1}`)}${item.kind === "composition" ? " · Composition" : ""}</strong>
                 ${item.kind === "composition"
-                  ? `<small>${(item.ingredients || []).map(ingredient => `${escapeHTML(ingredient.name)} — ${escapeHTML(ingredient.quantity)} ${escapeHTML(ingredient.unit)}`).join("<br>")}</small>${item.duration ? `<small>Timing: ${escapeHTML(item.duration)}</small>` : ""}${item.instructions ? `<small>Instructions: ${escapeHTML(item.instructions)}</small>` : ""}`
+                  ? `<small>${(item.ingredients || []).map(ingredient => `${escapeHTML(ingredient.name)} — ${escapeHTML(ingredient.quantity)} ${escapeHTML(ingredient.unit)}`).join("<br>")}</small>`
                   : item.details ? `<small>${escapeHTML(item.details)}</small>` : ""}
               </td>
               <td class="bill-amount-cell">${formatCurrency(item.price)}</td>
