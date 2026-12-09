@@ -27,6 +27,7 @@ function normalizeSession(body) {
   }
   const seenDates = new Set();
   const sessionDays = [];
+  let therapyEntryCount = 0;
   for (const day of body.sessionDays) {
     const date = parseDate(day?.date);
     if (!date || date < startDate || date > endDate || seenDates.has(day.date)) {
@@ -36,6 +37,8 @@ function normalizeSession(body) {
     if (!Array.isArray(day.therapies) || !day.therapies.length || day.therapies.length > 30) {
       return { error: "Add at least one therapy for every selected date." };
     }
+    therapyEntryCount += day.therapies.length;
+    if (therapyEntryCount > 100) return { error: "A session can contain up to 100 therapy entries so its bill can be generated." };
     const therapies = [];
     for (const therapy of day.therapies) {
       if (typeof therapy?.therapyName !== "string" || !therapy.therapyName.trim() ||
