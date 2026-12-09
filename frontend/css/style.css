@@ -821,3 +821,12 @@ details[open]>summary>.therapy-chevron{transform:rotate(45deg)}
   .person-meta{width:100%;padding-left:42px}
   .person-actions{width:100%;justify-content:flex-end}
 }
+
+
+/* Receptionist-only workspace header and navigation */
+.receptionist-topbar{min-height:42px;margin-bottom:28px}
+.receptionist-date{font-size:14px;font-weight:700;color:var(--ink)}
+.receptionist-id{font-size:12px;font-weight:700;color:var(--green);padding:9px 13px;background:#eaf4ec;border:1px solid #dcebdd;border-radius:9px}
+.receptionist-mode .sidebar nav .nav-link[hidden]{display:none!important}
+.receptionist-mode .sidebar nav .nav-link{display:flex}
+.receptionist-mode .sidebar nav .nav-link[style*="display: none"]{display:none!important}
