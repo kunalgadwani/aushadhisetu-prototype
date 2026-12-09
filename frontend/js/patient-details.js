@@ -434,8 +434,7 @@ function renderPatient(patient) {
     ...(patient.gender === "Female" ? [["Menstrual/obstetrical history", patient.menstrualObstetricalHistory || "—"]] : []),
     ["Mobile", patient.mobile || "—"],
     ["Address", patient.address || "—"],
-    ["Registered", patient.createdAt ? formatDate(patient.createdAt) : "—"],
-    ...(!isReceptionist ? [["Relevant notes", patient.notes || "—"]] : [])
+    ["Registered", patient.createdAt ? formatDate(patient.createdAt) : "—"]
   ];
 
   document.getElementById("patientProfile").innerHTML = `
