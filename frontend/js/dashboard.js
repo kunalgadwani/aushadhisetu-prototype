@@ -215,7 +215,12 @@ async function loadDashboard() {
     `).join("") : '<p class="muted">No patients yet. Add your first patient to get started.</p>';
   } catch (error) { showAlert(document.querySelector(".welcome-panel"), error.message); }
   try {
-    renderDashboardAppointments(await api("/appointments"));
+    const [appointments, waitingPatients] = await Promise.all([
+      api("/appointments"),
+      api("/dashboard/waiting-patients")
+    ]);
+    renderWaitingPatients(waitingPatients);
+    renderDashboardAppointments(appointments);
   } catch (error) {
     showAlert("appointmentAlert", error.message);
   }
