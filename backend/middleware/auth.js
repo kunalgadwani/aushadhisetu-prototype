@@ -18,14 +18,14 @@ async function requireAuth(req, res, next) {
       receptionist = await Receptionist.findOne({
         _id: payload.receptionistId,
         doctor: payload.doctorId
-      }).select("_id name doctor clinicId");
+      }).select("_id name receptionistId doctor clinicId");
       if (!receptionist) return res.status(401).json({ message: "Account not found. Please log in again." });
     }
 
     const doctor = await Doctor.findById(payload.doctorId).select(
       "_id name email mobile qualification specialization clinicId clinicName clinicAddress clinicHours registrationNumber"
     );
-    if (!doctor) return res.status(401).json({ message: "Account not found. Please log in again." });
+    if (!doctor || (receptionist && receptionist.clinicId !== doctor.clinicId)) return res.status(401).json({ message: "Clinic access is no longer valid. Please log in again." });
 
     req.doctor = doctor;
     req.userRole = payload.role || "doctor";
