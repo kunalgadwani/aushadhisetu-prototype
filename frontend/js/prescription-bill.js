@@ -43,7 +43,7 @@ function renderBill(prescription, bill, doctor) {
   const patient = prescription.patient;
   const medicines = bill.medicineItems || [];
   const medicineTotal = medicines.reduce((sum, item) => sum + item.price, 0);
-  const total = bill.diagnosisFee + medicineTotal;
+  const total = bill.diagnosisFee + medicineTotal;\n  const isStandaloneBill = prescription.recordType === "bill";
   const clinicName = doctor.clinicName || "Clinic / hospital name";
   const logoText = clinicName.trim().slice(0, 2).toUpperCase() || "AS";
   const clinicContact = [
@@ -89,7 +89,7 @@ function renderBill(prescription, bill, doctor) {
       <table class="prescription-medicine-table bill-items-table">
         <thead><tr><th>#</th><th>Description</th><th class="bill-amount-cell">Amount</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td><strong>Diagnosis / consultation fee</strong>${bill.diagnosis ? `<small>${escapeHTML(bill.diagnosis)}</small>` : ""}</td><td class="bill-amount-cell">${formatCurrency(bill.diagnosisFee)}</td></tr>
+          ${!isStandaloneBill || bill.diagnosis ? `<tr><td>1</td><td><strong>${isStandaloneBill ? "Bill description" : "Diagnosis / consultation fee"}</strong>${bill.diagnosis ? `<small>${escapeHTML(bill.diagnosis)}</small>` : ""}</td><td class="bill-amount-cell">${formatCurrency(bill.diagnosisFee)}</td></tr>` : ""}
           ${medicines.map((item, index) => `
             <tr>
               <td>${index + 2}</td>
@@ -106,7 +106,7 @@ function renderBill(prescription, bill, doctor) {
       </table>
       <p class="bill-price-note">Prices reflect the items and charges entered by the clinic.</p>
       <div class="bill-total-box">
-        <p><span>Diagnosis / consultation fee</span><strong>${formatCurrency(bill.diagnosisFee)}</strong></p>
+        ${!isStandaloneBill ? `<p><span>Diagnosis / consultation fee</span><strong>${formatCurrency(bill.diagnosisFee)}</strong></p>` : ""}
         <p><span>Medicines and compositions</span><strong>${formatCurrency(medicineTotal)}</strong></p>
         <p class="bill-grand-total"><span>Total payable</span><strong>${formatCurrency(total)}</strong></p>
       </div>
