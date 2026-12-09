@@ -7,9 +7,6 @@
   <label>Patient ID<input name="patientNumber" maxlength="50" placeholder="Leave blank to auto-generate"><small class="muted" id="patientIdHint">Leave blank to assign an ID automatically.</small></label>
   <label>Date of birth<input name="dateOfBirth" type="text" inputmode="numeric" maxlength="10" pattern="(?:0[1-9]|[12][0-9]|3[01])/(?:0[1-9]|1[0-2])/[0-9]{4}" placeholder="DD/MM/YYYY" title="Enter the date as DD/MM/YYYY"></label>
   <label>Gender<select name="gender"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Other</option></select></label>
-  <div class="span-2 hidden" id="menstrualHistoryField">
-    <label>Menstrual/obstetrical history<textarea name="menstrualObstetricalHistory" rows="2" maxlength="2000" placeholder="Optional history"></textarea></label>
-  </div>
   <label>Mobile number<input name="mobile" placeholder="Mobile number"></label>
   <label class="span-2">Address<textarea name="address" rows="2" maxlength="500" placeholder="Patient address"></textarea></label>
   <button class="btn primary span-2" type="submit">Save patient</button>
