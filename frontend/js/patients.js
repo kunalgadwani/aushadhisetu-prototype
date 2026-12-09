@@ -60,7 +60,7 @@ function openEditPatient(patient) {
   patientForm.elements.patientNumber.value = patient.patientNumber || "";
   patientForm.elements.dateOfBirth.value = formatDateOfBirth(patient.dateOfBirth);
   patientForm.elements.gender.value = patient.gender || "";
-  updateMenstrualHistoryField();
+
   patientForm.elements.mobile.value = patient.mobile || "";
   patientForm.elements.address.value = patient.address || "";
   setPatientFormMode(true);
@@ -71,7 +71,7 @@ function openEditPatient(patient) {
 function closePatientForm() {
   editingPatientId = null;
   patientForm.reset();
-  updateMenstrualHistoryField();
+
   setPatientFormMode(false);
   addPanel.classList.add("hidden");
 }
@@ -124,7 +124,7 @@ patientForm.addEventListener("submit", async event => {
     const path = wasEditing ? `/patients/${encodeURIComponent(editingPatientId)}` : "/patients";
     await api(path, { method: wasEditing ? "PUT" : "POST", body: JSON.stringify(values) });
     form.reset();
-    updateMenstrualHistoryField();
+
     editingPatientId = null;
     setPatientFormMode(false);
     addPanel.classList.add("hidden");
