@@ -75,7 +75,7 @@ async function initializePage() {
   try {
     const [patients,sessions,catalogue] = await Promise.all([api("/patients"),api("/panchakarma-sessions"),fetch("/data/therapies.json")]);
     pPatients=patients; pSessions=sessions;
-    patients.forEach(patient => { const option=document.createElement("option"); option.value=patient._id; option.textContent=`${patient.name} · ${patient.patientNumber}`; patientSelect.appendChild(option); });
+    patients.forEach(patient => { const option=document.createElement("option"); option.value=patient._id; option.textContent=localStorage.getItem("as_role")==="receptionist"?patient.name:`${patient.name} · ${patient.patientNumber}`; patientSelect.appendChild(option); });
     if (catalogue.ok) { therapySections=await catalogue.json(); renderTherapyCatalogue(); renderTherapyPicker(); }
     therapySearch.addEventListener("input",renderTherapyCatalogue);
     renderSessions();
