@@ -167,6 +167,7 @@ router.post("/", async (req, res) => {
 });
 
 router.put("/:id", async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Receptionists cannot edit patient records." });
   try {
     const body = req.body || {};
     const {
@@ -268,6 +269,7 @@ router.put("/:id", async (req, res) => {
 });
 
 router.delete("/:id", async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Receptionists cannot delete patient records." });
   try {
     const patient = await Patient.findOne({ _id: req.params.id, clinicId: req.doctor.clinicId }).select("_id");
     if (!patient) return res.status(404).json({ message: "Patient not found." });
@@ -292,7 +294,25 @@ router.delete("/:id", async (req, res) => {
   }
 });
 
+router.patch("/:id/waiting", async (req, res) => {
+  if (req.userRole !== "receptionist") return res.status(403).json({ message: "Only receptionists can update waiting-room status." });
+  if (typeof req.body?.isWaiting !== "boolean") return res.status(400).json({ message: "Choose a valid waiting status." });
+  try {
+    const patient = await Patient.findOneAndUpdate(
+      { _id: req.params.id, clinicId: req.doctor.clinicId },
+      { $set: { isWaiting: req.body.isWaiting } },
+      { new: true }
+    ).select("_id name patientNumber isWaiting");
+    if (!patient) return res.status(404).json({ message: "Patient not found." });
+    res.json(patient);
+  } catch (error) {
+    if (error.name === "CastError") return res.status(400).json({ message: "Invalid patient ID." });
+    res.status(500).json({ message: "Could not update waiting status." });
+  }
+});
+
 router.get("/:id", async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Patient detail pages are available to the doctor only." });
   try {
     const patient = await Patient.findOne({ _id: req.params.id, clinicId: req.doctor.clinicId }).lean();
     if (!patient) return res.status(404).json({ message: "Patient not found." });
@@ -321,6 +341,7 @@ function validatePastHistoryDetails(details) {
 }
 
 router.get("/:id/past-history", async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can view clinical history." });
   try {
     const patient = await Patient.findOne({
       _id: req.params.id,
@@ -350,6 +371,7 @@ router.get("/:id/past-history", async (req, res) => {
 });
 
 router.put("/:id/past-history", async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can edit clinical history." });
   const details = validatePastHistoryDetails(req.body);
   if (!details) return res.status(400).json({ message: "Enter valid text for each past history and measurement field." });
   try {
@@ -375,6 +397,7 @@ router.put("/:id/past-history", async (req, res) => {
 });
 
 router.get("/:id/pariksha", async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can view examination records." });
   try {
     const patient = await Patient.findOne({
       _id: req.params.id,
@@ -390,6 +413,7 @@ router.get("/:id/pariksha", async (req, res) => {
 });
 
 router.put("/:id/pariksha", async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can edit examination records." });
   const pariksha = validateParikshaDetails(req.body);
   if (!pariksha) {
     return res.status(400).json({ message: "Select one valid value for every Pariksha parameter." });
