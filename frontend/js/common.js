@@ -106,12 +106,6 @@ document.querySelectorAll(".sidebar nav").forEach(nav => {
   receptionistsLink.hidden = isReceptionist;
   if (isReceptionist) {
     nav.querySelectorAll('a[href="/dashboard.html"], a[href="/prescriptions.html"]').forEach(link => link.hidden = true);
-    const medicinesLink = document.createElement("a");
-    medicinesLink.className = "nav-link";
-    medicinesLink.href = "/reference.html?dataset=medicines";
-    medicinesLink.innerHTML = '✚ <span>Medicines</span>';
-    panchakarmaLink.insertAdjacentElement("afterend", medicinesLink);
-    if (location.pathname === "/reference.html") medicinesLink.classList.add("active");
   }
 });
 function requireLogin() {
