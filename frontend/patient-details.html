@@ -27,6 +27,7 @@
       <header class="topbar patient-details-topbar">
         <div><p class="eyebrow">CLINIC RECORDS</p><h1>Patient details</h1></div>
         <div class="patient-detail-actions">
+          <button class="btn secondary" id="openPastHistory" type="button" disabled>Past history</button>
           <button class="btn secondary" id="openPariksha" type="button" disabled>Rugna Pariksha</button>
           <button class="btn secondary" id="bookNextAppointment" type="button" disabled>＋ Book next appointment</button>
           <a class="btn primary" id="newVisitLink" href="/prescriptions.html#new">＋ New visit</a>
@@ -57,6 +58,30 @@
       </section>
     </main>
   </div>
+  <dialog id="pastHistoryDialog" class="appointment-dialog past-history-dialog" aria-labelledby="pastHistoryTitle">
+    <form id="pastHistoryForm" class="appointment-dialog-form">
+      <header class="appointment-dialog-heading">
+        <div><p class="eyebrow">PATIENT RECORD</p><h2 id="pastHistoryTitle">Past history</h2><p class="muted">Record the patient's medical and family history and current physical measurements.</p></div>
+        <button class="icon-btn" type="button" data-close-past-history aria-label="Close past history form">✕</button>
+      </header>
+      <div id="pastHistoryAlert" class="alert hidden" role="alert"></div>
+      <div class="past-history-fields">
+        <label>Past history<textarea name="pastHistory" rows="3" maxlength="2000" placeholder="Previous illnesses, injuries, surgeries, or other medical history"></textarea></label>
+        <label>Family history<textarea name="familyHistory" rows="3" maxlength="2000" placeholder="Relevant family medical history"></textarea></label>
+        <div class="form-grid">
+          <label>Height<input name="height" type="text" maxlength="50" placeholder="e.g. 170 cm"></label>
+          <label>Weight<input name="weight" type="text" maxlength="50" placeholder="e.g. 65 kg"></label>
+          <label>Blood pressure<input name="bloodPressure" type="text" maxlength="50" placeholder="e.g. 120/80 mmHg"></label>
+          <label>SpO2 level<input name="spo2" type="text" maxlength="50" placeholder="e.g. 98%"></label>
+          <label>Blood group<input name="bloodGroup" type="text" maxlength="20" placeholder="e.g. B+"></label>
+        </div>
+      </div>
+      <footer class="appointment-dialog-actions">
+        <button class="btn secondary" type="button" data-close-past-history>Cancel</button>
+        <button class="btn primary" id="savePastHistory" type="submit">Save details</button>
+      </footer>
+    </form>
+  </dialog>
   <dialog id="parikshaDialog" class="appointment-dialog pariksha-dialog" aria-labelledby="parikshaTitle">
     <form id="parikshaForm" class="appointment-dialog-form">
       <header class="appointment-dialog-heading">
