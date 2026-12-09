@@ -299,6 +299,7 @@ async function savePariksha(event) {
 
 function renderPatient(patient) {
   const isReceptionist = localStorage.getItem("as_role") === "receptionist";
+  document.getElementById("openPastHistory").classList.toggle("hidden", isReceptionist);
   const fields = [
     ["Patient ID", patient.patientNumber || "—"],
     ["Date of birth", formatDateOfBirth(patient.dateOfBirth) || "—"],
@@ -306,8 +307,8 @@ function renderPatient(patient) {
     ["Gender", patient.gender || "—"],
     ...(patient.gender === "Female" ? [["Menstrual/obstetrical history", patient.menstrualObstetricalHistory || "—"]] : []),
     ["Mobile", patient.mobile || "—"],
-      ["Address", patient.address || "—"],
-      ["Registered", patient.createdAt ? formatDate(patient.createdAt) : "—"],
+    ["Address", patient.address || "—"],
+    ["Registered", patient.createdAt ? formatDate(patient.createdAt) : "—"],
     ...(!isReceptionist ? [["Relevant notes", patient.notes || "—"]] : [])
   ];
 
