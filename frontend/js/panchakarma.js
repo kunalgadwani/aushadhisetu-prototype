@@ -44,7 +44,7 @@ async function initializePage() {
     const [patients,sessions,catalogue] = await Promise.all([api("/patients"),api("/panchakarma-sessions"),fetch("/data/therapies.json")]);
     pPatients=patients; pSessions=sessions;
     patients.forEach(patient => { const option=document.createElement("option"); option.value=patient._id; option.textContent=`${patient.name} · ${patient.patientNumber}`; patientSelect.appendChild(option); });
-    if (catalogue.ok) { therapySections=await catalogue.json(); renderTherapyCatalogue(); }
+    if (catalogue.ok) { therapySections=await catalogue.json(); renderTherapyCatalogue(); document.getElementById("panchakarmaTherapyOptions").innerHTML=flattenTherapies(therapySections).map(name=>`<option value="${escapeHTML(name)}"></option>`).join(""); }
     therapySearch.addEventListener("input",renderTherapyCatalogue);
     renderSessions();
   } catch(error) { showAlert("therapyAlert",error.message); }
@@ -136,6 +136,7 @@ function renderSessions() {
   }).join(""):'<div class="patient-empty-bills"><strong>No sessions booked yet</strong><p class="muted">Choose New session to schedule therapies.</p></div>';
 }
 function currency(amount){return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",minimumFractionDigits:2}).format(amount);}
+function flattenTherapies(nodes){return (nodes||[]).flatMap(node=>[node.name,...flattenTherapies(node.children||[])]);}
 function countTherapies(node){return 1+(node.children||[]).reduce((sum,child)=>sum+countTherapies(child),0);}
 function nodeMatches(node,q){return !q||node.name.toLowerCase().includes(q)||(node.children||[]).some(child=>nodeMatches(child,q));}
 function renderTherapyNode(node,depth,q){
