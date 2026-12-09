@@ -3,7 +3,7 @@ const loginHeading = document.getElementById("loginHeading");
 const doctorIdentityLabel = document.getElementById("loginIdentityLabel");
 const receptionistIdentityLabel = document.getElementById("receptionistIdentityLabel");
 let loginRole = "doctor";
-if (token()) window.location.href = "/dashboard.html";
+if (token()) window.location.href = localStorage.getItem("as_role") === "receptionist" ? "/patients.html" : "/dashboard.html";
 
 document.querySelectorAll("[data-login-role]").forEach(button => {
   button.addEventListener("click", () => {
