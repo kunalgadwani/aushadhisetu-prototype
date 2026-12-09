@@ -2,6 +2,7 @@ const express = require("express");
 const Patient = require("../models/Patient");
 const Appointment = require("../models/Appointment");
 const Prescription = require("../models/Prescription");
+const PanchakarmaSession = require("../models/PanchakarmaSession");
 const auth = require("../middleware/auth");
 const parikshaCatalog = require("../../data/pariksha.json");
 
@@ -347,6 +348,29 @@ router.get("/:id/prescriptions", async (req, res) => {
     res.json(items);
   } catch (error) {
     res.status(400).json({ message: "Could not load prescriptions." });
+  }
+});
+
+router.get("/:id/sessions", async (req, res) => {
+  try {
+    const patient = await Patient.findOne({
+      _id: req.params.id,
+      clinicId: req.doctor.clinicId
+    }).select("_id");
+    if (!patient) return res.status(404).json({ message: "Patient not found." });
+
+    const sessions = await PanchakarmaSession.find({
+      patient: patient._id,
+      clinicId: req.doctor.clinicId
+    })
+      .select("startDate endDate sessionDays billRecord createdAt")
+      .sort({ startDate: -1, createdAt: -1 })
+      .lean();
+    res.json(sessions);
+  } catch (error) {
+    if (error.name === "CastError") return res.status(400).json({ message: "Invalid patient ID." });
+    console.error("Patient Panchakarma session history error:", error);
+    res.status(500).json({ message: "Could not load patient sessions." });
   }
 });
 

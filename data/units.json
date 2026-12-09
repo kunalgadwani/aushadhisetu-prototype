@@ -28,14 +28,36 @@
         "category": "hindi"
     },
     {
-        "unit_name" : "कप",
-        "category": "hindi",
-        "sub_category": "with"
+        "unit_name": "मात्रा",
+        "category": "hindi"
     },
     {
-        "unit_name" : "गिलास",
-        "category": "hindi",
-        "sub_category": "with"
+        "unit_name": "स्थानीय प्रयोग",
+        "category": "hindi"
+    },
+    {
+        "unit_name": "चाय का चम्मच",
+        "category": "hindi"
+    },
+    {
+        "unit_name": "वटी",
+        "category": "hindi"
+    },
+    {
+        "unit_name": "किलोग्राम",
+        "category": "hindi"
+    },
+    {
+        "unit_name": "मिलीलीटर",
+        "category": "hindi"
+    },
+    {
+        "unit_name": "लीटर",
+        "category": "hindi"
+    },
+    {
+        "unit_name": "बोतल",
+        "category": "hindi"
     },
     {
         "unit_name" : "tsp",
@@ -98,16 +120,6 @@
         "category": "english"
     },
     {
-        "unit_name" : "cup",
-        "category": "english",
-        "sub_category": "with"
-    },
-    {
-        "unit_name" : "glass",
-        "category": "english",
-        "sub_category": "with"
-    },
-    {
         "unit_name" : "छोटा चमचा",
         "category": "marathi"
     },
@@ -136,78 +148,35 @@
         "category": "marathi"
     },
     {
-        "unit_name" : "कप",
-        "category": "marathi",
-        "sub_category": "with"
+        "unit_name": "प्रमाण",
+        "category": "marathi"
     },
     {
-        "unit_name" : "ग्लास",
-        "category": "marathi",
-        "sub_category": "with"
+        "unit_name": "स्थानिक वापर",
+        "category": "marathi"
     },
     {
-        "unit_name": "half",
-        "category": "quantity",
-        "language": "english"
+        "unit_name": "चहाचा चमचा",
+        "category": "marathi"
     },
     {
-        "unit_name": "full",
-        "category": "quantity",
-        "language": "english"
+        "unit_name": "वटी",
+        "category": "marathi"
     },
     {
-        "unit_name": "quarter",
-        "category": "quantity",
-        "language": "english"
+        "unit_name": "किलोग्राम",
+        "category": "marathi"
     },
     {
-        "unit_name": "3/4",
-        "category": "quantity",
-        "language": "english"
+        "unit_name": "मिलीलीटर",
+        "category": "marathi"
     },
     {
-        "unit_name": "three quarters",
-        "category": "quantity",
-        "language": "english"
+        "unit_name": "लीटर",
+        "category": "marathi"
     },
     {
-        "unit_name": "आधा",
-        "category": "quantity",
-        "language": "hindi"
-    },
-    {
-        "unit_name": "पूरा",
-        "category": "quantity",
-        "language": "hindi"
-    },
-    {
-        "unit_name": "चौथाई",
-        "category": "quantity",
-        "language": "hindi"
-    },
-    {
-        "unit_name": "तीन-चौथाई",
-        "category": "quantity",
-        "language": "hindi"
-    },
-    {
-        "unit_name": "अर्धा",
-        "category": "quantity",
-        "language": "marathi"
-    },
-    {
-        "unit_name": "पूर्ण",
-        "category": "quantity",
-        "language": "marathi"
-    },
-    {
-        "unit_name": "पाव",
-        "category": "quantity",
-        "language": "marathi"
-    },
-    {
-        "unit_name": "पाऊण",
-        "category": "quantity",
-        "language": "marathi"
+        "unit_name": "बाटली",
+        "category": "marathi"
     }
 ]

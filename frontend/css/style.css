@@ -10,7 +10,7 @@
 @media(max-width:620px){.dosage-picker{grid-column:span 2}}
 .duration-picker{position:relative;display:flex;align-items:flex-start;gap:4px;min-width:0}.duration-slots{display:flex;align-items:center;gap:4px;flex:1;min-width:0;flex-wrap:wrap}.duration-slot{position:relative;display:flex;align-items:center;gap:3px;min-width:0}.duration-slot:not(:first-child)::before{content:"+";color:var(--muted);font-size:11px}.duration-trigger{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:9px 8px;border:1px solid #dfe7e1;border-radius:9px;background:#fff;color:var(--ink);font-size:11px}.duration-dropdown{position:absolute;z-index:20;top:calc(100% + 5px);left:0;width:250px;padding:8px;border:1px solid #dbe6dd;border-radius:10px;background:#fff;box-shadow:0 10px 28px #1d402b1f}.duration-options{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}.duration-option{border:1px solid #e7ece8;border-radius:7px;padding:7px 9px;background:#fff;color:var(--ink);font-size:11px}.duration-option:hover{border-color:#9fc4a9;background:#f4f8f5}.add-duration,.remove-duration{flex:none;width:30px;height:32px;border:0;border-radius:7px;background:var(--pale);color:var(--green);font-size:17px;font-weight:600}.add-duration:disabled{opacity:.45;cursor:not-allowed}.remove-duration{width:20px;height:24px;background:#fff0ed;color:#b45a4b;font-size:13px}
 @media(max-width:620px){.duration-picker{grid-column:span 2}}
-.medicine-row{grid-template-columns:minmax(88px,1.15fr) minmax(75px,.9fr) minmax(54px,.55fr) minmax(58px,.6fr) minmax(70px,.75fr) minmax(92px,1fr) minmax(72px,.8fr) 26px;gap:6px}.medicine-row>input{width:100%;padding:8px 7px;font-size:10px}.dosage-picker>input{padding:8px 7px;font-size:10px}.unit-trigger,.quantity-trigger,.measure-trigger,.component-trigger,.duration-trigger{padding:8px 6px;font-size:10px}.component-picker,.quantity-picker,.measure-picker{position:relative;min-width:0}.component-trigger,.quantity-trigger,.measure-trigger{width:100%;min-height:34px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #dfe7e1;border-radius:9px;background:#fff;color:var(--ink)}.component-dropdown,.quantity-dropdown,.measure-dropdown{position:absolute;z-index:20;top:calc(100% + 5px);left:0;width:250px;padding:8px;border:1px solid #dbe6dd;border-radius:10px;background:#fff;box-shadow:0 10px 28px #1d402b1f}.component-options,.quantity-options,.measure-options{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}.component-option,.quantity-option,.measure-option{border:1px solid #e7ece8;border-radius:7px;padding:7px 9px;background:#fff;color:var(--ink);font-size:11px}.component-option:hover,.quantity-option:hover,.measure-option:hover{border-color:#9fc4a9;background:#f4f8f5}
+.medicine-row{grid-template-columns:minmax(88px,1.15fr) minmax(75px,.9fr) minmax(58px,.6fr) minmax(70px,.75fr) minmax(92px,1fr) minmax(72px,.8fr) 26px;gap:6px}.medicine-row>input{width:100%;padding:8px 7px;font-size:10px}.dosage-picker>input{padding:8px 7px;font-size:10px}.unit-trigger,.quantity-trigger,.measure-trigger,.component-trigger,.duration-trigger{padding:8px 6px;font-size:10px}.component-picker,.quantity-picker,.measure-picker{position:relative;min-width:0}.component-trigger,.quantity-trigger,.measure-trigger{width:100%;min-height:34px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #dfe7e1;border-radius:9px;background:#fff;color:var(--ink)}.component-dropdown,.quantity-dropdown,.measure-dropdown{position:absolute;z-index:20;top:calc(100% + 5px);left:0;width:250px;padding:8px;border:1px solid #dbe6dd;border-radius:10px;background:#fff;box-shadow:0 10px 28px #1d402b1f}.component-options,.quantity-options,.measure-options{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}.component-option,.quantity-option,.measure-option{border:1px solid #e7ece8;border-radius:7px;padding:7px 9px;background:#fff;color:var(--ink);font-size:11px}.component-option:hover,.quantity-option:hover,.measure-option:hover{border-color:#9fc4a9;background:#f4f8f5}
 @media(max-width:840px){.medicine-row{grid-template-columns:1fr 1fr}.medicine-picker,.dosage-picker,.quantity-picker,.measure-picker,.component-picker,.duration-picker,.instructions-picker{grid-column:span 2}.medicine-row>input{grid-column:span 2}.remove-med{justify-self:end}}
 .instructions-picker{position:relative;min-width:0}.instructions-trigger{width:100%;min-height:34px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid #dfe7e1;border-radius:9px;padding:8px 6px;background:#fff;color:var(--ink);font-size:10px}.instructions-dropdown{position:absolute;z-index:20;top:calc(100% + 5px);left:0;width:250px;padding:8px;border:1px solid #dbe6dd;border-radius:10px;background:#fff;box-shadow:0 10px 28px #1d402b1f}.instructions-options{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}.instructions-option{border:1px solid #e7ece8;border-radius:7px;padding:7px 9px;background:#fff;color:var(--ink);font-size:11px}.instructions-option:hover{border-color:#9fc4a9;background:#f4f8f5}
 @media(max-width:620px){.medicine-row .instructions-picker{grid-column:span 2}}
@@ -375,7 +375,7 @@
 .patient-record-tab{min-width:100px;padding:8px 13px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:11px;font-weight:700;white-space:nowrap}
 .patient-record-tab.active{background:#fff;color:var(--green);box-shadow:0 1px 4px #1d402b14}
 .patient-record-tab:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-@media(max-width:620px){.patient-record-tabs{width:100%}.patient-record-tab{flex:1}}
+@media(max-width:620px){.patient-record-tabs{width:100%}.patient-record-tab{flex:1;min-width:0;padding:8px 6px}}
 
 @media screen{
   .brand-mark .brand-icon{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover}
@@ -574,7 +574,7 @@
 
 /* Panchakarma and therapies classification chart */
 .therapy-page-tabs{display:flex;gap:7px;width:max-content;max-width:100%;margin:0 0 20px;padding:5px;border:1px solid #dfe8dd;border-radius:12px;background:#f7faf6}
-.therapy-page-tab{display:inline-flex;align-items:center;justify-content:center;min-width:125px;padding:10px 18px;border-radius:8px;color:var(--muted);font-size:12px;font-weight:800;text-decoration:none;transition:background .16s ease,color .16s ease}
+.therapy-page-tab{display:inline-flex;align-items:center;justify-content:center;min-width:125px;padding:10px 18px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;transition:background .16s ease,color .16s ease}
 .therapy-page-tab:hover{background:#edf4e9;color:var(--green)}
 .therapy-page-tab.active{background:#2e7049;color:#fff;box-shadow:0 3px 9px rgba(38,88,54,.13)}
 .therapy-chart{display:grid;gap:22px;padding-bottom:30px}
@@ -693,17 +693,40 @@ details[open]>summary>.therapy-chevron{transform:rotate(45deg)}
 .therapy-category-leaf{font-weight:700;color:#315f40}
 .therapy-category-leaf .therapy-leaf-dot{background:#789d79}
 
+/* Hierarchical therapy selector used while booking sessions */
+.therapy-picker-dialog{width:min(760px,calc(100vw - 32px));max-height:min(82vh,760px);padding:20px;border:1px solid #dce7dc;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 20px 70px #173a2550}
+.therapy-picker-dialog[open]{display:flex;height:min(82vh,760px);max-height:min(82vh,760px);flex-direction:column;gap:12px;overflow:hidden}
+.therapy-picker-dialog::backdrop{background:rgba(20,42,29,.48);backdrop-filter:blur(2px)}
+.therapy-picker-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.therapy-picker-header,.therapy-picker-dialog>.search-input{flex:none}
+.therapy-picker-header h2{margin:0 0 4px;font:800 18px Manrope,sans-serif}
+.therapy-picker-header p{margin:0;font-size:11px}
+.therapy-picker-dialog>.search-input{width:100%;max-width:none}
+.therapy-picker-tree{min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:2px 9px 2px 0;scrollbar-color:#789d79 #eef3ee;scrollbar-width:auto}
+.therapy-picker-tree::-webkit-scrollbar{width:12px}
+.therapy-picker-tree::-webkit-scrollbar-track{border-radius:8px;background:#eef3ee}
+.therapy-picker-tree::-webkit-scrollbar-thumb{border:3px solid #eef3ee;border-radius:8px;background:#789d79}
+.therapy-picker-leaf{width:100%;border:0;background:transparent;text-align:left;cursor:pointer}
+.therapy-picker-leaf:hover{border-radius:8px;background:#edf5eb;color:var(--green-dark)}
+.therapy-picker-action{margin-left:auto;color:var(--green);font-size:10px;font-weight:700;opacity:0}
+.therapy-picker-leaf:hover .therapy-picker-action,.therapy-picker-leaf:focus-visible .therapy-picker-action{opacity:1}
+
 /* Panchakarma session booking */
 .panchakarma-tabs{display:flex;gap:8px;margin:-8px 0 20px;border-bottom:1px solid var(--line)}
 .panchakarma-tab{border:0;background:transparent;color:var(--muted);padding:11px 15px;font-weight:700;font-size:12px;border-bottom:2px solid transparent}
 .panchakarma-tab.active{color:var(--green);border-color:var(--green)}
 .panchakarma-date-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px}
-.panchakarma-date-grid label{display:grid;gap:7px;font-size:12px;font-weight:600}
+.panchakarma-date-grid label{display:grid;gap:7px;font-size:13px;font-weight:700}
 .panchakarma-date-grid input,.panchakarma-editor-table input{width:100%;min-width:105px;border:1px solid #dfe7e1;border-radius:8px;padding:9px;background:#fff;color:var(--ink)}
+.session-date-control,.session-time-control{position:relative;display:block;min-width:0}
+.session-date-control input{min-height:46px;padding:10px 12px 10px 44px!important;border:1px solid #cfded1;border-radius:10px;background:linear-gradient(120deg,#fff,#f8fbf8);font-size:14px;font-weight:600}
+.session-date-control input:focus,.session-time-control input:focus{outline:none;border-color:#5d9a76;box-shadow:0 0 0 3px #27765318}
+.session-date-control input:disabled{background:#f3f6f3;color:#7e8d81}
+.session-field-icon{position:absolute;z-index:1;top:50%;left:13px;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:#397a50;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;pointer-events:none}
+.session-date-control input::-webkit-calendar-picker-indicator,.session-time-control input::-webkit-calendar-picker-indicator{width:20px;height:20px;cursor:pointer;opacity:.85}
 .panchakarma-manual-toggle{display:flex;align-items:center;gap:9px;margin:16px 0;font-size:12px;font-weight:600}
-.panchakarma-manual-toggle input,.session-date-option input{accent-color:var(--green)}
-.session-date-picker{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
-.session-date-option{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:11px}
+.panchakarma-manual-toggle input{accent-color:var(--green)}
+.session-date-picker{display:block;margin:12px 0}
 .selected-session-patient{padding:10px 12px;background:#f5f8f4;border-radius:8px;font-size:12px;margin-top:10px}
 .panchakarma-editor-wrap{border:1px solid var(--line);border-radius:10px}
 .panchakarma-editor-table{min-width:900px}
@@ -711,9 +734,16 @@ details[open]>summary>.therapy-chevron{transform:rotate(45deg)}
 .panchakarma-editor-table td{padding:8px;border-bottom:1px solid #edf1ed}
 .panchakarma-editor-table input{min-width:100px;padding:8px;font-size:11px}
 .panchakarma-editor-table .session-date-cell{background:#f8fbf7;vertical-align:top;white-space:normal;min-width:125px}
-.session-therapy-cell,.session-time-cell{display:flex;align-items:center;gap:5px;min-width:180px}
+.session-therapy-cell,.session-time-cell{display:flex;align-items:center;gap:5px;min-width:240px}
+.session-time-control{flex:1;min-width:110px}
+.session-time-control input{min-height:38px;padding:8px 8px 8px 36px!important;border-color:#cfded1;border-radius:9px;background:linear-gradient(120deg,#fff,#f8fbf8);font-size:13px!important;font-weight:600}
+.session-time-control .session-field-icon{left:10px;width:19px;height:19px}
+.session-therapy-cell input{flex:1;min-width:95px!important}
+.session-therapy-browse{flex:none;padding:7px 8px;border:1px solid #dce7dc;border-radius:7px;background:#fff;color:var(--green);font-size:10px;font-weight:700}
+.session-therapy-browse:hover{background:#f2f7f1}
 .session-plus{flex:none;width:28px;height:28px;border:0;border-radius:7px;background:var(--pale);color:var(--green);font-weight:800;font-size:18px;line-height:1}
-.session-remove{border:0;background:#fff0ed;color:#aa5145;border-radius:7px;width:27px;height:27px;font-size:17px}
+.session-minus{flex:none;width:28px;height:28px;border:1px solid #f0d8d3;border-radius:7px;background:#fff4f1;color:#aa5145;font-weight:800;font-size:18px;line-height:1}
+.session-minus:disabled{border-color:#edf0ed;background:#f7f8f7;color:#b8c0ba;cursor:not-allowed}
 .panchakarma-total-preview{display:flex;justify-content:flex-end;gap:16px;align-items:center;padding:14px 4px;font-size:13px;color:var(--muted)}
 .panchakarma-total-preview strong{font:800 18px Manrope;color:var(--ink)}
 .panchakarma-session-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid #edf1ed}
@@ -724,3 +754,14 @@ details[open]>summary>.therapy-chevron{transform:rotate(45deg)}
 .panchakarma-print-table th,.panchakarma-print-table td{white-space:normal}
 @media(max-width:620px){.panchakarma-date-grid{grid-template-columns:1fr}.panchakarma-session-card{align-items:flex-start;flex-direction:column}.panchakarma-session-card .prescription-actions{width:100%}}
 @media print{.panchakarma-print-table{font-size:10px}.panchakarma-print-table th,.panchakarma-print-table td{padding:8px 5px}}
+
+.patient-session-days{display:grid;gap:9px;margin-top:14px}
+.patient-session-day{padding:11px 12px;border:1px solid #e6eee8;border-radius:10px;background:#fbfdfb}
+.patient-session-day h5{margin:0 0 8px;font:700 12px Manrope,sans-serif}
+.patient-session-therapy-list{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.patient-session-therapy-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #edf1ed;font-size:11px}
+.patient-session-therapy-list li:first-child{padding-top:0;border-top:0}
+.patient-session-therapy-list li>div{display:grid;gap:3px}
+.patient-session-therapy-list li>div strong{font-size:11px}
+.patient-session-therapy-list li small{color:var(--muted);font-size:10px}
+.patient-session-therapy-list li>strong{flex:none}

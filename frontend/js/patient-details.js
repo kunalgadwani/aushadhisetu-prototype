@@ -121,10 +121,12 @@ async function initPatientDetails() {
     document.getElementById("openPariksha").classList.add("hidden");
     document.getElementById("bookNextAppointment").classList.add("hidden");
     document.getElementById("newVisitLink").classList.add("hidden");
+    document.getElementById("newSessionLink").classList.add("hidden");
     showAlert("alert", "Select a patient from the patient directory.");
     document.getElementById("patientProfile").innerHTML = '<p class="muted">Patient details are unavailable.</p>';
     document.getElementById("patientVisits").innerHTML = '<p class="muted">Visit history is unavailable.</p>';
     document.getElementById("patientBills").innerHTML = '<p class="muted">Bill history is unavailable.</p>';
+    document.getElementById("patientSessions").innerHTML = '<p class="muted">Session history is unavailable.</p>';
     return;
   }
 
@@ -134,7 +136,6 @@ async function initPatientDetails() {
   newVisitUrl.hash = "new";
   document.getElementById("newVisitLink").href =
     `${newVisitUrl.pathname}${newVisitUrl.search}${newVisitUrl.hash}`;
-
   try {
     const encodedId = encodeURIComponent(patientId);
     const [patient, visits] = await Promise.all([
@@ -142,17 +143,29 @@ async function initPatientDetails() {
       api(`/patients/${encodedId}/prescriptions`)
     ]);
     renderPatient(patient);
+    const newSessionUrl = new URL("/panchakarma.html", location.origin);
+    newSessionUrl.searchParams.set("patientId", patientId);
+    document.getElementById("newSessionLink").href = `${newSessionUrl.pathname}${newSessionUrl.search}`;
+    document.getElementById("newSessionLink").classList.remove("hidden");
     document.getElementById("appointmentBookingPatient").textContent = patient.name;
     document.getElementById("bookNextAppointment").disabled = false;
     document.getElementById("openPariksha").disabled = false;
     renderPatientVisits(visits);
     renderPatientBills(visits);
     document.title = `${patient.name} — AushadhiSetu`;
+    try {
+      renderPatientSessions(await api(`/patients/${encodedId}/sessions`));
+    } catch (error) {
+      document.getElementById("patientSessions").innerHTML =
+        `<p class="muted">${escapeHTML(`Could not load sessions: ${error.message}`)}</p>`;
+    }
   } catch (error) {
     showAlert("alert", error.message);
     document.getElementById("patientProfile").innerHTML = '<p class="muted">Could not load this patient.</p>';
     document.getElementById("patientVisits").innerHTML = '<p class="muted">Could not load visit history.</p>';
     document.getElementById("patientBills").innerHTML = '<p class="muted">Could not load bills.</p>';
+    document.getElementById("patientSessions").innerHTML = '<p class="muted">Could not load sessions.</p>';
+    document.getElementById("newSessionLink").classList.add("hidden");
   }
 
 }
@@ -353,6 +366,48 @@ function renderPatientBills(visits) {
       </article>
     `;
   }).join("") : '<div class="patient-empty-bills"><strong>No bills recorded yet</strong><p class="muted">Bills for this patient will appear here.</p></div>';
+}
+
+function renderPatientSessions(sessions) {
+  const host = document.getElementById("patientSessions");
+  host.innerHTML = sessions.length ? sessions.map(session => {
+    const days = [...(session.sessionDays || [])].sort((left, right) =>
+      new Date(left.date) - new Date(right.date)
+    );
+    const total = days.reduce((sum, day) => sum +
+      (day.therapies || []).reduce((dayTotal, therapy) => dayTotal + Number(therapy.charges || 0), 0), 0);
+    const startDate = formatDate(session.startDate);
+    const endDate = formatDate(session.endDate);
+    const dateRange = startDate === endDate ? startDate : `${startDate} – ${endDate}`;
+    return `
+      <details class="patient-visit-card patient-session-record">
+        <summary class="patient-visit-head">
+          <div><p class="eyebrow">PANCHAKARMA SESSION</p><h4>${days.length} session ${days.length === 1 ? "date" : "dates"}</h4></div>
+          <time>${escapeHTML(dateRange)}</time>
+        </summary>
+        <div class="patient-visit-summary">
+          <p><strong>Session dates</strong><span>${days.length}</span></p>
+          <p><strong>Total charges</strong><span>${formatPatientBillCurrency(total)}</span></p>
+        </div>
+        <div class="patient-session-days">
+          ${days.map(day => `
+            <section class="patient-session-day">
+              <h5>${escapeHTML(formatDate(day.date))}</h5>
+              ${(day.therapies || []).length ? `<ul class="patient-session-therapy-list">${day.therapies.map(therapy => {
+                const details = [therapy.time, therapy.therapistId ? `Therapist: ${therapy.therapistId}` : ""]
+                  .filter(Boolean).join(" · ");
+                return `<li><div><strong>${escapeHTML(therapy.therapyName || "Therapy")}</strong><small>${escapeHTML(details)}</small></div><strong>${formatPatientBillCurrency(Number(therapy.charges || 0))}</strong></li>`;
+              }).join("")}</ul>` : '<p class="muted">No therapies recorded for this date.</p>'}
+            </section>
+          `).join("")}
+        </div>
+        <div class="patient-visit-actions">
+          <a class="prescription-action" href="${withReturnTo(`/panchakarma-session-view.html?id=${encodeURIComponent(session._id)}`, patientDetailsReturnUrl)}">View / print session</a>
+          ${session.billRecord ? `<a class="prescription-action" href="${withReturnTo(`/prescription-bill.html?id=${encodeURIComponent(session.billRecord)}`, patientDetailsReturnUrl)}">View bill</a>` : ""}
+        </div>
+      </details>
+    `;
+  }).join("") : '<div class="patient-empty-visits"><span class="quick-icon green">✚</span><strong>No Panchakarma sessions booked</strong><p class="muted">Booked sessions for this patient will appear here.</p></div>';
 }
 
 function formatPatientBillCurrency(amount) {

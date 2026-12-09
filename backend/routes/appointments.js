@@ -1,5 +1,6 @@
 const express = require("express");
 const Appointment = require("../models/Appointment");
+const PanchakarmaSession = require("../models/PanchakarmaSession");
 const Patient = require("../models/Patient");
 const auth = require("../middleware/auth");
 
@@ -45,7 +46,7 @@ router.get("/", async (req, res) => {
   try {
     const clinicId = req.doctor.clinicId;
     const today = clinicToday();
-    const [pastAppointments, upcomingAppointments] = await Promise.all([
+    const [pastAppointments, upcomingAppointments, upcomingPanchakarmaSessions] = await Promise.all([
       Appointment.find({ clinicId, scheduledDate: { $lt: today } })
         .populate("patient", "name patientNumber")
         .sort({ scheduledDate: -1 })
@@ -54,10 +55,39 @@ router.get("/", async (req, res) => {
       Appointment.find({ clinicId, scheduledDate: { $gte: today } })
         .populate("patient", "name patientNumber")
         .sort({ scheduledDate: 1, createdAt: 1 })
-        .limit(50)
+        .limit(50).lean(),
+      PanchakarmaSession.find({
+        clinicId,
+        "sessionDays.date": { $gte: new Date(`${today}T00:00:00.000Z`) }
+      })
+        .select("patient sessionDays")
+        .populate("patient", "name patientNumber")
         .lean()
     ]);
-    res.json([...pastAppointments, ...upcomingAppointments]);
+    const panchakarmaVisits = upcomingPanchakarmaSessions
+      .filter(session => session.patient)
+      .flatMap(session => (session.sessionDays || [])
+        .filter(day => day.date && day.date.toISOString().slice(0, 10) >= today)
+        .map(day => {
+          const scheduledDate = day.date.toISOString().slice(0, 10);
+          return {
+            _id: `panchakarma:${session._id}:${scheduledDate}`,
+            source: "panchakarma",
+            sessionId: String(session._id),
+            scheduledDate,
+            type: "session",
+            patient: session.patient,
+            therapies: (day.therapies || []).map(({ therapyName, time, therapistId }) => ({
+              therapyName,
+              time,
+              therapistId
+            }))
+          };
+        }));
+    const upcomingVisits = [...upcomingAppointments, ...panchakarmaVisits]
+      .sort((first, second) => first.scheduledDate.localeCompare(second.scheduledDate))
+      .slice(0, 50);
+    res.json([...pastAppointments, ...upcomingVisits]);
   } catch (error) {
     console.error("Appointment list error:", error);
     res.status(500).json({ message: "Could not load upcoming appointments." });

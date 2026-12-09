@@ -30,6 +30,7 @@
           <button class="btn secondary" id="openPariksha" type="button" disabled>Rugna Pariksha</button>
           <button class="btn secondary" id="bookNextAppointment" type="button" disabled>＋ Book next appointment</button>
           <a class="btn primary" id="newVisitLink" href="/prescriptions.html#new">＋ New visit</a>
+          <a class="btn secondary hidden" id="newSessionLink" href="/panchakarma.html">＋ New session</a>
           <a class="btn secondary patient-back-link" href="/patients.html">← Patients</a>
         </div>
       </header>
@@ -41,6 +42,7 @@
           <div class="patient-record-tabs" aria-label="Patient record categories">
             <button class="patient-record-tab active" type="button" aria-pressed="true" aria-controls="patientVisitsPanel" data-patient-record-tab="visits">Past visits</button>
             <button class="patient-record-tab" type="button" aria-pressed="false" aria-controls="patientBillsPanel" data-patient-record-tab="bills">Bills</button>
+            <button class="patient-record-tab" type="button" aria-pressed="false" aria-controls="patientSessionsPanel" data-patient-record-tab="sessions">Sessions</button>
           </div>
         </div>
         <div id="patientVisitsPanel" data-patient-record-panel="visits">
@@ -48,6 +50,9 @@
         </div>
         <div id="patientBillsPanel" data-patient-record-panel="bills" hidden>
           <div id="patientBills" class="patient-bills"><p class="muted">Loading bills…</p></div>
+        </div>
+        <div id="patientSessionsPanel" data-patient-record-panel="sessions" hidden>
+          <div id="patientSessions" class="patient-sessions"><p class="muted">Loading sessions…</p></div>
         </div>
       </section>
     </main>
@@ -90,6 +95,6 @@
     </form>
   </dialog>
   <script src="/js/common.js?v=bills-navigation"></script>
-  <script src="/js/patient-details.js?v=bill-history"></script>
+  <script src="/js/patient-details.js?v=new-session"></script>
 </body>
 </html>

@@ -309,34 +309,23 @@ function addMedicineRow() {
         </div>
       </div>
     </div>
-    <div class="medicine-field quantity-picker-field">
-      <span class="medicine-field-label">Quantity type</span>
-      <div class="quantity-picker">
-        <button type="button" class="quantity-trigger" aria-label="Choose quantity type" aria-haspopup="true" aria-expanded="false">Choose type</button>
-        <div class="quantity-dropdown hidden">
-          <div class="unit-tabs" role="tablist" aria-label="Quantity language">
-            ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
-          </div>
-          <div class="quantity-options"></div>
-        </div>
-      </div>
-    </div>
-    <div class="medicine-field measure-picker-field">
+    <div class="medicine-field take-with-field">
       <span class="medicine-field-label">Take with</span>
-      <div class="measure-picker">
-        <button type="button" class="measure-trigger" aria-label="Choose what to take the medicine with" aria-haspopup="true" aria-expanded="false">Optional</button>
-        <div class="measure-dropdown hidden">
-          <div class="unit-tabs" role="tablist" aria-label="Measure language">
+      <div class="take-with-picker dosage-picker">
+        <input name="takeWithAmount" type="text" maxlength="40" placeholder="Amount" aria-label="Take with amount">
+        <button type="button" class="unit-trigger" aria-label="Choose take with unit" aria-haspopup="true" aria-expanded="false">Unit</button>
+        <div class="unit-dropdown hidden">
+          <div class="unit-tabs" role="tablist" aria-label="Take with unit language">
             ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
           </div>
-          <div class="measure-options"></div>
+          <div class="unit-options"></div>
         </div>
       </div>
     </div>
     <div class="medicine-field component-picker-field">
-      <span class="medicine-field-label">Additional component</span>
+      <span class="medicine-field-label">Anupan</span>
       <div class="component-picker">
-        <button type="button" class="component-trigger" aria-label="Choose an additional component" aria-haspopup="true" aria-expanded="false">Optional</button>
+        <button type="button" class="component-trigger" aria-label="Choose an anupan" aria-haspopup="true" aria-expanded="false">Pick Anupan</button>
         <div class="component-dropdown hidden">
           <div class="unit-tabs" role="tablist" aria-label="Component language">
             ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
@@ -367,51 +356,14 @@ function addMedicineRow() {
   `;
   initializeMedicinePicker(row.querySelector(".medicine-picker"));
   const dosagePicker = row.querySelector(".dosage-picker");
-  const quantityPicker = row.querySelector(".quantity-picker");
-  const quantityTrigger = row.querySelector(".quantity-trigger");
-  const quantityDropdown = row.querySelector(".quantity-dropdown");
-  const measurePicker = row.querySelector(".measure-picker");
-  const measureTrigger = row.querySelector(".measure-trigger");
-  const measureDropdown = row.querySelector(".measure-dropdown");
   const componentPicker = row.querySelector(".component-picker");
   const componentTrigger = row.querySelector(".component-trigger");
   const componentDropdown = row.querySelector(".component-dropdown");
   initializeUnitPicker(dosagePicker);
-  quantityTrigger.addEventListener("click", () => {
-    const isOpen = !quantityDropdown.classList.contains("hidden");
-    closeUnitDropdowns();
-    closeMeasureDropdowns();
-    closeComponentDropdowns();
-    closeDurationDropdowns();
-    closeInstructionsDropdowns();
-    closeQuantityDropdowns(quantityDropdown);
-    quantityDropdown.classList.toggle("hidden", isOpen);
-    quantityTrigger.setAttribute("aria-expanded", String(!isOpen));
-    if (!isOpen) renderQuantityOptions(quantityDropdown, "hindi");
-  });
-  quantityPicker.querySelectorAll(".unit-tab").forEach(tab => {
-    tab.addEventListener("click", () => renderQuantityOptions(quantityDropdown, tab.dataset.category));
-  });
-  measureTrigger.addEventListener("click", () => {
-    const isOpen = !measureDropdown.classList.contains("hidden");
-    closeUnitDropdowns();
-    closeQuantityDropdowns();
-    closeComponentDropdowns();
-    closeDurationDropdowns();
-    closeInstructionsDropdowns();
-    closeMeasureDropdowns(measureDropdown);
-    measureDropdown.classList.toggle("hidden", isOpen);
-    measureTrigger.setAttribute("aria-expanded", String(!isOpen));
-    if (!isOpen) renderMeasureOptions(measureDropdown, "hindi");
-  });
-  measurePicker.querySelectorAll(".unit-tab").forEach(tab => {
-    tab.addEventListener("click", () => renderMeasureOptions(measureDropdown, tab.dataset.category));
-  });
+  initializeUnitPicker(row.querySelector(".take-with-picker"));
   componentTrigger.addEventListener("click", () => {
     const isOpen = !componentDropdown.classList.contains("hidden");
     closeUnitDropdowns();
-    closeQuantityDropdowns();
-    closeMeasureDropdowns();
     closeDurationDropdowns();
     closeInstructionsDropdowns();
     closeComponentDropdowns(componentDropdown);
@@ -549,8 +501,6 @@ function initializeUnitPicker(picker) {
   const dropdown = picker.querySelector(".unit-dropdown");
   trigger.addEventListener("click", () => {
     const isOpen = !dropdown.classList.contains("hidden");
-    closeQuantityDropdowns();
-    closeMeasureDropdowns();
     closeComponentDropdowns();
     closeDurationDropdowns();
     closeInstructionsDropdowns();
@@ -571,8 +521,6 @@ function initializeInstructionsPicker(row) {
   trigger.addEventListener("click", () => {
     const isOpen = !dropdown.classList.contains("hidden");
     closeUnitDropdowns();
-    closeQuantityDropdowns();
-    closeMeasureDropdowns();
     closeComponentDropdowns();
     closeDurationDropdowns();
     closeInstructionsDropdowns(dropdown);
@@ -622,8 +570,6 @@ function addDurationSlot(container, addButton) {
   trigger.addEventListener("click", () => {
     const isOpen = !dropdown.classList.contains("hidden");
     closeUnitDropdowns();
-    closeQuantityDropdowns();
-    closeMeasureDropdowns();
     closeComponentDropdowns();
     closeInstructionsDropdowns();
     closeDurationDropdowns(dropdown);
@@ -745,68 +691,6 @@ function renderInstructionOptions(dropdown, category) {
   });
 }
 
-function closeQuantityDropdowns(except) {
-  document.querySelectorAll(".quantity-dropdown").forEach(dropdown => {
-    if (dropdown !== except) {
-      dropdown.classList.add("hidden");
-      dropdown.parentElement.querySelector(".quantity-trigger").setAttribute("aria-expanded", "false");
-    }
-  });
-}
-
-function renderQuantityOptions(dropdown, language) {
-  dropdown.querySelectorAll(".unit-tab").forEach(tab => {
-    const isActive = tab.dataset.category === language;
-    tab.classList.toggle("active", isActive);
-    tab.setAttribute("aria-selected", String(isActive));
-  });
-  const options = dropdown.querySelector(".quantity-options");
-  const matches = allUnits.filter(unit => unit.category === "quantity" && unit.language === language);
-  options.innerHTML = matches.map(unit => `
-    <button type="button" class="quantity-option">${escapeHTML(unit.unit_name)}</button>
-  `).join("");
-  options.querySelectorAll(".quantity-option").forEach((option, index) => {
-    option.addEventListener("click", () => {
-      const picker = dropdown.parentElement;
-      picker.dataset.value = matches[index].unit_name;
-      picker.querySelector(".quantity-trigger").textContent = matches[index].unit_name;
-      dropdown.classList.add("hidden");
-      picker.querySelector(".quantity-trigger").setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
-function closeMeasureDropdowns(except) {
-  document.querySelectorAll(".measure-dropdown").forEach(dropdown => {
-    if (dropdown !== except) {
-      dropdown.classList.add("hidden");
-      dropdown.parentElement.querySelector(".measure-trigger").setAttribute("aria-expanded", "false");
-    }
-  });
-}
-
-function renderMeasureOptions(dropdown, language) {
-  dropdown.querySelectorAll(".unit-tab").forEach(tab => {
-    const isActive = tab.dataset.category === language;
-    tab.classList.toggle("active", isActive);
-    tab.setAttribute("aria-selected", String(isActive));
-  });
-  const options = dropdown.querySelector(".measure-options");
-  const matches = allUnits.filter(unit => unit.category === language && unit.sub_category === "with");
-  options.innerHTML = matches.map(unit => `
-    <button type="button" class="measure-option">${escapeHTML(unit.unit_name)}</button>
-  `).join("");
-  options.querySelectorAll(".measure-option").forEach((option, index) => {
-    option.addEventListener("click", () => {
-      const picker = dropdown.parentElement;
-      picker.dataset.value = matches[index].unit_name;
-      picker.querySelector(".measure-trigger").textContent = matches[index].unit_name;
-      dropdown.classList.add("hidden");
-      picker.querySelector(".measure-trigger").setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
 function closeUnitDropdowns(except) {
   document.querySelectorAll(".unit-dropdown").forEach(dropdown => {
     if (dropdown !== except) {
@@ -857,8 +741,6 @@ function initializeMedicinePicker(picker) {
 
 function openMedicineDropdown(dropdown, searchInput, nameInput, query = "") {
   closeUnitDropdowns();
-  closeQuantityDropdowns();
-  closeMeasureDropdowns();
   closeComponentDropdowns();
   closeDurationDropdowns();
   closeInstructionsDropdowns();
@@ -1178,25 +1060,58 @@ function stripDosageSuffix(value, suffix) {
 function parseDosage(dosage) {
   const original = String(dosage || "").trim();
   let remainder = original;
-  const parsed = { amount: "", quantity: "", unit: "", measure: "", component: "", raw: "" };
+  const parsed = {
+    amount: "",
+    quantity: "",
+    unit: "",
+    takeWithAmount: "",
+    takeWithUnit: "",
+    component: "",
+    raw: ""
+  };
 
   const component = allComponents
     .slice()
     .sort((a, b) => b.component.length - a.component.length)
-    .find(item => remainder.toLowerCase().endsWith(`with ${item.component}`.toLowerCase()));
+    .find(item =>
+      remainder.toLowerCase().endsWith(`with ${item.component}`.toLowerCase()) ||
+      remainder.toLowerCase().endsWith(` ${item.component}`.toLowerCase()) ||
+      remainder.toLowerCase() === item.component.toLowerCase()
+    );
   if (component) {
-    remainder = stripDosageSuffix(remainder, `with ${component.component}`);
+    const componentSuffix = remainder.toLowerCase().endsWith(`with ${component.component}`.toLowerCase())
+      ? `with ${component.component}`
+      : component.component;
+    remainder = stripDosageSuffix(remainder, componentSuffix);
     parsed.component = component.component;
   }
 
-  const measure = allUnits
-    .filter(unit => unit.sub_category === "with")
-    .slice()
-    .sort((a, b) => b.unit_name.length - a.unit_name.length)
-    .find(unit => remainder.toLowerCase().endsWith(`1 ${unit.unit_name}`.toLowerCase()));
-  if (measure) {
-    remainder = stripDosageSuffix(remainder, `1 ${measure.unit_name}`);
-    parsed.measure = measure.unit_name;
+  const takeWithMatch = remainder.match(/(?:^|\s)take with\s+(.+)$/i);
+  if (takeWithMatch) {
+    remainder = remainder.slice(0, takeWithMatch.index).trimEnd();
+    const takeWithValue = takeWithMatch[1].trim();
+    const takeWithUnit = allUnits
+      .filter(item => item.category !== "quantity")
+      .slice()
+      .sort((a, b) => b.unit_name.length - a.unit_name.length)
+      .find(item => takeWithValue.toLowerCase().endsWith(item.unit_name.toLowerCase()));
+    if (takeWithUnit) {
+      parsed.takeWithUnit = takeWithUnit.unit_name;
+      parsed.takeWithAmount = takeWithValue.slice(0, -takeWithUnit.unit_name.length).trim();
+    } else {
+      parsed.takeWithAmount = takeWithValue;
+    }
+  } else {
+    const legacyMeasure = allUnits
+      .filter(unit => unit.sub_category === "with")
+      .slice()
+      .sort((a, b) => b.unit_name.length - a.unit_name.length)
+      .find(unit => remainder.toLowerCase().endsWith(`1 ${unit.unit_name}`.toLowerCase()));
+    if (legacyMeasure) {
+      remainder = stripDosageSuffix(remainder, `1 ${legacyMeasure.unit_name}`);
+      parsed.takeWithAmount = "1";
+      parsed.takeWithUnit = legacyMeasure.unit_name;
+    }
   }
 
   const unit = allUnits
@@ -1220,7 +1135,7 @@ function parseDosage(dosage) {
   }
 
   if (remainder && !/^\d+(?:\.\d+)?$/.test(remainder)) {
-    parsed.raw = original;
+    parsed.raw = remainder;
   } else {
     parsed.amount = remainder;
   }
@@ -1283,13 +1198,13 @@ function populateMedicineRow(row, medicine) {
     amountInput.value = parsedDosage.amount;
   }
   if (parsedDosage.quantity) {
-    row.querySelector(".quantity-picker").dataset.value = parsedDosage.quantity;
-    row.querySelector(".quantity-trigger").textContent = parsedDosage.quantity;
+    amountInput.value = [parsedDosage.amount, parsedDosage.quantity].filter(Boolean).join(" ");
+    amountInput.type = "text";
   }
   if (parsedDosage.unit) row.querySelector(".unit-trigger").textContent = parsedDosage.unit;
-  if (parsedDosage.measure) {
-    row.querySelector(".measure-picker").dataset.value = parsedDosage.measure;
-    row.querySelector(".measure-trigger").textContent = parsedDosage.measure;
+  row.querySelector('[name="takeWithAmount"]').value = parsedDosage.takeWithAmount;
+  if (parsedDosage.takeWithUnit) {
+    row.querySelector(".take-with-picker .unit-trigger").textContent = parsedDosage.takeWithUnit;
   }
   if (parsedDosage.component) {
     row.querySelector(".component-picker").dataset.value = parsedDosage.component;
@@ -1451,13 +1366,16 @@ function serializePrescriptionItem(row) {
     name: row.querySelector('[name="medicineName"]').value,
     dosage: [
       row.querySelector('[name="dosageQuantity"]').value,
-      row.querySelector(".quantity-picker").dataset.value,
       row.querySelector(".unit-trigger").textContent === "Unit" ? "" : row.querySelector(".unit-trigger").textContent,
-      row.querySelector(".measure-picker").dataset.value
-        ? `1 ${row.querySelector(".measure-picker").dataset.value}`
-        : "",
+      [
+        "take with",
+        row.querySelector('[name="takeWithAmount"]').value,
+        row.querySelector(".take-with-picker .unit-trigger").textContent === "Unit"
+          ? ""
+          : row.querySelector(".take-with-picker .unit-trigger").textContent
+      ].filter((part, index) => index === 0 || part).join(" "),
       row.querySelector(".component-picker").dataset.value
-        ? `with ${row.querySelector(".component-picker").dataset.value}`
+        ? row.querySelector(".component-picker").dataset.value
         : ""
     ].filter(Boolean).join(" "),
     duration,
@@ -1470,8 +1388,6 @@ document.addEventListener("mousedown", event => {
     document.querySelectorAll(".medicine-dropdown").forEach(dropdown => dropdown.classList.add("hidden"));
   }
   if (!event.target.closest(".dosage-picker, .ingredient-unit-picker")) closeUnitDropdowns();
-  if (!event.target.closest(".quantity-picker")) closeQuantityDropdowns();
-  if (!event.target.closest(".measure-picker")) closeMeasureDropdowns();
   if (!event.target.closest(".component-picker")) closeComponentDropdowns();
   if (!event.target.closest(".duration-picker")) closeDurationDropdowns();
   if (!event.target.closest(".instructions-picker")) closeInstructionsDropdowns();

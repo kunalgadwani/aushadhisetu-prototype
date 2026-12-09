@@ -12,6 +12,22 @@
     "category": "english"
   },
   {
+    "component": "milk",
+    "category": "english"
+  },
+  {
+    "component": "buttermilk",
+    "category": "english"
+  },
+  {
+    "component": "oil",
+    "category": "english"
+  },
+  {
+    "component": "Ghee",
+    "category": "english"
+  },
+  {
     "component": "honey",
     "category": "english"
   },
@@ -28,6 +44,22 @@
     "category": "hindi"
   },
   {
+    "component": "दूध",
+    "category": "hindi"
+  },
+  {
+    "component": "मट्ठा",
+    "category": "hindi"
+  },
+  {
+    "component": "तेल",
+    "category": "hindi"
+  },
+  {
+    "component": "घी",
+    "category": "hindi"
+  },
+  {
     "component": "शहद",
     "category": "hindi"
   },
@@ -41,6 +73,22 @@
   },
   {
     "component": "थंड पाणी",
+    "category": "marathi"
+  },
+  {
+    "component": "दूध",
+    "category": "marathi"
+  },
+  {
+    "component": "ताक",
+    "category": "marathi"
+  },
+  {
+    "component": "तेल",
+    "category": "marathi"
+  },
+  {
+    "component": "तूप",
     "category": "marathi"
   },
   {

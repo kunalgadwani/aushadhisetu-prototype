@@ -6,7 +6,7 @@
   <title>Panchakarma &amp; Therapies — AushadhiSetu</title>
   <link rel="icon" type="image/png" href="/favicon.png?v=2">
   <link rel="shortcut icon" href="/favicon.ico?v=2">
-  <link rel="stylesheet" href="/css/style.css?v=panchakarma-sessions-v1">
+  <link rel="stylesheet" href="/css/style.css?v=panchakarma-sessions-v4">
 </head>
 <body>
   <div class="app-layout">
@@ -30,15 +30,17 @@
             <div id="selectedSessionPatient" class="selected-session-patient muted">Select a patient to continue.</div>
           </section>
           <section class="prescription-form-section"><div class="prescription-section-heading"><span class="prescription-step">02</span><div><h4>Session dates</h4><p>Choose a date range, then keep all dates or manually select individual therapy dates.</p></div></div>
-            <div class="panchakarma-date-grid"><label>Start date *<input id="sessionStartDate" name="startDate" type="date" required disabled></label><label>End date *<input id="sessionEndDate" name="endDate" type="date" required disabled></label></div>
+            <div class="panchakarma-date-grid">
+              <label>Start date *<span class="session-date-control"><svg class="session-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4M17 3v4M3 9h18M7 13h.01M12 13h.01M17 13h.01M7 17h.01M12 17h.01"></path></svg><input id="sessionStartDate" name="startDate" type="date" required disabled></span></label>
+              <label>End date *<span class="session-date-control"><svg class="session-field-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M7 3v4M17 3v4M3 9h18M7 13h.01M12 13h.01M17 13h.01M7 17h.01M12 17h.01"></path></svg><input id="sessionEndDate" name="endDate" type="date" required disabled></span></label>
+            </div>
             <label class="panchakarma-manual-toggle"><input id="manualSessionDates" type="checkbox" disabled> Manually choose individual session dates</label>
-            <div id="sessionDatePicker" class="session-date-picker hidden"></div><p class="muted" id="sessionDateHint">All dates between the start and end dates will be included.</p>
+            <div id="sessionDatePicker" class="session-date-picker dashboard-calendar hidden" aria-label="Choose individual session dates"></div><p class="muted" id="sessionDateHint">All dates between the start and end dates will be included.</p>
           </section>
-          <section class="prescription-form-section" id="sessionScheduleSection" hidden><div class="prescription-section-heading"><span class="prescription-step">03</span><div><h4>Therapy schedule and charges</h4><p>Add one or more therapies and timings for each selected date. Use + in therapy or time to add another row for that date.</p></div></div>
-            <div class="table-wrap panchakarma-editor-wrap"><table class="panchakarma-editor-table"><thead><tr><th>Date</th><th>Therapy name</th><th>Time</th><th>Therapist ID</th><th>Charges (₹)</th><th></th></tr></thead><tbody id="sessionScheduleRows"></tbody></table></div>
+          <section class="prescription-form-section" id="sessionScheduleSection" hidden><div class="prescription-section-heading"><span class="prescription-step">03</span><div><h4>Therapy schedule and charges</h4><p>Choose to browse therapies by category or enter a custom name. Use + in therapy or time to add another row; use − to remove a therapy from that date.</p></div></div>
+            <div class="table-wrap panchakarma-editor-wrap"><table class="panchakarma-editor-table"><thead><tr><th>Date</th><th>Therapy name</th><th>Time</th><th>Therapist ID</th><th>Charges (₹)</th></tr></thead><tbody id="sessionScheduleRows"></tbody></table></div>
             <div class="panchakarma-total-preview"><span>Session total</span><strong id="sessionTotal">₹0.00</strong></div>
           </section>
-          <datalist id="panchakarmaTherapyOptions"></datalist>
           <div class="prescription-form-actions"><span>Saving creates a printable session record and adds its bill to Bills.</span><button class="btn primary" id="savePanchakarmaSession" type="submit">Save session &amp; generate bill</button></div>
         </form>
       </section>
@@ -46,6 +48,11 @@
       <section class="panel hidden" id="therapyCataloguePanel"><div class="panel-head"><div><h3>Therapy list</h3><p class="muted" id="therapySubtitle">Browse Panchakarma procedures and therapies</p></div><input id="therapySearch" class="search-input" type="search" placeholder="Search therapies…" aria-label="Search therapies"></div><div id="therapyCatalogue" class="therapy-accordion" aria-live="polite"><p class="empty">Loading therapies…</p></div></section>
     </main>
   </div>
-  <script src="/js/common.js"></script><script src="/js/panchakarma.js?v=panchakarma-sessions-v1"></script>
+  <dialog id="sessionTherapyDialog" class="therapy-picker-dialog" aria-labelledby="sessionTherapyTitle">
+    <div class="therapy-picker-header"><div><h2 id="sessionTherapyTitle">Choose a therapy</h2><p class="muted">Browse categories or search the therapy hierarchy.</p></div><button class="icon-btn" id="closeSessionTherapyDialog" type="button" aria-label="Close therapy selector">✕</button></div>
+    <input id="sessionTherapySearch" class="search-input" type="search" placeholder="Search therapies…" aria-label="Search therapy catalogue">
+    <div id="sessionTherapyTree" class="therapy-accordion therapy-picker-tree" aria-live="polite"><p class="empty">Loading therapies…</p></div>
+  </dialog>
+  <script src="/js/common.js"></script><script src="/js/panchakarma.js?v=panchakarma-sessions-v3"></script>
 </body>
 </html>

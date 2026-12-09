@@ -28,8 +28,10 @@
     <div id="dashboardAppointmentDetails" class="appointment-detail-grid">
       <p><strong>Date</strong><span id="dashboardAppointmentDate"></span></p>
       <p><strong>Visit type</strong><span id="dashboardAppointmentType"></span></p>
-      <p class="appointment-detail-notes"><strong>Notes</strong><span id="dashboardAppointmentNotes"></span></p>
+      <p id="dashboardAppointmentNotesRow" class="appointment-detail-notes"><strong>Notes</strong><span id="dashboardAppointmentNotes"></span></p>
+      <p id="dashboardSessionTherapiesRow" class="appointment-detail-notes" hidden><strong>Therapies for this day</strong><span id="dashboardSessionTherapies"></span></p>
       <a id="dashboardAppointmentPatientLink" class="prescription-action" href="#">Open patient record</a>
+      <a id="dashboardSessionLink" class="prescription-action" href="#" hidden>View Panchakarma session</a>
     </div>
     <form id="dashboardAppointmentEditForm" class="appointment-edit-form" hidden>
       <label>Appointment date<input name="scheduledDate" type="date" required></label>
@@ -44,4 +46,4 @@
     </footer>
   </div>
 </dialog>
-</main></div><script src="/js/common.js?v=bills-navigation"></script><script src="/js/dashboard.js?v=appointments"></script></body></html>
+</main></div><script src="/js/common.js?v=bills-navigation"></script><script src="/js/dashboard.js?v=appointments-panchakarma"></script></body></html>

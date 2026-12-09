@@ -70,21 +70,25 @@ function renderDashboardAppointments(appointments) {
   host.innerHTML = sortedAppointments.map(appointment => {
     const patient = appointment.patient || {};
     const patientName = patient.name || "Patient";
-    const visitType = appointment.type === "session" ? "Session" : "Appointment";
+    const isPanchakarmaSession = appointment.source === "panchakarma";
+    const visitType = isPanchakarmaSession ? "Panchakarma session" : appointment.type === "session" ? "Session" : "Appointment";
     const overdue = appointment.scheduledDate < localDateString();
     const date = appointmentDateParts(appointment.scheduledDate);
     const appointmentId = escapeHTML(appointment._id);
+    const sessionTherapies = (appointment.therapies || []).map(therapy =>
+      `${therapy.therapyName}${therapy.time ? ` · ${therapy.time}` : ""}`
+    ).join("; ");
     return `
       <article class="upcoming-appointment-card${overdue ? " overdue" : ""}">
         <button class="upcoming-appointment-main" type="button" data-view-appointment="${appointmentId}" aria-label="View ${escapeHTML(visitType.toLowerCase())} for ${escapeHTML(patientName)} on ${escapeHTML(formatAppointmentDate(appointment.scheduledDate))}">
           <span class="upcoming-date-badge"><small>${escapeHTML(formatAppointmentDate(appointment.scheduledDate, { weekday: "short" }))}</small><strong>${date.getDate()}</strong></span>
-          <span class="upcoming-appointment-copy"><strong>${escapeHTML(patientName)}</strong><small>${overdue ? "Past due · " : ""}${escapeHTML(visitType)} · ${escapeHTML(formatAppointmentDate(appointment.scheduledDate))}</small>${appointment.notes ? `<span class="upcoming-appointment-note">${escapeHTML(appointment.notes)}</span>` : ""}</span>
+          <span class="upcoming-appointment-copy"><strong>${escapeHTML(patientName)}</strong><small>${overdue ? "Past due · " : ""}${escapeHTML(visitType)} · ${escapeHTML(formatAppointmentDate(appointment.scheduledDate))}</small>${isPanchakarmaSession ? `<span class="upcoming-appointment-note"><strong>Therapies:</strong> ${escapeHTML(sessionTherapies)}</span>` : appointment.notes ? `<span class="upcoming-appointment-note">${escapeHTML(appointment.notes)}</span>` : ""}</span>
         </button>
-        <div class="upcoming-appointment-actions">
+        ${isPanchakarmaSession ? "" : `<div class="upcoming-appointment-actions">
           <button type="button" class="prescription-action" data-edit-appointment="${appointmentId}" aria-label="Edit or reschedule ${escapeHTML(patientName)}">Edit</button>
           <button type="button" class="prescription-action appointment-complete" data-complete-appointment="${appointmentId}" aria-label="Mark ${escapeHTML(patientName)} ${escapeHTML(visitType.toLowerCase())} completed">Complete</button>
           <button type="button" class="prescription-action danger" data-delete-appointment="${appointmentId}" aria-label="Delete ${escapeHTML(patientName)} appointment">Delete</button>
-        </div>
+        </div>`}
       </article>
     `;
   }).join("");
@@ -94,6 +98,7 @@ function showDashboardAppointment(appointment, editing = false) {
   const dialog = document.getElementById("dashboardAppointmentDialog");
   const editForm = document.getElementById("dashboardAppointmentEditForm");
   const patient = appointment.patient || {};
+  const isPanchakarmaSession = appointment.source === "panchakarma";
   activeDashboardAppointment = appointment;
 
   document.getElementById("dashboardAppointmentTitle").textContent =
@@ -102,15 +107,23 @@ function showDashboardAppointment(appointment, editing = false) {
     `${patient.name || "Patient"}${patient.patientNumber ? ` · ${patient.patientNumber}` : ""}`;
   document.getElementById("dashboardAppointmentDate").textContent = formatAppointmentDate(appointment.scheduledDate);
   document.getElementById("dashboardAppointmentType").textContent =
-    appointment.type === "session" ? "Session" : "Appointment";
+    isPanchakarmaSession ? "Panchakarma session" : appointment.type === "session" ? "Session" : "Appointment";
   document.getElementById("dashboardAppointmentNotes").textContent = appointment.notes || "No notes";
+  document.getElementById("dashboardAppointmentNotesRow").hidden = isPanchakarmaSession;
+  document.getElementById("dashboardSessionTherapiesRow").hidden = !isPanchakarmaSession;
+  document.getElementById("dashboardSessionTherapies").textContent = (appointment.therapies || [])
+    .map(therapy => `${therapy.therapyName}${therapy.time ? ` · ${therapy.time}` : ""}${therapy.therapistId ? ` · Therapist: ${therapy.therapistId}` : ""}`)
+    .join("; ");
   document.getElementById("dashboardAppointmentPatientLink").href =
     `/patient-details.html?id=${encodeURIComponent(patient._id || appointment.patient)}`;
+  const sessionLink = document.getElementById("dashboardSessionLink");
+  sessionLink.hidden = !isPanchakarmaSession;
+  if (isPanchakarmaSession) sessionLink.href = `/panchakarma-session-view.html?id=${encodeURIComponent(appointment.sessionId)}`;
   document.getElementById("dashboardAppointmentDetails").hidden = editing;
   editForm.hidden = !editing;
-  document.getElementById("editDashboardAppointment").hidden = editing;
-  document.getElementById("cancelDashboardAppointmentEdit").hidden = !editing;
-  document.getElementById("saveDashboardAppointment").hidden = !editing;
+  document.getElementById("editDashboardAppointment").hidden = editing || isPanchakarmaSession;
+  document.getElementById("cancelDashboardAppointmentEdit").hidden = !editing || isPanchakarmaSession;
+  document.getElementById("saveDashboardAppointment").hidden = !editing || isPanchakarmaSession;
   document.getElementById("dashboardAppointmentAlert").classList.add("hidden");
 
   if (editing) {
