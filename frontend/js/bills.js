@@ -5,6 +5,7 @@ const prescriptionItemsHost = document.getElementById("prescriptionItems");
 const includeInVisitInput = document.getElementById("includeInVisit");
 const addPrescriptionInput = document.getElementById("addPrescription");
 let allBills = [];
+let allMedicines = [];
 let editingBillId = null;
 
 document.getElementById("showNewBill").addEventListener("click", openNewBill);
@@ -56,6 +57,7 @@ if (requireLogin()) initializeBills();
 async function initializeBills() {
   try {
     const [patients, bills] = await Promise.all([api("/patients"), api("/bills")]);
+    await loadBillMedicineCatalogue();
     const patientSelect = document.getElementById("billPatientSelect");
     patients.forEach(patient => {
       const option = document.createElement("option");
