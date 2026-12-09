@@ -16,14 +16,7 @@ if (requireLogin()) initPatients();
 async function initPatients() {
   patientForm.elements.dateOfBirth.addEventListener("input", formatDateOfBirthInput);
   patientForm.elements.gender.addEventListener("change", updateMenstrualHistoryField);
-  try {
-    await loadDiseaseCatalogue();
-  } catch (error) {
-    showAlert("alert", error.message);
-    document.querySelectorAll(".disease-picker-toggle").forEach(button => {
-      button.disabled = true;
-    });
-  }
+  // Disease history is now recorded from the patient's Past history section.
   if (location.hash === "#add") openAddPatient();
   await loadPatients();
 }
@@ -246,11 +239,6 @@ function openEditPatient(patient) {
   updateMenstrualHistoryField();
   patientForm.elements.mobile.value = patient.mobile || "";
   patientForm.elements.address.value = patient.address || "";
-  setDiseasePickerValue("pastHistoryDisease", patient.pastHistoryDisease);
-  patientForm.elements.pastHistory.value = patient.pastHistory || "";
-  setDiseasePickerValue("familyHistoryDisease", patient.familyHistoryDisease);
-  patientForm.elements.familyHistory.value = patient.familyHistory || "";
-  patientForm.elements.notes.value = patient.notes || "";
   setPatientFormMode(true);
   addPanel.classList.remove("hidden");
   addPanel.scrollIntoView({ behavior: "smooth", block: "start" });
