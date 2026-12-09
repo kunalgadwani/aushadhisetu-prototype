@@ -306,7 +306,7 @@ function validatePastHistoryDetails(details) {
   const limits = {
     pastHistoryDisease: 200, pastHistory: 2000,
     familyHistoryDisease: 200, familyHistory: 2000,
-    notes: 2000, height: 20, heightUnit: 10, weight: 20, bloodPressure: 30, spo2: 20, bloodGroup: 20
+    notes: 2000, menstrualObstetricalHistory: 2000, height: 20, heightUnit: 10, weight: 20, bloodPressure: 30, spo2: 20, bloodGroup: 20
   };
   if (!details || typeof details !== "object" || Array.isArray(details) ||
       Object.keys(details).some(field => !Object.prototype.hasOwnProperty.call(limits, field))) return null;
@@ -325,7 +325,7 @@ router.get("/:id/past-history", async (req, res) => {
     const patient = await Patient.findOne({
       _id: req.params.id,
       clinicId: req.doctor.clinicId
-    }).select("pastHistoryDetails pastHistoryDisease pastHistory familyHistoryDisease familyHistory").lean();
+    }).select("gender menstrualObstetricalHistory pastHistoryDetails pastHistoryDisease pastHistory familyHistoryDisease familyHistory").lean();
     if (!patient) return res.status(404).json({ message: "Patient not found." });
     const saved = patient.pastHistoryDetails || {};
     res.json({
@@ -334,6 +334,7 @@ router.get("/:id/past-history", async (req, res) => {
       familyHistoryDisease: saved.familyHistoryDisease ?? patient.familyHistoryDisease ?? "",
       familyHistory: saved.familyHistory ?? patient.familyHistory ?? "",
       notes: saved.notes ?? patient.notes ?? "",
+      menstrualObstetricalHistory: patient.gender === "Female" ? (saved.menstrualObstetricalHistory ?? patient.menstrualObstetricalHistory ?? "") : "",
       height: saved.height ?? "",
       heightUnit: saved.heightUnit ?? "cm",
       weight: saved.weight ?? "",
@@ -352,6 +353,13 @@ router.put("/:id/past-history", async (req, res) => {
   const details = validatePastHistoryDetails(req.body);
   if (!details) return res.status(400).json({ message: "Enter valid text for each past history and measurement field." });
   try {
+    const existingPatient = await Patient.findOne({
+      _id: req.params.id,
+      clinicId: req.doctor.clinicId
+    }).select("gender");
+    if (!existingPatient) return res.status(404).json({ message: "Patient not found." });
+    if (existingPatient.gender !== "Female") details.menstrualObstetricalHistory = "";
+
     const patient = await Patient.findOneAndUpdate(
       { _id: req.params.id, clinicId: req.doctor.clinicId },
       { $set: { pastHistoryDetails: details } },
