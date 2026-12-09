@@ -22,6 +22,9 @@ billDialog.addEventListener("click", event => {
 if (requireLogin()) initPrescriptionView();
 
 async function initPrescriptionView() {
+  if (localStorage.getItem("as_role") === "receptionist") {
+    document.getElementById("openBillDialog").hidden = true;
+  }
   if (!prescriptionId) {
     showAlert("prescriptionViewAlert", "Select a prescription from the prescription list.");
     prescriptionContent.innerHTML = '<p class="muted">Prescription details are unavailable.</p>';

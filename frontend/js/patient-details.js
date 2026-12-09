@@ -139,28 +139,21 @@ async function initPatientDetails() {
   try {
     const encodedId = encodeURIComponent(patientId);
     const patient = await api(`/patients/${encodedId}`);
-    if (localStorage.getItem("as_role") === "receptionist") {
-      document.getElementById("openPariksha").hidden = true;
+    const receptionist = localStorage.getItem("as_role") === "receptionist";
+    if (receptionist) {
       document.getElementById("bookNextAppointment").hidden = true;
       document.getElementById("newVisitLink").hidden = true;
       document.getElementById("newSessionLink").hidden = true;
-      document.querySelector(".patient-record-panel").hidden = true;
-      document.getElementById("patientProfile").innerHTML = `
-        <div class="patient-profile-heading"><div><p class="eyebrow">PATIENT CONTACT</p><h2>${escapeHTML(patient.name || "Patient")}</h2></div></div>
-        <div class="patient-profile-grid">
-          <p><strong>Age</strong><span>${escapeHTML(formatPatientAge(patient.age))}</span></p>
-          <p><strong>Gender</strong><span>${escapeHTML(patient.gender || "—")}</span></p>
-          <p><strong>Mobile number</strong><span>${escapeHTML(patient.mobile || "—")}</span></p>
-        </div>`;
-      document.title = `${patient.name} — AushadhiSetu`;
-      return;
+      document.getElementById("savePariksha").hidden = true;
     }
     const visits = await api(`/patients/${encodedId}/prescriptions`);
     renderPatient(patient);
     const newSessionUrl = new URL("/panchakarma.html", location.origin);
     newSessionUrl.searchParams.set("patientId", patientId);
-    document.getElementById("newSessionLink").href = `${newSessionUrl.pathname}${newSessionUrl.search}`;
-    document.getElementById("newSessionLink").classList.remove("hidden");
+    if (!receptionist) {
+      document.getElementById("newSessionLink").href = `${newSessionUrl.pathname}${newSessionUrl.search}`;
+      document.getElementById("newSessionLink").classList.remove("hidden");
+    }
     document.getElementById("appointmentBookingPatient").textContent = patient.name;
     document.getElementById("bookNextAppointment").disabled = false;
     document.getElementById("openPariksha").disabled = false;
@@ -233,6 +226,11 @@ function renderParikshaChart(savedDetails) {
       </section>
     `).join("")}
   </div>`;
+  if (localStorage.getItem("as_role") === "receptionist") {
+    parikshaSections.querySelectorAll("select").forEach(select => {
+      select.disabled = true;
+    });
+  }
 }
 
 async function savePariksha(event) {
@@ -296,6 +294,7 @@ function formatPatientHistory(disease, description) {
 
 function renderPatientVisits(visits) {
   const host = document.getElementById("patientVisits");
+  const receptionist = localStorage.getItem("as_role") === "receptionist";
   host.innerHTML = visits.length ? visits.map(visit => {
     if (visit.recordType === "bill") {
       return `
@@ -311,8 +310,7 @@ function renderPatientVisits(visits) {
           </div>
           <div class="patient-visit-actions">
             <a class="prescription-action" href="${withReturnTo(`/prescription-bill.html?id=${encodeURIComponent(visit._id)}`, patientDetailsReturnUrl)}">View bill</a>
-            <a class="prescription-action" href="/bills.html?editId=${encodeURIComponent(visit._id)}">Edit bill</a>
-            <button type="button" class="prescription-action danger" data-delete-visit="${escapeHTML(visit._id)}" data-record-type="bill" data-has-bill="true">Delete bill</button>
+            ${receptionist ? "" : `<a class="prescription-action" href="/bills.html?editId=${encodeURIComponent(visit._id)}">Edit bill</a><button type="button" class="prescription-action danger" data-delete-visit="${escapeHTML(visit._id)}" data-record-type="bill" data-has-bill="true">Delete bill</button>`}
           </div>
         </details>
       `;
@@ -341,11 +339,11 @@ function renderPatientVisits(visits) {
         </div>
         <div class="patient-visit-actions">
           ${visit.medicines?.length
-            ? `<a class="prescription-action" href="${withReturnTo(`/prescription-view.html?id=${encodeURIComponent(visit._id)}`, patientDetailsReturnUrl)}">View prescription</a><a class="prescription-action" href="${patientPrescriptionEditUrl(visit._id)}">Edit</a>`
+            ? `<a class="prescription-action" href="${withReturnTo(`/prescription-view.html?id=${encodeURIComponent(visit._id)}`, patientDetailsReturnUrl)}">View prescription</a>${receptionist ? "" : `<a class="prescription-action" href="${patientPrescriptionEditUrl(visit._id)}">Edit</a>`}`
             : visit.bill?.billNumber
-              ? `<a class="prescription-action" href="${withReturnTo(`/prescription-bill.html?id=${encodeURIComponent(visit._id)}`, patientDetailsReturnUrl)}">View bill</a><a class="prescription-action" href="/bills.html?editId=${encodeURIComponent(visit._id)}">Edit bill</a>`
+              ? `<a class="prescription-action" href="${withReturnTo(`/prescription-bill.html?id=${encodeURIComponent(visit._id)}`, patientDetailsReturnUrl)}">View bill</a>${receptionist ? "" : `<a class="prescription-action" href="/bills.html?editId=${encodeURIComponent(visit._id)}">Edit bill</a>`}`
               : ""}
-          <button type="button" class="prescription-action danger" data-delete-visit="${escapeHTML(visit._id)}" data-record-type="visit" data-has-bill="${Boolean(visit.bill?.billNumber)}">Delete</button>
+          ${receptionist ? "" : `<button type="button" class="prescription-action danger" data-delete-visit="${escapeHTML(visit._id)}" data-record-type="visit" data-has-bill="${Boolean(visit.bill?.billNumber)}">Delete</button>`}
         </div>
       </details>
     `;

@@ -7,7 +7,8 @@ const diseasePickers = [];
 const addPanel = document.getElementById("addPanel");
 const patientForm = document.getElementById("patientForm");
 const patientRows = document.getElementById("patientRows");
-document.getElementById("showAdd").addEventListener("click", openAddPatient);
+const showAddButton = document.getElementById("showAdd");
+if (showAddButton) showAddButton.addEventListener("click", openAddPatient);
 document.getElementById("closeAdd").addEventListener("click", closePatientForm);
 document.getElementById("searchPatients").addEventListener("input", renderPatients);
 patientRows.addEventListener("click", handlePatientAction);
@@ -15,9 +16,9 @@ if (requireLogin()) initPatients();
 
 async function initPatients() {
   if (localStorage.getItem("as_role") === "receptionist") {
-    document.getElementById("showAdd").hidden = true;
+    if (showAddButton) showAddButton.hidden = true;
     addPanel.hidden = true;
-    document.getElementById("patientSubtitle").textContent = "Basic patient contact directory";
+    document.getElementById("patientSubtitle").textContent = "Patient records in your clinic";
   }
   patientForm.elements.dateOfBirth.addEventListener("input", formatDateOfBirthInput);
   patientForm.elements.gender.addEventListener("change", updateMenstrualHistoryField);
@@ -29,7 +30,7 @@ async function initPatients() {
       button.disabled = true;
     });
   }
-  if (location.hash === "#add") openAddPatient();
+  if (location.hash === "#add" && localStorage.getItem("as_role") !== "receptionist") openAddPatient();
   await loadPatients();
 }
 
