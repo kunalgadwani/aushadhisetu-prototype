@@ -6,6 +6,7 @@ const includeInVisitInput = document.getElementById("includeInVisit");
 const addPrescriptionInput = document.getElementById("addPrescription");
 let allBills = [];
 let editingBillId = null;
+let medicineCatalogue = [];
 
 document.getElementById("showNewBill").addEventListener("click", openNewBill);
 document.getElementById("closeBillForm").addEventListener("click", closeBillForm);
@@ -54,6 +55,7 @@ billForm.addEventListener("submit", saveBill);
 if (requireLogin()) initializeBills();
 
 async function initializeBills() {
+  await loadBillMedicineCatalogue();
   const receptionist = localStorage.getItem("as_role") === "receptionist";
   if (receptionist) {
     document.getElementById("billLinkOptions").hidden = true;
@@ -160,12 +162,51 @@ function addBillItemRow(item = {}) {
   const row = document.createElement("div");
   row.className = "bill-line-row";
   row.innerHTML = `
-    <label>${localStorage.getItem("as_role") === "receptionist" ? "Medicine" : "Item"}<input data-bill-name maxlength="150" value="${escapeHTML(item.name || "")}" placeholder="${localStorage.getItem("as_role") === "receptionist" ? "Medicine name" : "Medicine or service"}"></label>
+    <label>${localStorage.getItem("as_role") === "receptionist" ? "Medicine" : "Item"}<input data-bill-name list="billMedicineCatalogue" maxlength="150" value="${escapeHTML(item.name || "")}" placeholder="${localStorage.getItem("as_role") === "receptionist" ? "Search medicines…" : "Medicine or service"}" autocomplete="off"></label>
     <label>Details<input data-bill-details maxlength="2000" value="${escapeHTML(item.details || "")}" placeholder="Optional details"></label>
     <label>Amount (INR)<input data-bill-price type="number" min="0" max="1000000000" step="0.01" value="${escapeHTML(item.price ?? "")}" placeholder="0.00"></label>
     <button class="prescription-action danger" type="button" data-remove-bill-item aria-label="Remove bill item">Remove</button>
   `;
   billItemsHost.appendChild(row);
+  const nameInput = row.querySelector("[data-bill-name]");
+  nameInput.addEventListener("change", () => {
+    const selected = medicineCatalogue.find(medicine =>
+      medicine.name.toLocaleLowerCase() === nameInput.value.trim().toLocaleLowerCase()
+    );
+    if (!selected) return;
+    nameInput.value = selected.name;
+    const detailsInput = row.querySelector("[data-bill-details]");
+    const priceInput = row.querySelector("[data-bill-price]");
+    if (!detailsInput.value && selected.unit) detailsInput.value = selected.unit;
+    if (!priceInput.value && Number.isFinite(Number(selected.price))) {
+      priceInput.value = Number(selected.price).toFixed(2);
+    }
+  });
+}
+
+async function loadBillMedicineCatalogue() {
+  const list = document.createElement("datalist");
+  list.id = "billMedicineCatalogue";
+  document.body.appendChild(list);
+  try {
+    const response = await fetch("/data/medicines.json");
+    if (!response.ok) throw new Error("Medicine catalogue is unavailable.");
+    const medicines = await response.json();
+    if (!Array.isArray(medicines)) throw new Error("Medicine catalogue has an invalid format.");
+    medicineCatalogue = medicines.filter(medicine =>
+      medicine && typeof medicine.name === "string" && medicine.name.trim()
+    );
+    list.replaceChildren();
+    medicineCatalogue.forEach(medicine => {
+      const option = document.createElement("option");
+      option.value = medicine.name;
+      option.label = [medicine.category, medicine.unit].filter(Boolean).join(" · ");
+      list.appendChild(option);
+    });
+  } catch (error) {
+    medicineCatalogue = [];
+    showAlert("billAlert", "The shared medicine list could not be loaded. You can still enter bill items manually.");
+  }
 }
 
 function addPrescriptionItemRow(item = {}) {

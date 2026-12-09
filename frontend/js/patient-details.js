@@ -141,18 +141,34 @@ async function initPatientDetails() {
     const patient = await api(`/patients/${encodedId}`);
     const receptionist = localStorage.getItem("as_role") === "receptionist";
     if (receptionist) {
-      document.getElementById("bookNextAppointment").hidden = true;
-      document.getElementById("newVisitLink").hidden = true;
-      document.getElementById("newSessionLink").hidden = true;
-      document.getElementById("savePariksha").hidden = true;
-    }
-    if (receptionist) {
       document.getElementById("openPariksha").hidden = true;
       document.getElementById("bookNextAppointment").hidden = true;
       document.getElementById("newVisitLink").hidden = true;
       document.getElementById("newSessionLink").hidden = true;
-      document.querySelector(".patient-record-panel")?.remove();
+      document.getElementById("savePariksha").hidden = true;
+
+      // Receptionists can view billing history, but not clinical visits or sessions.
+      document.querySelectorAll('[data-patient-record-tab="visits"], [data-patient-record-tab="sessions"]').forEach(tab => {
+        tab.hidden = true;
+        tab.classList.add("hidden");
+      });
+      document.querySelectorAll('[data-patient-record-panel="visits"], [data-patient-record-panel="sessions"]').forEach(panel => {
+        panel.hidden = true;
+        panel.classList.add("hidden");
+      });
+      document.querySelectorAll("[data-patient-record-tab]").forEach(tab => {
+        tab.classList.remove("active");
+        tab.setAttribute("aria-pressed", "false");
+      });
+      const billsTab = document.querySelector('[data-patient-record-tab="bills"]');
+      billsTab?.classList.add("active");
+      billsTab?.setAttribute("aria-pressed", "true");
+      const billsPanel = document.querySelector('[data-patient-record-panel="bills"]');
+      if (billsPanel) billsPanel.hidden = false;
+
       renderPatient(patient);
+      const billRecords = await api("/bills");
+      renderPatientBills(billRecords.filter(record => record.patient?._id === patientId));
       document.title = `${patient.name} — AushadhiSetu`;
       return;
     }
