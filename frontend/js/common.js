@@ -49,20 +49,33 @@ const savedDoctor = () => {
 function setSession(data) {
   localStorage.setItem("as_token", data.token);
   localStorage.setItem("as_doctor", JSON.stringify(data.doctor));
-  if (data.receptionist) localStorage.setItem("as_role", "receptionist");
-  else if (data.role) localStorage.setItem("as_role", data.role);
-  else if (!localStorage.getItem("as_role")) localStorage.setItem("as_role", "doctor");
+  if (data.receptionist) {
+    localStorage.setItem("as_receptionist", JSON.stringify(data.receptionist));
+    localStorage.setItem("as_role", "receptionist");
+  } else {
+    localStorage.removeItem("as_receptionist");
+    if (data.role) localStorage.setItem("as_role", data.role);
+    else if (!localStorage.getItem("as_role")) localStorage.setItem("as_role", "doctor");
+  }
 }
 function logout() {
   localStorage.removeItem("as_token");
   localStorage.removeItem("as_doctor");
+  localStorage.removeItem("as_receptionist");
   localStorage.removeItem("as_role");
   window.location.href = "/";
 }
+function savedReceptionist() {
+  try { return JSON.parse(localStorage.getItem("as_receptionist") || "null"); } catch { return null; }
+}
 function updateSidebarDoctor(doctor) {
-  document.querySelectorAll("#sideName").forEach(el => el.textContent = doctor?.name || "Doctor");
-  document.querySelectorAll("#sideClinic").forEach(el => el.textContent = doctor?.clinicId || "Clinic");
-  document.querySelectorAll("#sideAvatar").forEach(el => el.textContent = (doctor?.name || "D").charAt(0).toUpperCase());
+  const isReceptionist = localStorage.getItem("as_role") === "receptionist";
+  const receptionist = savedReceptionist();
+  const displayName = isReceptionist ? receptionist?.name || "Receptionist" : doctor?.name || "Doctor";
+  const displaySubtitle = isReceptionist ? "Receptionist" : doctor?.clinicId || "Clinic";
+  document.querySelectorAll("#sideName").forEach(el => el.textContent = displayName);
+  document.querySelectorAll("#sideClinic").forEach(el => el.textContent = displaySubtitle);
+  document.querySelectorAll("#sideAvatar").forEach(el => el.textContent = displayName.charAt(0).toUpperCase());
 }
 document.querySelectorAll(".sidebar nav").forEach(nav => {
   let billsLink = nav.querySelector('a[href="/bills.html"]');
@@ -350,7 +363,7 @@ const referenceLinks = [
   { label: "Symptoms", dataset: "symptoms", icon: "⌕" },
   { label: "Tests", dataset: "tests", icon: "▣" }
 ];
-document.querySelectorAll(".side-doctor").forEach(profile => {
+if (localStorage.getItem("as_role") !== "receptionist") document.querySelectorAll(".side-doctor").forEach(profile => {
   const link = document.createElement("a");
   link.className = `${profile.className} side-doctor-link`;
   link.href = "/profile.html";
@@ -528,5 +541,11 @@ if (localStorage.getItem("as_role") === "receptionist") {
       "/panchakarma.html",
       "/reference.html?dataset=medicines"
     ].includes(link.getAttribute("href"));
+  });
+  document.querySelectorAll(".side-doctor-link").forEach(link => {
+    const profile = document.createElement("div");
+    profile.className = link.className.replace("side-doctor-link", "").trim();
+    profile.innerHTML = link.innerHTML;
+    link.replaceWith(profile);
   });
 }
