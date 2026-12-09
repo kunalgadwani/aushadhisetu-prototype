@@ -156,6 +156,10 @@ async function initPatientDetails() {
         panel.hidden = true;
         panel.classList.add("hidden");
       });
+      document.querySelectorAll("[data-patient-record-tab]").forEach(tab => {
+        tab.classList.remove("active");
+        tab.setAttribute("aria-pressed", "false");
+      });
       const billsTab = document.querySelector('[data-patient-record-tab="bills"]');
       billsTab?.classList.add("active");
       billsTab?.setAttribute("aria-pressed", "true");
