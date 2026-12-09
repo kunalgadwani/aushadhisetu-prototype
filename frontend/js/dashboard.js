@@ -56,15 +56,20 @@ function formatAppointmentDate(value, options = { day: "numeric", month: "long",
   return new Intl.DateTimeFormat("en-IN", options).format(appointmentDateParts(value));
 }
 
-function renderWaitingPatients() {
+function renderWaitingPatients(patients = []) {
   const host = document.getElementById("waitingPatients");
   const count = document.getElementById("waitingPatientCount");
-  if (count) count.textContent = "0";
-  if (host) {
-    host.innerHTML = '<div class="upcoming-empty" role="status"><span class="upcoming-empty-icon" aria-hidden="true">◷</span><strong>No patients waiting</strong><p>Patients will appear here when the waiting-room check-in feature is added.</p></div>';
-  }
+  if (count) count.textContent = String(patients.length);
+  if (!host) return;
+  host.innerHTML = patients.length ? patients.map(patient => `
+    <div class="person-row waiting-patient-row">
+      <div class="person-main"><div class="avatar">${escapeHTML((patient.name || "P").charAt(0).toUpperCase())}</div>
+        <div><strong>${escapeHTML(patient.name || "Patient")}</strong><small>${escapeHTML(patient.patientNumber || "")}${patient.mobile ? " · " + escapeHTML(patient.mobile) : ""}</small></div>
+      </div>
+      <span class="person-meta">Waiting</span>
+    </div>
+  `).join("") : '<div class="upcoming-empty" role="status"><span class="upcoming-empty-icon" aria-hidden="true">◷</span><strong>No patients waiting</strong><p>Receptionist check-ins will appear here.</p></div>';
 }
-
 function renderDashboardAppointments(appointments) {
   renderWaitingPatients();
   const host = document.getElementById("upcomingAppointments");
