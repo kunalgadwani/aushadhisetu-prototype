@@ -6,6 +6,7 @@ const includeInVisitInput = document.getElementById("includeInVisit");
 const addPrescriptionInput = document.getElementById("addPrescription");
 let allBills = [];
 let allMedicines = [];
+let allUnits = [];
 let editingBillId = null;
 
 document.getElementById("showNewBill").addEventListener("click", openNewBill);
@@ -57,7 +58,7 @@ if (requireLogin()) initializeBills();
 async function initializeBills() {
   try {
     const [patients, bills] = await Promise.all([api("/patients"), api("/bills")]);
-    await loadBillMedicineCatalogue();
+    await Promise.all([loadBillMedicineCatalogue(), loadBillUnitCatalogue()]);
     const patientSelect = document.getElementById("billPatientSelect");
     patients.forEach(patient => {
       const option = document.createElement("option");
@@ -83,6 +84,18 @@ async function loadBillMedicineCatalogue() {
   const medicines = await response.json();
   if (!Array.isArray(medicines)) throw new Error("The medicine catalogue has an invalid format.");
   allMedicines = medicines.filter(item => item && typeof item.name === "string" && item.name.trim());
+}
+
+async function loadBillUnitCatalogue() {
+  const response = await fetch("/data/units.json");
+  if (!response.ok) throw new Error("Could not load the unit options.");
+  const units = await response.json();
+  if (!Array.isArray(units)) throw new Error("The unit options have an invalid format.");
+  allUnits = units.filter(unit =>
+    unit && typeof unit.unit_name === "string" &&
+    ["hindi", "english", "marathi"].includes(unit.category) &&
+    unit.sub_category !== "with"
+  );
 }
 
 function openNewBill() {
@@ -155,6 +168,7 @@ function updateBillOptions() {
 function addBillItemRow(item = {}) {
   const row = document.createElement("div");
   row.className = "bill-line-row";
+  const parsedDetails = parseBillItemDetails(item.details || "");
   row.innerHTML = `
     <label>Item
       <div class="medicine-picker bill-medicine-picker">
@@ -165,12 +179,87 @@ function addBillItemRow(item = {}) {
         </div>
       </div>
     </label>
-    <label>Details<input data-bill-details maxlength="2000" value="${escapeHTML(item.details || "")}" placeholder="Optional details"></label>
+    <label>Details
+      <div class="bill-details-picker">
+        <input data-bill-details maxlength="2000" value="${escapeHTML(parsedDetails.details)}" placeholder="Optional details">
+        <div class="bill-unit-picker">
+          <button type="button" class="unit-trigger" data-bill-unit-trigger aria-label="Choose details unit" aria-haspopup="true" aria-expanded="false">${escapeHTML(parsedDetails.unit || "Unit")}</button>
+          <div class="unit-dropdown hidden">
+            <div class="unit-tabs" role="tablist" aria-label="Unit language">
+              <button type="button" class="unit-tab active" role="tab" aria-selected="true" data-category="hindi">Hindi</button>
+              <button type="button" class="unit-tab" role="tab" aria-selected="false" data-category="english">English</button>
+              <button type="button" class="unit-tab" role="tab" aria-selected="false" data-category="marathi">Marathi</button>
+            </div>
+            <div class="unit-options"></div>
+          </div>
+        </div>
+      </div>
+    </label>
     <label>Amount (INR)<input data-bill-price type="number" min="0" max="1000000000" step="0.01" value="${escapeHTML(item.price ?? "")}" placeholder="0.00"></label>
     <button class="prescription-action danger" type="button" data-remove-bill-item aria-label="Remove bill item">Remove</button>
   `;
   billItemsHost.appendChild(row);
   initializeBillMedicinePicker(row);
+  initializeBillUnitPicker(row);
+}
+
+function parseBillItemDetails(value) {
+  const details = String(value || "");
+  const match = details.match(/^(.*) \\(([^()]*)\\)$/);
+  if (match && allUnits.some(unit => unit.unit_name === match[2])) {
+    return { details: match[1], unit: match[2] };
+  }
+  if (allUnits.some(unit => unit.unit_name === details)) return { details: "", unit: details };
+  return { details, unit: "" };
+}
+
+function initializeBillUnitPicker(row) {
+  const picker = row.querySelector(".bill-unit-picker");
+  const trigger = picker.querySelector(".unit-trigger");
+  const dropdown = picker.querySelector(".unit-dropdown");
+  trigger.addEventListener("click", () => {
+    const isOpen = !dropdown.classList.contains("hidden");
+    closeBillUnitDropdowns(dropdown);
+    dropdown.classList.toggle("hidden", isOpen);
+    trigger.setAttribute("aria-expanded", String(!isOpen));
+    if (!isOpen) renderBillUnitOptions(dropdown, "hindi");
+  });
+  picker.querySelectorAll(".unit-tab").forEach(tab => {
+    tab.addEventListener("click", () => renderBillUnitOptions(dropdown, tab.dataset.category));
+  });
+}
+
+function closeBillUnitDropdowns(except) {
+  document.querySelectorAll(".bill-unit-picker .unit-dropdown").forEach(dropdown => {
+    if (dropdown !== except) {
+      dropdown.classList.add("hidden");
+      dropdown.parentElement.querySelector(".unit-trigger").setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+function renderBillUnitOptions(dropdown, category) {
+  dropdown.querySelectorAll(".unit-tab").forEach(tab => {
+    const active = tab.dataset.category === category;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+  });
+  const options = dropdown.querySelector(".unit-options");
+  const matches = allUnits.filter(unit => unit.category === category);
+  options.replaceChildren();
+  matches.forEach(unit => {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "unit-option";
+    option.textContent = unit.unit_name;
+    option.addEventListener("click", () => {
+      const picker = dropdown.parentElement;
+      picker.querySelector(".unit-trigger").textContent = unit.unit_name;
+      dropdown.classList.add("hidden");
+      picker.querySelector(".unit-trigger").setAttribute("aria-expanded", "false");
+    });
+    options.appendChild(option);
+  });
 }
 
 function initializeBillMedicinePicker(row) {
@@ -249,7 +338,11 @@ function readBillItems() {
   const items = [];
   for (const row of billItemsHost.querySelectorAll(".bill-line-row")) {
     const name = row.querySelector("[data-bill-name]").value.trim();
-    const details = row.querySelector("[data-bill-details]").value.trim();
+    const detailsText = row.querySelector("[data-bill-details]").value.trim();
+    const unit = row.querySelector("[data-bill-unit-trigger]").textContent.trim();
+    const details = unit && unit !== "Unit"
+      ? (detailsText ? `${detailsText} (${unit})` : unit)
+      : detailsText;
     const rawPrice = row.querySelector("[data-bill-price]").value;
     if (!name && !details && !rawPrice) continue;
     const price = Number(rawPrice);
@@ -366,6 +459,7 @@ function renderBills() {
 
 
 document.addEventListener("mousedown", event => {
+  if (!event.target.closest(".bill-unit-picker")) closeBillUnitDropdowns();
   if (!event.target.closest(".bill-medicine-picker")) {
     document.querySelectorAll(".bill-medicine-picker .medicine-dropdown")
       .forEach(dropdown => dropdown.classList.add("hidden"));
