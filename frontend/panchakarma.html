@@ -6,7 +6,7 @@
   <title>Panchakarma &amp; Therapies — AushadhiSetu</title>
   <link rel="icon" type="image/png" href="/favicon.png?v=2">
   <link rel="shortcut icon" href="/favicon.ico?v=2">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=panchakarma-sessions-v1">
 </head>
 <body>
   <div class="app-layout">
@@ -30,8 +30,8 @@
             <div id="selectedSessionPatient" class="selected-session-patient muted">Select a patient to continue.</div>
           </section>
           <section class="prescription-form-section"><div class="prescription-section-heading"><span class="prescription-step">02</span><div><h4>Session dates</h4><p>Choose a date range, then keep all dates or manually select individual therapy dates.</p></div></div>
-            <div class="panchakarma-date-grid"><label>Start date *<input id="sessionStartDate" name="startDate" type="date" required></label><label>End date *<input id="sessionEndDate" name="endDate" type="date" required></label></div>
-            <label class="panchakarma-manual-toggle"><input id="manualSessionDates" type="checkbox"> Manually choose individual session dates</label>
+            <div class="panchakarma-date-grid"><label>Start date *<input id="sessionStartDate" name="startDate" type="date" required disabled></label><label>End date *<input id="sessionEndDate" name="endDate" type="date" required disabled></label></div>
+            <label class="panchakarma-manual-toggle"><input id="manualSessionDates" type="checkbox" disabled> Manually choose individual session dates</label>
             <div id="sessionDatePicker" class="session-date-picker hidden"></div><p class="muted" id="sessionDateHint">All dates between the start and end dates will be included.</p>
           </section>
           <section class="prescription-form-section" id="sessionScheduleSection" hidden><div class="prescription-section-heading"><span class="prescription-step">03</span><div><h4>Therapy schedule and charges</h4><p>Add one or more therapies and timings for each selected date. Use + in therapy or time to add another row for that date.</p></div></div>
@@ -46,6 +46,6 @@
       <section class="panel hidden" id="therapyCataloguePanel"><div class="panel-head"><div><h3>Therapy list</h3><p class="muted" id="therapySubtitle">Browse Panchakarma procedures and therapies</p></div><input id="therapySearch" class="search-input" type="search" placeholder="Search therapies…" aria-label="Search therapies"></div><div id="therapyCatalogue" class="therapy-accordion" aria-live="polite"><p class="empty">Loading therapies…</p></div></section>
     </main>
   </div>
-  <script src="/js/common.js"></script><script src="/js/panchakarma.js"></script>
+  <script src="/js/common.js"></script><script src="/js/panchakarma.js?v=panchakarma-sessions-v1"></script>
 </body>
 </html>
