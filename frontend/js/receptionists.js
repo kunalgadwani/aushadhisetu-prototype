@@ -34,7 +34,7 @@ async function loadReceptionists() {
           <div><strong>${escapeHTML(receptionist.name)}</strong><small>ID: ${escapeHTML(receptionist.receptionistId || "Not assigned")} · ${escapeHTML(receptionist.username)} · ${receptionist.age} years · ${escapeHTML(receptionist.gender)}</small></div>
         </div>
         <span class="person-meta">${escapeHTML(receptionist.education || "Education not provided")}</span>
-        <div class="patient-actions"><button type="button" class="logout" data-edit-receptionist="${escapeHTML(receptionist.id)}">Edit</button><button type="button" class="logout" data-delete-receptionist="${escapeHTML(receptionist.id)}">Delete</button></div>
+        <div class="patient-actions"><button type="button" class="receptionist-action edit" data-edit-receptionist="${escapeHTML(receptionist.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>Edit</span></button><button type="button" class="receptionist-action delete" data-delete-receptionist="${escapeHTML(receptionist.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg><span>Delete</span></button></div>
       </div>
     `).join("");
   } catch (error) {
