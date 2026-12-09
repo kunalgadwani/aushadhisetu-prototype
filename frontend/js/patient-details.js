@@ -3,6 +3,10 @@ const patientDetailsId = new URLSearchParams(location.search).get("id");
 const pastHistoryDialog = document.getElementById("pastHistoryDialog");
 const pastHistoryForm = document.getElementById("pastHistoryForm");
 const pastHistoryAlert = document.getElementById("pastHistoryAlert");
+const historyDiseaseLanguages = ["english", "hindi", "marathi", "sanskrit"];
+let historyDiseaseCatalogue = [];
+let historyEnglishDiseaseNames = new Map();
+const historyDiseasePickers = [];
 const parikshaDialog = document.getElementById("parikshaDialog");
 const parikshaForm = document.getElementById("parikshaForm");
 const parikshaSections = document.getElementById("parikshaSections");
@@ -180,14 +184,136 @@ async function initPatientDetails() {
 
 }
 
+async function loadHistoryDiseaseCatalogue() {
+  if (historyDiseaseCatalogue.length) return;
+  const response = await fetch("/data/diseases.json");
+  if (!response.ok) throw new Error("Could not load disease options.");
+  const data = await response.json();
+  if (!Array.isArray(data)) throw new Error("Disease options are not in a valid list format.");
+  historyDiseaseCatalogue = data.filter(entry =>
+    entry && typeof entry.name === "string" &&
+    Number.isInteger(entry.index) && entry.index >= 1 && entry.index <= 60 &&
+    historyDiseaseLanguages.includes(entry.sub_category)
+  );
+  if (historyDiseaseCatalogue.length !== 240) throw new Error("Disease options must include 60 indexed diseases in each language.");
+  for (const language of historyDiseaseLanguages) {
+    const entries = historyDiseaseCatalogue.filter(entry => entry.sub_category === language);
+    if (entries.length !== 60 || new Set(entries.map(entry => entry.index)).size !== 60) {
+      throw new Error(`${language} disease options must have unique indexes from 1 to 60.`);
+    }
+  }
+  historyEnglishDiseaseNames = new Map(historyDiseaseCatalogue
+    .filter(entry => entry.sub_category === "english")
+    .map(entry => [entry.index, entry.name]));
+  initializeHistoryDiseasePickers();
+}
+
+function initializeHistoryDiseasePickers() {
+  document.querySelectorAll("[data-history-disease-picker]").forEach(picker => {
+    const fieldName = picker.dataset.historyDiseasePicker;
+    const control = {
+      picker, fieldName, field: pastHistoryForm.elements[fieldName],
+      toggle: picker.querySelector(".disease-picker-toggle"),
+      panel: picker.querySelector(".disease-picker-panel"),
+      search: picker.querySelector(".disease-picker-search"),
+      tabs: picker.querySelector(".disease-picker-languages"),
+      options: picker.querySelector(".disease-picker-options"),
+      activeLanguage: "english"
+    };
+    control.tabs.innerHTML = historyDiseaseLanguages.map(language =>
+      `<button type="button" class="catalog-category${language === "english" ? " active" : ""}" role="tab" aria-selected="${language === "english"}" data-language="${language}">${language[0].toUpperCase() + language.slice(1)}</button>`
+    ).join("");
+    control.tabs.addEventListener("click", event => {
+      const tab = event.target.closest("[data-language]");
+      if (!tab) return;
+      control.activeLanguage = tab.dataset.language;
+      control.tabs.querySelectorAll("[data-language]").forEach(button => {
+        const active = button === tab;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-selected", String(active));
+      });
+      renderHistoryDiseaseOptions(control);
+    });
+    control.search.addEventListener("input", () => renderHistoryDiseaseOptions(control));
+    control.toggle.addEventListener("click", () => {
+      const open = control.panel.classList.contains("hidden");
+      historyDiseasePickers.forEach(item => {
+        item.panel.classList.add("hidden");
+        item.toggle.setAttribute("aria-expanded", "false");
+      });
+      control.panel.classList.toggle("hidden", !open);
+      control.toggle.setAttribute("aria-expanded", String(open));
+      if (open) { renderHistoryDiseaseOptions(control); control.search.focus(); }
+    });
+    control.options.addEventListener("click", event => {
+      const option = event.target.closest("[data-disease]");
+      if (!option) return;
+      control.field.value = option.dataset.disease;
+      control.toggle.textContent = option.dataset.disease
+        ? `#${option.dataset.index} · ${option.dataset.disease}` : "Select disease";
+      control.search.value = "";
+      control.panel.classList.add("hidden");
+      control.toggle.setAttribute("aria-expanded", "false");
+    });
+    historyDiseasePickers.push(control);
+  });
+  document.addEventListener("click", event => historyDiseasePickers.forEach(control => {
+    if (!control.picker.contains(event.target)) {
+      control.panel.classList.add("hidden");
+      control.toggle.setAttribute("aria-expanded", "false");
+    }
+  }));
+}
+
+function renderHistoryDiseaseOptions(control) {
+  const query = control.search.value.trim().toLocaleLowerCase();
+  const entries = historyDiseaseCatalogue.filter(entry =>
+    entry.sub_category === control.activeLanguage &&
+    (entry.name.toLocaleLowerCase().includes(query) ||
+     historyEnglishDiseaseNames.get(entry.index).toLocaleLowerCase().includes(query) ||
+     String(entry.index) === query)
+  );
+  control.options.replaceChildren();
+  if (control.field.value) {
+    const clear = document.createElement("button");
+    clear.type = "button"; clear.className = "disease-picker-option";
+    clear.setAttribute("role", "option"); clear.dataset.disease = "";
+    clear.textContent = "Clear selection"; control.options.appendChild(clear);
+  }
+  if (!entries.length) {
+    const empty = document.createElement("p");
+    empty.className = "disease-picker-empty"; empty.textContent = "No matching diseases.";
+    control.options.appendChild(empty); return;
+  }
+  entries.forEach(entry => {
+    const option = document.createElement("button");
+    option.type = "button"; option.className = "disease-picker-option";
+    option.setAttribute("role", "option");
+    option.dataset.disease = entry.name; option.dataset.index = entry.index;
+    option.textContent = `#${entry.index} · ${entry.name}`;
+    control.options.appendChild(option);
+  });
+}
+
+function setHistoryDiseaseValue(fieldName, value) {
+  const control = historyDiseasePickers.find(item => item.fieldName === fieldName);
+  if (!control) return;
+  control.field.value = value || "";
+  const entry = historyDiseaseCatalogue.find(item => item.name === value);
+  control.toggle.textContent = entry ? `#${entry.index} · ${value}` : value || "Select disease";
+}
+
 async function openPastHistoryForm() {
   pastHistoryAlert.classList.add("hidden");
   document.getElementById("savePastHistory").disabled = true;
   pastHistoryForm.reset();
   pastHistoryDialog.showModal();
   try {
+    await loadHistoryDiseaseCatalogue();
     const details = await api(`/patients/${encodeURIComponent(patientDetailsId)}/past-history`);
-    for (const field of ["pastHistory", "familyHistory", "height", "weight", "bloodPressure", "spo2", "bloodGroup"]) {
+    setHistoryDiseaseValue("pastHistoryDisease", details?.pastHistoryDisease);
+    setHistoryDiseaseValue("familyHistoryDisease", details?.familyHistoryDisease);
+    for (const field of ["pastHistory", "familyHistory", "notes", "height", "weight", "bloodPressure", "spo2", "bloodGroup"]) {
       pastHistoryForm.elements[field].value = details?.[field] || "";
     }
   } catch (error) {
@@ -203,7 +329,7 @@ async function savePastHistory(event) {
   submitButton.disabled = true;
   pastHistoryAlert.classList.add("hidden");
   const details = Object.fromEntries(
-    ["pastHistory", "familyHistory", "height", "weight", "bloodPressure", "spo2", "bloodGroup"]
+    ["pastHistoryDisease", "pastHistory", "familyHistoryDisease", "familyHistory", "notes", "height", "weight", "bloodPressure", "spo2", "bloodGroup"]
       .map(field => [field, pastHistoryForm.elements[field].value.trim()])
   );
   try {
@@ -212,7 +338,7 @@ async function savePastHistory(event) {
       body: JSON.stringify(details)
     });
     pastHistoryDialog.close();
-    showAlert("alert", "Past history and patient measurements saved successfully.", "success");
+    showAlert("alert", "Past history, family history, notes and patient measurements saved successfully.", "success");
   } catch (error) {
     showAlert(pastHistoryAlert, error.message);
   } finally {
