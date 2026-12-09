@@ -26,6 +26,13 @@ function receptionistPatientResponse(patient) {
     mobile: record.mobile || ""
   };
 }
+function receptionistPatientListResponse(patient) {
+  return {
+    ...receptionistPatientResponse(patient),
+    patientNumber: patient.patientNumber,
+    createdAt: patient.createdAt
+  };
+}
 
 function validateParikshaDetails(details) {
   const sections = Object.keys(parikshaCatalog);
@@ -120,7 +127,7 @@ function patientResponse(patient) {
 router.get("/", async (req, res) => {
   try {
     const patients = await Patient.find({ clinicId: req.doctor.clinicId }).sort({ createdAt: -1 }).lean();
-    res.json(patients.map(req.userRole === "receptionist" ? receptionistPatientResponse : patientResponse));
+    res.json(patients.map(req.userRole === "receptionist" ? receptionistPatientListResponse : patientResponse));
   } catch (error) {
     res.status(500).json({ message: "Could not load patients." });
   }
