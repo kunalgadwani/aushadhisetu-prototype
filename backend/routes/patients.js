@@ -316,7 +316,7 @@ router.get("/:id", async (req, res) => {
   try {
     const patient = await Patient.findOne({ _id: req.params.id, clinicId: req.doctor.clinicId }).lean();
     if (!patient) return res.status(404).json({ message: "Patient not found." });
-    res.json(patientResponse(patient));
+    res.json(req.userRole === "receptionist" ? receptionistPatientResponse(patient) : patientResponse(patient));
   } catch (error) {
     res.status(400).json({ message: "Invalid patient ID." });
   }
