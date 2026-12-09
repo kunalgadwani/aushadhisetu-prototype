@@ -43,7 +43,8 @@ function renderBill(prescription, bill, doctor) {
   const patient = prescription.patient;
   const medicines = bill.medicineItems || [];
   const medicineTotal = medicines.reduce((sum, item) => sum + item.price, 0);
-  const total = bill.diagnosisFee + medicineTotal;\n  const isStandaloneBill = prescription.recordType === "bill";
+  const total = bill.diagnosisFee + medicineTotal;
+  const isStandaloneBill = prescription.recordType === "bill";
   const clinicName = doctor.clinicName || "Clinic / hospital name";
   const logoText = clinicName.trim().slice(0, 2).toUpperCase() || "AS";
   const clinicContact = [
