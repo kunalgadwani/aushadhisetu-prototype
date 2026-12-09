@@ -808,3 +808,16 @@ details[open]>summary>.therapy-chevron{transform:rotate(45deg)}
   border-radius: 8px;
   background: #789d79;
 }
+
+
+/* Receptionist management actions */
+.person-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.btn.small{padding:7px 10px;font-size:10px}
+.btn.danger{background:#fff0ed;color:#a34536}
+.btn.danger:hover{background:#f9dfda}
+@media(max-width:620px){
+  .person-row{align-items:flex-start;flex-wrap:wrap}
+  .person-main{min-width:0;flex:1}
+  .person-meta{width:100%;padding-left:42px}
+  .person-actions{width:100%;justify-content:flex-end}
+}
