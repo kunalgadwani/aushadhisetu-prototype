@@ -60,6 +60,8 @@ async function initializeBills() {
     document.getElementById("billPrescriptionFields").hidden = true;
     billForm.elements.diagnosisFee.value = "0";
     billForm.elements.diagnosisFee.disabled = true;
+    billForm.elements.diagnosisFee.closest("label").hidden = true;
+    billForm.elements.diagnosis.placeholder = "Optional note for this medicine bill";
     document.getElementById("billFormDescription").textContent = "Create a standalone medicine bill without a consultation or prescription.";
   }
   try {
@@ -153,7 +155,7 @@ function addBillItemRow(item = {}) {
   const row = document.createElement("div");
   row.className = "bill-line-row";
   row.innerHTML = `
-    <label>Item<input data-bill-name maxlength="150" value="${escapeHTML(item.name || "")}" placeholder="Medicine or service"></label>
+    <label>${localStorage.getItem("as_role") === "receptionist" ? "Medicine" : "Item"}<input data-bill-name maxlength="150" value="${escapeHTML(item.name || "")}" placeholder="${localStorage.getItem("as_role") === "receptionist" ? "Medicine name" : "Medicine or service"}"></label>
     <label>Details<input data-bill-details maxlength="2000" value="${escapeHTML(item.details || "")}" placeholder="Optional details"></label>
     <label>Amount (INR)<input data-bill-price type="number" min="0" max="1000000000" step="0.01" value="${escapeHTML(item.price ?? "")}" placeholder="0.00"></label>
     <button class="prescription-action danger" type="button" data-remove-bill-item aria-label="Remove bill item">Remove</button>
