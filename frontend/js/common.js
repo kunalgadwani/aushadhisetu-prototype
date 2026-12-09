@@ -108,19 +108,85 @@ document.querySelectorAll(".sidebar nav").forEach(nav => {
   }
   if (localStorage.getItem("as_role") === "receptionist") receptionistsLink.hidden = true;
 });
+function applyReceptionistShell() {
+  let receptionist = {};
+  try {
+    receptionist = JSON.parse(localStorage.getItem("as_receptionist") || "{}") || {};
+  } catch {
+    receptionist = {};
+  }
+
+  const allowedPages = ["/patients.html", "/patient-details.html", "/panchakarma.html", "/bills.html"];
+  if (location.pathname === "/dashboard.html" || location.pathname === "/") {
+    window.location.replace("/patients.html");
+    return false;
+  }
+  if (!allowedPages.includes(location.pathname)) {
+    window.location.replace("/patients.html");
+    return false;
+  }
+
+  document.body.classList.add("receptionist-mode");
+  document.querySelectorAll(".sidebar nav").forEach(nav => {
+    nav.querySelectorAll("a.nav-link").forEach(link => {
+      const href = link.getAttribute("href");
+      const visible = ["/patients.html", "/panchakarma.html", "/bills.html"].includes(href);
+      link.style.display = visible ? "flex" : "none";
+      link.hidden = !visible;
+    });
+    const label = nav.querySelector(".nav-label");
+    if (label) label.style.display = "none";
+  });
+
+  document.querySelectorAll(".side-brand").forEach(brand => {
+    brand.href = "/patients.html";
+  });
+  document.querySelectorAll(".side-doctor").forEach(profile => {
+    profile.style.display = "none";
+  });
+
+  const moveAction = (buttonId, targetSelector) => {
+    const button = document.getElementById(buttonId);
+    const target = document.querySelector(targetSelector);
+    if (button && target) target.appendChild(button);
+  };
+  moveAction("showNewBill", "#billList") ;
+  const billButton = document.getElementById("showNewBill");
+  if (billButton) {
+    const panelHead = billButton.closest(".panel")?.querySelector(".panel-head");
+    if (panelHead) panelHead.appendChild(billButton);
+  }
+  const sessionButton = document.getElementById("showNewSession");
+  if (sessionButton) {
+    const panelHead = document.getElementById("panchakarmaSessionList")?.closest(".panel")?.querySelector(".panel-head");
+    if (panelHead) panelHead.appendChild(sessionButton);
+  }
+
+  const topbar = document.querySelector(".main-content > .topbar");
+  if (topbar) {
+    const date = new Date().toLocaleDateString("en-IN", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+    const dateLabel = document.createElement("span");
+    dateLabel.className = "receptionist-date";
+    dateLabel.textContent = date;
+    const idLabel = document.createElement("strong");
+    idLabel.className = "receptionist-id";
+    idLabel.textContent = `Receptionist ID: ${receptionist.receptionistId || "Unavailable"}`;
+    topbar.classList.add("receptionist-topbar");
+    topbar.replaceChildren(dateLabel, idLabel);
+  }
+
+  return true;
+}
+
 function requireLogin() {
   if (!token()) { window.location.href = "/"; return false; }
   const role = localStorage.getItem("as_role") || "doctor";
-  if (role === "receptionist") {
-    const allowed = ["/patients.html", "/patient-details.html", "/panchakarma.html", "/bills.html"];
-    if (!allowed.includes(location.pathname)) {
-      window.location.replace("/patients.html");
-      return false;
-    }
-    document.querySelectorAll('.sidebar nav a').forEach(link => {
-      link.hidden = !["/patients.html", "/panchakarma.html", "/bills.html"].includes(link.getAttribute("href"));
-    });
-  }
+  if (role === "receptionist" && !applyReceptionistShell()) return false;
   updateSidebarDoctor(savedDoctor());
   return true;
 }
