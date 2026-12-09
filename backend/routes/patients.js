@@ -102,6 +102,18 @@ function patientResponse(patient) {
 router.get("/", async (req, res) => {
   try {
     const patients = await Patient.find({ clinicId: req.doctor.clinicId }).sort({ createdAt: -1 }).lean();
+    if (req.userRole === "receptionist") {
+      return res.json(patients.map(patient => ({
+        _id: patient._id,
+        patientNumber: patient.patientNumber,
+        name: patient.name,
+        age: patient.dateOfBirth ? calculateAge(patient.dateOfBirth) : patient.age ?? null,
+        gender: patient.gender || "",
+        mobile: patient.mobile || "",
+        createdAt: patient.createdAt,
+        isWaiting: Boolean(patient.isWaiting)
+      })));
+    }
     res.json(patients.map(patientResponse));
   } catch (error) {
     res.status(500).json({ message: "Could not load patients." });
