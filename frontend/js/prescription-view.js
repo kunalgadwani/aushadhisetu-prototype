@@ -117,7 +117,7 @@ function renderPrescription(prescription, doctor) {
               <td>
                 <strong>${escapeHTML(medicine.name || "—")}</strong>
                 ${medicine.kind === "composition" && Array.isArray(medicine.ingredients)
-                  ? `<small>Ingredients: ${medicine.ingredients.map(ingredient => `${escapeHTML(ingredient.quantity)} ${escapeHTML(ingredient.unit)} ${escapeHTML(ingredient.name)}`).join(" + ")}</small>`
+                  ? `<small>Ingredients: ${medicine.ingredients.map(ingredient => `${escapeHTML(ingredient.quantity)} ${escapeHTML(ingredient.unit)} ${escapeHTML(ingredient.name)}`).join(" + ")}</small>${medicine.dosage ? `<small>Dose / Take with / Anupan: ${escapeHTML(medicine.dosage)}</small>` : ""}`
                   : medicine.dosage ? `<small>Dose: ${escapeHTML(medicine.dosage)}</small>` : ""}
               </td>
               <td>${escapeHTML(medicine.duration || "—")}</td>
