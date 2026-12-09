@@ -71,7 +71,6 @@ function renderWaitingPatients(patients = []) {
   `).join("") : '<div class="upcoming-empty" role="status"><span class="upcoming-empty-icon" aria-hidden="true">◷</span><strong>No patients waiting</strong><p>Receptionist check-ins will appear here.</p></div>';
 }
 function renderDashboardAppointments(appointments) {
-  renderWaitingPatients();
   const host = document.getElementById("upcomingAppointments");
   const sortedAppointments = [...appointments].sort((first, second) =>
     first.scheduledDate.localeCompare(second.scheduledDate)
