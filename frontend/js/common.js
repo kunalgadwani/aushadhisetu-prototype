@@ -179,8 +179,11 @@ function applyReceptionistShell() {
     const idLabel = document.createElement("strong");
     idLabel.className = "receptionist-id";
     idLabel.textContent = `Receptionist ID: ${receptionist.receptionistId || "Unavailable"}`;
+    const clinicLabel = document.createElement("strong");
+    clinicLabel.className = "receptionist-clinic-id";
+    clinicLabel.textContent = `Clinic ID: ${savedDoctor()?.clinicId || "Unavailable"}`;
     topbar.classList.add("receptionist-topbar");
-    topbar.replaceChildren(dateLabel, idLabel);
+    topbar.replaceChildren(dateLabel, clinicLabel, idLabel);
   }
 
   return true;
