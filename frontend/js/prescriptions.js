@@ -1284,6 +1284,25 @@ function populateCompositionRow(row, composition) {
     ingredientRow.querySelector('[name="ingredientQuantity"]').value = ingredient.quantity || "";
     ingredientRow.querySelector(".unit-trigger").textContent = ingredient.unit || "Unit";
   });
+  const parsedDosage = parseDosage(composition.dosage);
+  const doseAmount = row.querySelector('[name="compositionDosageQuantity"]');
+  doseAmount.value = parsedDosage.raw || parsedDosage.amount;
+  if (parsedDosage.raw) {
+    doseAmount.type = "text";
+    doseAmount.placeholder = "Existing dosage";
+  }
+  if (parsedDosage.quantity) {
+    doseAmount.value = [parsedDosage.amount, parsedDosage.quantity].filter(Boolean).join(" ");
+    doseAmount.type = "text";
+  }
+  if (parsedDosage.unit) row.querySelector(".composition-dose-field .unit-trigger").textContent = parsedDosage.unit;
+  row.querySelector('[name="compositionTakeWithAmount"]').value = parsedDosage.takeWithAmount;
+  if (parsedDosage.takeWithUnit) row.querySelector(".composition-take-with-field .unit-trigger").textContent = parsedDosage.takeWithUnit;
+  if (parsedDosage.component) {
+    const picker = row.querySelector(".composition-anupan-field .component-picker");
+    picker.dataset.value = parsedDosage.component;
+    picker.querySelector(".component-trigger").textContent = parsedDosage.component;
+  }
   populateSharedSchedule(row, composition);
 }
 
