@@ -33,7 +33,7 @@ form.addEventListener("submit", async event => {
     const values = Object.fromEntries(new FormData(form));
     const path = loginRole === "receptionist" ? "/auth/receptionist-login" : "/auth/login";
     setSession(await api(path, { method: "POST", body: JSON.stringify(values) }));
-    window.location.href = "/dashboard.html";
+    window.location.href = loginRole === "receptionist" ? "/patients.html" : "/dashboard.html";
   } catch (error) {
     showAlert("alert", error.message);
   } finally {
