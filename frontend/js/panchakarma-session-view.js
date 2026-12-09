@@ -39,10 +39,10 @@ function renderPanchakarmaSession(session, doctor) {
     <section class="prescription-print-section prescription-patient-summary"><h3>Patient details</h3>
       <div class="prescription-patient-grid">
         <p><strong>Patient name</strong><span>${escapeHTML(patient.name || "—")}</span></p>
-        <p><strong>Patient ID</strong><span>${escapeHTML(patient.patientNumber || "—")}</span></p>
+        ${localStorage.getItem("as_role") === "receptionist" ? "" : `<p><strong>Patient ID</strong><span>${escapeHTML(patient.patientNumber || "—")}</span></p>`}
         <p><strong>Age / Gender</strong><span>${escapeHTML(patient.age ?? "—")} / ${escapeHTML(patient.gender || "—")}</span></p><p><strong>Date of birth</strong><span>${escapeHTML(formatDateOfBirth(patient.dateOfBirth) || "—")}</span></p>
         <p><strong>Mobile</strong><span>${escapeHTML(patient.mobile || "—")}</span></p>
-        <p class="prescription-patient-wide"><strong>Address</strong><span>${escapeHTML(patient.address || "—")}</span></p>
+        ${localStorage.getItem("as_role") === "receptionist" ? "" : `<p class="prescription-patient-wide"><strong>Address</strong><span>${escapeHTML(patient.address || "—")}</span></p>`}
       </div>
     </section>
     <section class="prescription-print-section"><h3>Therapy schedule</h3>
