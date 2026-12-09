@@ -17,7 +17,7 @@ if (requireLogin()) initPatients();
 async function initPatients() {
   if (localStorage.getItem("as_role") === "receptionist") {
     if (showAddButton) showAddButton.hidden = false;
-    addPanel.hidden = true;
+    // Keep visibility controlled by the .hidden class so openAddPatient() can reveal the form.
     document.getElementById("patientSubtitle").textContent = "Basic patient details in your clinic";
     const hiddenFields = ["patientNumber", "address", "pastHistoryDisease", "pastHistory", "familyHistoryDisease", "familyHistory", "menstrualObstetricalHistory", "notes"];
     hiddenFields.forEach(name => {
