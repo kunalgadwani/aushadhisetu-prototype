@@ -115,8 +115,36 @@ document.getElementById("patientVisits").addEventListener("click", async event =
 
 if (requireLogin()) initPatientDetails();
 
+function configureReceptionistPatientRecords() {
+  // Apply receptionist restrictions before any network request so clinical tabs
+  // never flash on screen while patient details are loading.
+  document.getElementById("openPariksha").hidden = true;
+  document.getElementById("bookNextAppointment").hidden = true;
+  document.getElementById("newVisitLink").hidden = true;
+  document.getElementById("newSessionLink").hidden = true;
+  document.getElementById("savePariksha").hidden = true;
+
+  document.querySelectorAll('[data-patient-record-tab="visits"], [data-patient-record-tab="sessions"]').forEach(tab => {
+    tab.hidden = true;
+    tab.classList.add("hidden");
+    tab.classList.remove("active");
+    tab.setAttribute("aria-pressed", "false");
+  });
+  document.querySelectorAll('[data-patient-record-panel="visits"], [data-patient-record-panel="sessions"]').forEach(panel => {
+    panel.hidden = true;
+    panel.classList.add("hidden");
+  });
+  const billsTab = document.querySelector('[data-patient-record-tab="bills"]');
+  billsTab?.classList.add("active");
+  billsTab?.setAttribute("aria-pressed", "true");
+  const billsPanel = document.querySelector('[data-patient-record-panel="bills"]');
+  if (billsPanel) billsPanel.hidden = false;
+}
+
 async function initPatientDetails() {
   const patientId = patientDetailsId;
+  const receptionist = localStorage.getItem("as_role") === "receptionist";
+  if (receptionist) configureReceptionistPatientRecords();
   if (!patientId) {
     document.getElementById("openPariksha").classList.add("hidden");
     document.getElementById("bookNextAppointment").classList.add("hidden");
@@ -139,7 +167,6 @@ async function initPatientDetails() {
   try {
     const encodedId = encodeURIComponent(patientId);
     const patient = await api(`/patients/${encodedId}`);
-    const receptionist = localStorage.getItem("as_role") === "receptionist";
     if (receptionist) {
       document.getElementById("openPariksha").hidden = true;
       document.getElementById("bookNextAppointment").hidden = true;
@@ -147,29 +174,17 @@ async function initPatientDetails() {
       document.getElementById("newSessionLink").hidden = true;
       document.getElementById("savePariksha").hidden = true;
 
-      // Receptionists can view billing history, but not clinical visits or sessions.
-      document.querySelectorAll('[data-patient-record-tab="visits"], [data-patient-record-tab="sessions"]').forEach(tab => {
-        tab.hidden = true;
-        tab.classList.add("hidden");
-      });
-      document.querySelectorAll('[data-patient-record-panel="visits"], [data-patient-record-panel="sessions"]').forEach(panel => {
-        panel.hidden = true;
-        panel.classList.add("hidden");
-      });
-      document.querySelectorAll("[data-patient-record-tab]").forEach(tab => {
-        tab.classList.remove("active");
-        tab.setAttribute("aria-pressed", "false");
-      });
-      const billsTab = document.querySelector('[data-patient-record-tab="bills"]');
-      billsTab?.classList.add("active");
-      billsTab?.setAttribute("aria-pressed", "true");
-      const billsPanel = document.querySelector('[data-patient-record-panel="bills"]');
-      if (billsPanel) billsPanel.hidden = false;
-
       renderPatient(patient);
-      const billRecords = await api("/bills");
-      renderPatientBills(billRecords.filter(record => record.patient?._id === patientId));
       document.title = `${patient.name} — AushadhiSetu`;
+      try {
+        const billRecords = await api("/bills");
+        renderPatientBills(billRecords.filter(record =>
+          String(record.patient?._id || record.patient) === String(patientId)
+        ));
+      } catch (error) {
+        document.getElementById("patientBills").innerHTML =
+          `<p class="muted">Could not load bills: ${escapeHTML(error.message)}</p>`;
+      }
       return;
     }
     // Render the patient's core profile as soon as it is fetched. Loading visit,
