@@ -17,8 +17,12 @@ const prescribedTestSchema = new mongoose.Schema({
 }, { _id: false });
 
 const billItemSchema = new mongoose.Schema({
+  kind: { type: String, enum: ["medicine", "composition"], default: "medicine" },
   name: { type: String, required: true, trim: true, maxlength: 150 },
   details: { type: String, trim: true, maxlength: 2000, default: "" },
+  ingredients: { type: [compositionIngredientSchema], default: [] },
+  duration: { type: String, trim: true, maxlength: 100, default: "" },
+  instructions: { type: String, trim: true, maxlength: 300, default: "" },
   price: { type: Number, required: true, min: 0 }
 }, { _id: false });
 
