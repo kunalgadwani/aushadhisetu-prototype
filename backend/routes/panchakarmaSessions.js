@@ -11,7 +11,7 @@ router.use(auth);
 function receptionistSessionPatient(patient) {
   if (!patient || typeof patient !== "object") return patient;
   const age = patient.dateOfBirth ? (() => { const birth = new Date(patient.dateOfBirth); const now = new Date(); let years = now.getFullYear() - birth.getUTCFullYear(); if (now.getMonth() < birth.getUTCMonth() || (now.getMonth() === birth.getUTCMonth() && now.getDate() < birth.getUTCDate())) years--; return years; })() : patient.age ?? null;
-  return { _id: patient._id, name: patient.name, patientNumber: patient.patientNumber, age, gender: patient.gender || "", mobile: patient.mobile || "" };
+  return { _id: patient._id, name: patient.name, dateOfBirth: patient.dateOfBirth || null, age, gender: patient.gender || "", mobile: patient.mobile || "" };
 }
 
 function receptionistSessionResponse(session) {
@@ -130,7 +130,7 @@ router.post("/", async (req, res) => {
     });
     await session.populate("patient", "name patientNumber dateOfBirth age gender mobile address");
     if (req.userRole === "receptionist") receptionistSessionResponse(session);
-    res.status(201).json({ session, bill: await billRecord.populate("patient", "name patientNumber") });
+    res.status(201).json({ session, bill: await billRecord.populate("patient", req.userRole === "receptionist" ? "name" : "name patientNumber") });
   } catch (error) {
     if (createdBillId) await Prescription.deleteOne({ _id: createdBillId, clinicId: req.doctor.clinicId }).catch(() => {});
     if (error.name === "CastError") return res.status(400).json({ message: "Invalid patient ID." });
