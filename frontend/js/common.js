@@ -523,3 +523,16 @@ function initializeWeekCalendar(container, options = {}) {
     }
   };
 }
+
+
+// Receptionist navigation is intentionally limited to the four assigned tabs.
+if (localStorage.getItem("as_role") === "receptionist") {
+  document.querySelectorAll(".sidebar nav .nav-link").forEach(link => {
+    link.hidden = ![
+      "/patients.html",
+      "/bills.html",
+      "/panchakarma.html",
+      "/reference.html?dataset=medicines"
+    ].includes(link.getAttribute("href"));
+  });
+}
