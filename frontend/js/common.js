@@ -111,7 +111,7 @@ document.querySelectorAll(".sidebar nav").forEach(nav => {
 function requireLogin() {
   if (!token()) { window.location.href = "/"; return false; }
   const isReceptionist = localStorage.getItem("as_role") === "receptionist";
-  const allowedPaths = ["/patients.html", "/bills.html", "/panchakarma.html", "/reference.html", "/prescription-bill.html"];
+  const allowedPaths = ["/patients.html", "/bills.html", "/panchakarma.html", "/panchakarma-session-view.html", "/reference.html", "/prescription-bill.html"];
   if (isReceptionist && !allowedPaths.includes(location.pathname)) {
     window.location.href = "/patients.html";
     return false;
