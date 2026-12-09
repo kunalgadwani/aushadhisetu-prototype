@@ -8,14 +8,6 @@ const parikshaCatalog = require("../../data/pariksha.json");
 
 const router = express.Router();
 router.use(auth);
-router.use((req, res, next) => {
-  if (req.userRole !== "receptionist") return next();
-  if (req.method !== "GET") {
-    return res.status(403).json({ message: "Receptionists can only view patient records." });
-  }
-  next();
-});
-
 function validateParikshaDetails(details) {
   const sections = Object.keys(parikshaCatalog);
   if (!details || typeof details !== "object" || Array.isArray(details) ||
@@ -95,21 +87,29 @@ function parseLegacyAge(value) {
   return { age };
 }
 
-function patientResponse(patient) {
+function patientResponse(patient, role = "doctor") {
   const result = typeof patient.toObject === "function" ? patient.toObject() : patient;
+  const age = result.dateOfBirth ? calculateAge(result.dateOfBirth) : result.age ?? null;
+  if (role === "receptionist") {
+    return {
+      _id: result._id,
+      name: result.name,
+      dateOfBirth: result.dateOfBirth || null,
+      age,
+      gender: result.gender || "",
+      mobile: result.mobile || ""
+    };
+  }
   const patientDetails = { ...result };
   delete patientDetails.billSequence;
   delete patientDetails.pariksha;
-  return {
-    ...patientDetails,
-    age: result.dateOfBirth ? calculateAge(result.dateOfBirth) : result.age ?? null
-  };
+  return { ...patientDetails, age };
 }
 
 router.get("/", async (req, res) => {
   try {
     const patients = await Patient.find({ clinicId: req.doctor.clinicId }).sort({ createdAt: -1 }).lean();
-    res.json(patients.map(patientResponse));
+    res.json(patients.map(patient => patientResponse(patient, req.userRole)));
   } catch (error) {
     res.status(500).json({ message: "Could not load patients." });
   }
@@ -117,6 +117,27 @@ router.get("/", async (req, res) => {
 
 router.post("/", async (req, res) => {
   try {
+    if (req.userRole === "receptionist") {
+      const body = req.body || {};
+      const allowed = ["name", "dateOfBirth", "age", "gender", "mobile"];
+      if (Object.keys(body).some(key => !allowed.includes(key))) {
+        return res.status(403).json({ message: "Receptionists may only submit name, age, date of birth, gender and mobile number." });
+      }
+      req.body = {
+        name: body.name,
+        dateOfBirth: body.dateOfBirth || "",
+        age: body.age,
+        gender: body.gender || "",
+        mobile: body.mobile || "",
+        address: "",
+        pastHistoryDisease: "",
+        pastHistory: "",
+        familyHistoryDisease: "",
+        familyHistory: "",
+        menstrualObstetricalHistory: "",
+        notes: ""
+      };
+    }
     const {
       name, patientNumber, dateOfBirth = "", age, gender, mobile = "", address = "",
       pastHistoryDisease = "", pastHistory = "", familyHistoryDisease = "",
@@ -164,7 +185,7 @@ router.post("/", async (req, res) => {
       menstrualObstetricalHistory: gender === "Female" ? menstrualObstetricalHistory : "",
       notes
     });
-    res.status(201).json(patientResponse(patient));
+    res.status(201).json(patientResponse(patient, req.userRole));
   } catch (error) {
     if (error.code === 11000) return res.status(409).json({ message: "That patient ID is already in use in your clinic." });
     if (error.name === "ValidationError") return res.status(400).json({ message: "Patient details exceed the allowed limits." });
@@ -176,6 +197,51 @@ router.post("/", async (req, res) => {
 router.put("/:id", async (req, res) => {
   try {
     const body = req.body || {};
+    if (req.userRole === "receptionist") {
+      const allowed = ["name", "dateOfBirth", "age", "gender", "mobile"];
+      if (Object.keys(body).some(key => !allowed.includes(key))) {
+        return res.status(403).json({ message: "Receptionists may only edit name, age, date of birth, gender and mobile number." });
+      }
+      if (typeof body.name !== "string" || !body.name.trim() || body.name.trim().length > 100 ||
+          (body.mobile != null && typeof body.mobile !== "string") ||
+          (body.gender != null && !["", "Male", "Female", "Other"].includes(body.gender))) {
+        return res.status(400).json({ message: "Enter valid patient details." });
+      }
+      const birthDateResult = Object.prototype.hasOwnProperty.call(body, "dateOfBirth")
+        ? parseDateOfBirth(body.dateOfBirth || "")
+        : null;
+      if (birthDateResult?.error) return res.status(400).json({ message: birthDateResult.error });
+      const legacyAgeResult = !birthDateResult?.date && Object.prototype.hasOwnProperty.call(body, "age")
+        ? parseLegacyAge(body.age)
+        : null;
+      if (legacyAgeResult?.error) return res.status(400).json({ message: legacyAgeResult.error });
+      const update = {
+        $set: {
+          name: body.name.trim(),
+          gender: body.gender || "",
+          mobile: (body.mobile || "").trim()
+        }
+      };
+      if (birthDateResult) {
+        if (birthDateResult.date) {
+          update.$set.dateOfBirth = birthDateResult.date;
+          update.$unset = { age: "" };
+        } else {
+          update.$unset = { dateOfBirth: "" };
+          if (legacyAgeResult) update.$set.age = legacyAgeResult.age;
+        }
+      } else if (legacyAgeResult) {
+        update.$set.age = legacyAgeResult.age;
+        update.$unset = { dateOfBirth: "" };
+      }
+      const patient = await Patient.findOneAndUpdate(
+        { _id: req.params.id, clinicId: req.doctor.clinicId },
+        update,
+        { new: true, runValidators: true }
+      );
+      if (!patient) return res.status(404).json({ message: "Patient not found in your clinic." });
+      return res.json(patientResponse(patient, "receptionist"));
+    }
     const {
       name, patientNumber, dateOfBirth, age, gender = "", mobile = "", address = "",
       pastHistoryDisease = "", pastHistory = "", familyHistoryDisease = "",
@@ -277,6 +343,7 @@ router.put("/:id", async (req, res) => {
 });
 
 router.delete("/:id", async (req, res) => {
+  if (req.userRole === "receptionist") return res.status(403).json({ message: "Receptionists cannot delete patients." });
   try {
     const patient = await Patient.findOne({ _id: req.params.id, clinicId: req.doctor.clinicId }).select("_id");
     if (!patient) return res.status(404).json({ message: "Patient not found." });
@@ -305,13 +372,14 @@ router.get("/:id", async (req, res) => {
   try {
     const patient = await Patient.findOne({ _id: req.params.id, clinicId: req.doctor.clinicId }).lean();
     if (!patient) return res.status(404).json({ message: "Patient not found." });
-    res.json(patientResponse(patient));
+    res.json(patientResponse(patient, req.userRole));
   } catch (error) {
     res.status(400).json({ message: "Invalid patient ID." });
   }
 });
 
 router.get("/:id/pariksha", async (req, res) => {
+  if (req.userRole === "receptionist") return res.status(403).json({ message: "Clinical history is available to the doctor only." });
   try {
     const patient = await Patient.findOne({
       _id: req.params.id,
@@ -327,6 +395,7 @@ router.get("/:id/pariksha", async (req, res) => {
 });
 
 router.put("/:id/pariksha", async (req, res) => {
+  if (req.userRole === "receptionist") return res.status(403).json({ message: "Clinical history is available to the doctor only." });
   const pariksha = validateParikshaDetails(req.body);
   if (!pariksha) {
     return res.status(400).json({ message: "Select one valid value for every Pariksha parameter." });
@@ -347,6 +416,7 @@ router.put("/:id/pariksha", async (req, res) => {
 });
 
 router.get("/:id/prescriptions", async (req, res) => {
+  if (req.userRole === "receptionist") return res.status(403).json({ message: "Visit and prescription history is available to the doctor only." });
   try {
     const patient = await Patient.findOne({ _id: req.params.id, clinicId: req.doctor.clinicId });
     if (!patient) return res.status(404).json({ message: "Patient not found." });
@@ -359,6 +429,7 @@ router.get("/:id/prescriptions", async (req, res) => {
 });
 
 router.get("/:id/sessions", async (req, res) => {
+  if (req.userRole === "receptionist") return res.status(403).json({ message: "Use the Panchakarma workspace to view scheduled sessions." });
   try {
     const patient = await Patient.findOne({
       _id: req.params.id,
