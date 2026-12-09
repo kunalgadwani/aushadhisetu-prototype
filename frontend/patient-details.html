@@ -66,8 +66,39 @@
       </header>
       <div id="pastHistoryAlert" class="alert hidden" role="alert"></div>
       <div class="past-history-fields">
-        <label>Past history<textarea name="pastHistory" rows="3" maxlength="2000" placeholder="Previous illnesses, injuries, surgeries, or other medical history"></textarea></label>
-        <label>Family history<textarea name="familyHistory" rows="3" maxlength="2000" placeholder="Relevant family medical history"></textarea></label>
+        <div class="history-entry-field">
+          <span class="history-field-label">Past history</span>
+          <div class="history-input-row">
+            <div class="disease-picker" data-history-disease-picker="pastHistoryDisease">
+              <input type="hidden" name="pastHistoryDisease">
+              <button type="button" class="disease-picker-toggle" aria-label="Select past history disease" aria-haspopup="listbox" aria-expanded="false">Select disease</button>
+              <div class="disease-picker-panel hidden">
+                <input class="disease-picker-search" type="search" placeholder="Search diseases…" aria-label="Search past history diseases">
+                <div class="disease-picker-languages" role="tablist" aria-label="Disease language"></div>
+                <div class="disease-picker-options" role="listbox" aria-label="Past history disease options"></div>
+              </div>
+            </div>
+            <span class="history-colon" aria-hidden="true">:</span>
+            <input class="history-description-input" name="pastHistory" maxlength="2000" aria-label="Past history additional details" placeholder="Additional details">
+          </div>
+        </div>
+        <div class="history-entry-field">
+          <span class="history-field-label">Family history</span>
+          <div class="history-input-row">
+            <div class="disease-picker" data-history-disease-picker="familyHistoryDisease">
+              <input type="hidden" name="familyHistoryDisease">
+              <button type="button" class="disease-picker-toggle" aria-label="Select family history disease" aria-haspopup="listbox" aria-expanded="false">Select disease</button>
+              <div class="disease-picker-panel hidden">
+                <input class="disease-picker-search" type="search" placeholder="Search diseases…" aria-label="Search family history diseases">
+                <div class="disease-picker-languages" role="tablist" aria-label="Disease language"></div>
+                <div class="disease-picker-options" role="listbox" aria-label="Family history disease options"></div>
+              </div>
+            </div>
+            <span class="history-colon" aria-hidden="true">:</span>
+            <input class="history-description-input" name="familyHistory" maxlength="2000" aria-label="Family history additional details" placeholder="Additional details">
+          </div>
+        </div>
+        <label>Relevant notes<textarea name="notes" rows="2" maxlength="2000" placeholder="Relevant clinical notes"></textarea></label>
         <div class="form-grid">
           <label>Height<input name="height" type="text" maxlength="50" placeholder="e.g. 170 cm"></label>
           <label>Weight<input name="weight" type="text" maxlength="50" placeholder="e.g. 65 kg"></label>
