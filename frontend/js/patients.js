@@ -11,7 +11,6 @@ if (requireLogin()) initPatients();
 
 async function initPatients() {
   patientForm.elements.dateOfBirth.addEventListener("input", formatDateOfBirthInput);
-  patientForm.elements.gender.addEventListener("change", updateMenstrualHistoryField);
   // Disease history is now recorded from the patient's Past history section.
   if (location.hash === "#add") openAddPatient();
   await loadPatients();
@@ -51,7 +50,6 @@ function formatDateOfBirthInput(event) {
 function openAddPatient() {
   editingPatientId = null;
   patientForm.reset();
-  updateMenstrualHistoryField();
   setPatientFormMode(false);
   addPanel.classList.remove("hidden");
 }
@@ -62,7 +60,6 @@ function openEditPatient(patient) {
   patientForm.elements.patientNumber.value = patient.patientNumber || "";
   patientForm.elements.dateOfBirth.value = formatDateOfBirth(patient.dateOfBirth);
   patientForm.elements.gender.value = patient.gender || "";
-  patientForm.elements.menstrualObstetricalHistory.value = patient.menstrualObstetricalHistory || "";
   updateMenstrualHistoryField();
   patientForm.elements.mobile.value = patient.mobile || "";
   patientForm.elements.address.value = patient.address || "";
@@ -77,12 +74,6 @@ function closePatientForm() {
   updateMenstrualHistoryField();
   setPatientFormMode(false);
   addPanel.classList.add("hidden");
-}
-
-function updateMenstrualHistoryField() {
-  const isFemale = patientForm.elements.gender.value === "Female";
-  document.getElementById("menstrualHistoryField").classList.toggle("hidden", !isFemale);
-  if (!isFemale) patientForm.elements.menstrualObstetricalHistory.value = "";
 }
 
 async function loadPatients() {
