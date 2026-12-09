@@ -493,7 +493,8 @@ async function saveBill(event) {
     showAlert("billAlert", billItems.error);
     return;
   }
-  const isReceptionist = localStorage.getItem("as_role") === "receptionist";\n  const diagnosisFee = isReceptionist ? 0 : Number(billForm.elements.diagnosisFee.value);
+  const isReceptionist = localStorage.getItem("as_role") === "receptionist";
+  const diagnosisFee = isReceptionist ? 0 : Number(billForm.elements.diagnosisFee.value);
   if (!billItems.items.length && diagnosisFee === 0) {
     showAlert("billAlert", "Add at least one bill item or a fee.");
     return;
@@ -507,8 +508,8 @@ async function saveBill(event) {
   };
   if (!editingBillId) {
     payload.patientId = billForm.elements.patientId.value;
-    payload.includeInVisit = includeInVisitInput.checked;
-    payload.addPrescription = includeInVisitInput.checked && addPrescriptionInput.checked;
+    payload.includeInVisit = !isReceptionist && includeInVisitInput.checked;
+    payload.addPrescription = !isReceptionist && includeInVisitInput.checked && addPrescriptionInput.checked;
     payload.complaints = billForm.elements.complaints.value.trim();
     payload.advice = billForm.elements.advice.value.trim();
     if (payload.addPrescription) {
@@ -562,9 +563,8 @@ function renderBills() {
         </div>
         <strong class="bill-list-total">${formatBillCurrency(total)}</strong>
         <div class="prescription-actions bill-list-actions">
-          <a class="prescription-action" href="${withReturnTo(`/prescription-bill.html?id=${encodeURIComponent(record._id)}`, "/bills.html")}">View</a>
-          <button type="button" class="prescription-action" data-edit-bill="${escapeHTML(record._id)}">Edit</button>
-          <button type="button" class="prescription-action danger" data-delete-bill="${escapeHTML(record._id)}" data-standalone="${standalone}">Delete</button>
+          <a class="prescription-action" href="${withReturnTo(`/prescription-bill.html?id=${encodeURIComponent(record._id)}`, "/bills.html")}">Print / View</a>
+          ${localStorage.getItem("as_role") === "receptionist" ? "" : `<button type="button" class="prescription-action" data-edit-bill="${escapeHTML(record._id)}">Edit</button><button type="button" class="prescription-action danger" data-delete-bill="${escapeHTML(record._id)}" data-standalone="${standalone}">Delete</button>`}
         </div>
       </article>
     `;
