@@ -16,9 +16,20 @@ if (requireLogin()) initPatients();
 
 async function initPatients() {
   if (localStorage.getItem("as_role") === "receptionist") {
-    if (showAddButton) showAddButton.hidden = true;
+    if (showAddButton) showAddButton.hidden = false;
     addPanel.hidden = true;
-    document.getElementById("patientSubtitle").textContent = "Patient records in your clinic";
+    document.getElementById("patientSubtitle").textContent = "Basic patient details in your clinic";
+    const hiddenFields = ["patientNumber", "address", "pastHistoryDisease", "pastHistory", "familyHistoryDisease", "familyHistory", "menstrualObstetricalHistory", "notes"];
+    hiddenFields.forEach(name => {
+      const field = patientForm.elements[name];
+      const wrapper = field?.closest(".history-entry-field") || field?.closest("#menstrualHistoryField") || field?.closest("label");
+      if (wrapper) wrapper.hidden = true;
+    });
+    patientForm.elements.age.closest("label").hidden = false;
+    const headers = document.querySelectorAll(".table-wrap thead th");
+    if (headers[1]) headers[1].textContent = "Date of birth";
+    if (headers[4]) headers[4].hidden = true;
+    patientForm.elements.patientNumber.required = false;
   }
   patientForm.elements.dateOfBirth.addEventListener("input", formatDateOfBirthInput);
   patientForm.elements.gender.addEventListener("change", updateMenstrualHistoryField);
@@ -30,7 +41,7 @@ async function initPatients() {
       button.disabled = true;
     });
   }
-  if (location.hash === "#add" && localStorage.getItem("as_role") !== "receptionist") openAddPatient();
+  if (location.hash === "#add") openAddPatient();
   await loadPatients();
 }
 
@@ -207,7 +218,7 @@ function setPatientFormMode(editing) {
   addPanel.querySelector(".muted").textContent = editing
     ? "Update this patient's details."
     : "Patient details are saved to your clinic.";
-  patientForm.elements.patientNumber.required = editing;
+  patientForm.elements.patientNumber.required = editing && localStorage.getItem("as_role") !== "receptionist";
   document.getElementById("patientIdHint").textContent = editing
     ? "Patient ID must be unique in your clinic."
     : "Leave blank to assign an ID automatically.";
@@ -247,6 +258,7 @@ function openEditPatient(patient) {
   patientForm.elements.name.value = patient.name || "";
   patientForm.elements.patientNumber.value = patient.patientNumber || "";
   patientForm.elements.dateOfBirth.value = formatDateOfBirth(patient.dateOfBirth);
+  patientForm.elements.age.value = patient.age ?? "";
   patientForm.elements.gender.value = patient.gender || "";
   patientForm.elements.menstrualObstetricalHistory.value = patient.menstrualObstetricalHistory || "";
   updateMenstrualHistoryField();
@@ -289,7 +301,7 @@ function renderPatients() {
   const rows = allPatients.filter(p => [p.name, p.patientNumber, p.mobile].join(" ").toLowerCase().includes(query));
   const receptionist = localStorage.getItem("as_role") === "receptionist";
   patientRows.innerHTML = rows.length ? rows.map(p => receptionist ? `
-    <tr><td><strong>${escapeHTML(p.name)}</strong></td><td>${escapeHTML(p.patientNumber || "—")}</td><td>${escapeHTML(formatPatientAge(p.age))} / ${escapeHTML(p.gender || "—")}</td><td>${escapeHTML(p.mobile || "—")}</td><td>${p.createdAt ? formatDate(p.createdAt) : "—"}</td><td><div class="patient-actions"><a class="patient-view-action" href="/patient-details.html?id=${encodeURIComponent(p._id)}" aria-label="View basic details for ${escapeHTML(p.name)}">View</a></div></td></tr>
+    <tr><td><strong>${escapeHTML(p.name)}</strong></td><td>${escapeHTML(formatDateOfBirth(p.dateOfBirth) || "—")}</td><td>${escapeHTML(formatPatientAge(p.age))} / ${escapeHTML(p.gender || "—")}</td><td>${escapeHTML(p.mobile || "—")}</td><td hidden>—</td><td><div class="patient-actions"><a class="patient-view-action" href="/patient-details.html?id=${encodeURIComponent(p._id)}" aria-label="View basic details for ${escapeHTML(p.name)}">View</a><button type="button" class="logout" data-edit-patient="${escapeHTML(p._id)}" aria-label="Edit ${escapeHTML(p.name)}">Edit</button></div></td></tr>
   ` : `
     <tr><td><strong>${escapeHTML(p.name)}</strong></td><td>${escapeHTML(p.patientNumber)}</td><td>${escapeHTML(formatPatientAge(p.age))} / ${escapeHTML(p.gender || "—")}</td><td>${escapeHTML(p.mobile || "—")}</td><td>${formatDate(p.createdAt)}</td><td><div class="patient-actions"><a class="patient-view-action" href="/patient-details.html?id=${encodeURIComponent(p._id)}" aria-label="View ${escapeHTML(p.name)}">View</a><button type="button" class="logout" data-edit-patient="${escapeHTML(p._id)}" aria-label="Edit ${escapeHTML(p.name)}">Edit</button><button type="button" class="logout" data-delete-patient="${escapeHTML(p._id)}" aria-label="Delete ${escapeHTML(p.name)}">Delete</button></div></td></tr>
   `).join("") : '<tr><td colspan="6" class="empty">No matching patients found.</td></tr>';
@@ -324,6 +336,9 @@ patientForm.addEventListener("submit", async event => {
   button.disabled = true; button.textContent = "Saving…";
   try {
     const values = Object.fromEntries(new FormData(form));
+    if (localStorage.getItem("as_role") === "receptionist") {
+      for (const key of Object.keys(values)) if (!["name", "dateOfBirth", "age", "gender", "mobile"].includes(key)) delete values[key];
+    }
     const wasEditing = Boolean(editingPatientId);
     const path = wasEditing ? `/patients/${encodeURIComponent(editingPatientId)}` : "/patients";
     await api(path, { method: wasEditing ? "PUT" : "POST", body: JSON.stringify(values) });
