@@ -100,7 +100,7 @@ function openForm() {
 function showPatient() {
   const p=pPatients.find(item=>item._id===patientSelect.value), host=document.getElementById("selectedSessionPatient");
   startDate.disabled=!p; endDate.disabled=!p; manualDates.disabled=!p;
-  host.textContent=p ? `${p.name} · ${p.patientNumber}${p.mobile ? " · "+p.mobile : ""}` : "Select a patient to continue.";
+  host.textContent=p ? (localStorage.getItem("as_role")==="receptionist" ? `${p.name} · ${p.age ?? "Age unavailable"} · ${formatDateOfBirth(p.dateOfBirth) || "DOB unavailable"} · ${p.gender || "Gender unavailable"}${p.mobile ? " · "+p.mobile : ""}` : `${p.name} · ${p.patientNumber}${p.mobile ? " · "+p.mobile : ""}`) : "Select a patient to continue.";
 }
 function localDate(value) { if(!value)return null; const [y,m,d]=value.split("-").map(Number); return new Date(y,m-1,d); }
 function dateKey(d) { return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"); }
@@ -210,7 +210,7 @@ async function saveSession(event) {
 function renderSessions() {
   sessionList.innerHTML=pSessions.length?pSessions.map(session=>{
     const total=(session.sessionDays||[]).reduce((sum,day)=>sum+(day.therapies||[]).reduce((sub,item)=>sub+item.charges,0),0);
-    return `<article class="panchakarma-session-card"><div><strong>${escapeHTML(session.patient?.name||"Patient")}</strong><small>${escapeHTML(session.patient?.patientNumber||"")}</small><small>${escapeHTML(formatDate(session.startDate))} – ${escapeHTML(formatDate(session.endDate))} · ${session.sessionDays.length} session dates</small></div><strong>${currency(total)}</strong><div class="prescription-actions"><a class="prescription-action" href="/panchakarma-session-view.html?id=${encodeURIComponent(session._id)}">View / print</a><a class="prescription-action" href="/prescription-bill.html?id=${encodeURIComponent(session.billRecord)}">View bill</a></div></article>`;
+    return `<article class="panchakarma-session-card"><div><strong>${escapeHTML(session.patient?.name||"Patient")}</strong><small>${escapeHTML(session.patient?.patientNumber||"")}</small><small>${escapeHTML(formatDate(session.startDate))} – ${escapeHTML(formatDate(session.endDate))} · ${session.sessionDays.length} session dates</small></div><strong>${currency(total)}</strong><div class="prescription-actions"><a class="prescription-action" href="/panchakarma-session-view.html?id=${encodeURIComponent(session._id)}">View / print</a>${localStorage.getItem("as_role") === "receptionist" ? "" : `<a class="prescription-action" href="/prescription-bill.html?id=${encodeURIComponent(session.billRecord)}">View bill</a>`}</div></article>`;
   }).join(""):'<div class="patient-empty-bills"><strong>No sessions booked yet</strong><p class="muted">Choose New session to schedule therapies.</p></div>';
 }
 function currency(amount){return new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",minimumFractionDigits:2}).format(amount);}
