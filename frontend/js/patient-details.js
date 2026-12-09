@@ -138,10 +138,24 @@ async function initPatientDetails() {
     `${newVisitUrl.pathname}${newVisitUrl.search}${newVisitUrl.hash}`;
   try {
     const encodedId = encodeURIComponent(patientId);
-    const [patient, visits] = await Promise.all([
-      api(`/patients/${encodedId}`),
-      api(`/patients/${encodedId}/prescriptions`)
-    ]);
+    const patient = await api(`/patients/${encodedId}`);
+    if (localStorage.getItem("as_role") === "receptionist") {
+      document.getElementById("openPariksha").hidden = true;
+      document.getElementById("bookNextAppointment").hidden = true;
+      document.getElementById("newVisitLink").hidden = true;
+      document.getElementById("newSessionLink").hidden = true;
+      document.querySelector(".patient-record-panel").hidden = true;
+      document.getElementById("patientProfile").innerHTML = `
+        <div class="patient-profile-heading"><div><p class="eyebrow">PATIENT CONTACT</p><h2>${escapeHTML(patient.name || "Patient")}</h2></div></div>
+        <div class="patient-profile-grid">
+          <p><strong>Age</strong><span>${escapeHTML(formatPatientAge(patient.age))}</span></p>
+          <p><strong>Gender</strong><span>${escapeHTML(patient.gender || "—")}</span></p>
+          <p><strong>Mobile number</strong><span>${escapeHTML(patient.mobile || "—")}</span></p>
+        </div>`;
+      document.title = `${patient.name} — AushadhiSetu`;
+      return;
+    }
+    const visits = await api(`/patients/${encodedId}/prescriptions`);
     renderPatient(patient);
     const newSessionUrl = new URL("/panchakarma.html", location.origin);
     newSessionUrl.searchParams.set("patientId", patientId);

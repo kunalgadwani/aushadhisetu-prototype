@@ -49,7 +49,10 @@ const savedDoctor = () => {
 function setSession(data) {
   localStorage.setItem("as_token", data.token);
   localStorage.setItem("as_doctor", JSON.stringify(data.doctor));
-  if (data.receptionist) localStorage.setItem("as_role", "receptionist");
+  if (data.receptionist) {
+    localStorage.setItem("as_role", "receptionist");
+    localStorage.setItem("as_receptionist", JSON.stringify(data.receptionist));
+  }
   else if (data.role) localStorage.setItem("as_role", data.role);
   else if (!localStorage.getItem("as_role")) localStorage.setItem("as_role", "doctor");
 }
@@ -57,6 +60,7 @@ function logout() {
   localStorage.removeItem("as_token");
   localStorage.removeItem("as_doctor");
   localStorage.removeItem("as_role");
+  localStorage.removeItem("as_receptionist");
   window.location.href = "/";
 }
 function updateSidebarDoctor(doctor) {
@@ -106,6 +110,17 @@ document.querySelectorAll(".sidebar nav").forEach(nav => {
 });
 function requireLogin() {
   if (!token()) { window.location.href = "/"; return false; }
+  const role = localStorage.getItem("as_role") || "doctor";
+  if (role === "receptionist") {
+    const allowed = ["/patients.html", "/patient-details.html", "/panchakarma.html", "/bills.html"];
+    if (!allowed.includes(location.pathname)) {
+      window.location.replace("/patients.html");
+      return false;
+    }
+    document.querySelectorAll('.sidebar nav a').forEach(link => {
+      link.hidden = !["/patients.html", "/panchakarma.html", "/bills.html"].includes(link.getAttribute("href"));
+    });
+  }
   updateSidebarDoctor(savedDoctor());
   return true;
 }

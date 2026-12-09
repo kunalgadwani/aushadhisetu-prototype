@@ -5,6 +5,7 @@ const auth = require("../middleware/auth");
 
 const router = express.Router();
 router.use(auth);
+router.use((req, res, next) => req.userRole === "doctor" ? next() : res.status(403).json({ message: "This section is available to doctors only." }));
 
 router.get("/summary", async (req, res) => {
   try {

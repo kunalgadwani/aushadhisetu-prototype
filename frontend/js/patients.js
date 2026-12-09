@@ -14,10 +14,15 @@ patientRows.addEventListener("click", handlePatientAction);
 if (requireLogin()) initPatients();
 
 async function initPatients() {
+  if (localStorage.getItem("as_role") === "receptionist") {
+    document.getElementById("showAdd").hidden = true;
+    addPanel.hidden = true;
+    document.getElementById("patientSubtitle").textContent = "Basic patient contact directory";
+  }
   patientForm.elements.dateOfBirth.addEventListener("input", formatDateOfBirthInput);
   patientForm.elements.gender.addEventListener("change", updateMenstrualHistoryField);
   try {
-    await loadDiseaseCatalogue();
+    if (localStorage.getItem("as_role") !== "receptionist") await loadDiseaseCatalogue();
   } catch (error) {
     showAlert("alert", error.message);
     document.querySelectorAll(".disease-picker-toggle").forEach(button => {
@@ -281,7 +286,10 @@ async function loadPatients() {
 function renderPatients() {
   const query = document.getElementById("searchPatients").value.trim().toLowerCase();
   const rows = allPatients.filter(p => [p.name, p.patientNumber, p.mobile].join(" ").toLowerCase().includes(query));
-  patientRows.innerHTML = rows.length ? rows.map(p => `
+  const receptionist = localStorage.getItem("as_role") === "receptionist";
+  patientRows.innerHTML = rows.length ? rows.map(p => receptionist ? `
+    <tr><td><strong>${escapeHTML(p.name)}</strong></td><td>${escapeHTML(p.patientNumber || "—")}</td><td>${escapeHTML(formatPatientAge(p.age))} / ${escapeHTML(p.gender || "—")}</td><td>${escapeHTML(p.mobile || "—")}</td><td>${p.createdAt ? formatDate(p.createdAt) : "—"}</td><td><div class="patient-actions"><a class="patient-view-action" href="/patient-details.html?id=${encodeURIComponent(p._id)}" aria-label="View basic details for ${escapeHTML(p.name)}">View</a></div></td></tr>
+  ` : `
     <tr><td><strong>${escapeHTML(p.name)}</strong></td><td>${escapeHTML(p.patientNumber)}</td><td>${escapeHTML(formatPatientAge(p.age))} / ${escapeHTML(p.gender || "—")}</td><td>${escapeHTML(p.mobile || "—")}</td><td>${formatDate(p.createdAt)}</td><td><div class="patient-actions"><a class="patient-view-action" href="/patient-details.html?id=${encodeURIComponent(p._id)}" aria-label="View ${escapeHTML(p.name)}">View</a><button type="button" class="logout" data-edit-patient="${escapeHTML(p._id)}" aria-label="Edit ${escapeHTML(p.name)}">Edit</button><button type="button" class="logout" data-delete-patient="${escapeHTML(p._id)}" aria-label="Delete ${escapeHTML(p.name)}">Delete</button></div></td></tr>
   `).join("") : '<tr><td colspan="6" class="empty">No matching patients found.</td></tr>';
 }
