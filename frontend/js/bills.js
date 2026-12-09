@@ -12,6 +12,7 @@ let editingBillId = null;
 document.getElementById("showNewBill").addEventListener("click", openNewBill);
 document.getElementById("closeBillForm").addEventListener("click", closeBillForm);
 document.getElementById("addBillItem").addEventListener("click", () => addBillItemRow());
+document.getElementById("addBillComposition").addEventListener("click", () => addBillCompositionRow());
 document.getElementById("addPrescriptionItem").addEventListener("click", () => addPrescriptionItemRow());
 includeInVisitInput.addEventListener("change", updateBillOptions);
 addPrescriptionInput.addEventListener("change", updateBillOptions);
@@ -168,6 +169,7 @@ function updateBillOptions() {
 function addBillItemRow(item = {}) {
   const row = document.createElement("div");
   row.className = "bill-line-row";
+  row.dataset.billItemKind = "medicine";
   const parsedDetails = parseBillItemDetails(item.details || "");
   row.innerHTML = `
     <label>Item
@@ -201,6 +203,98 @@ function addBillItemRow(item = {}) {
   billItemsHost.appendChild(row);
   initializeBillMedicinePicker(row);
   initializeBillUnitPicker(row);
+}
+
+
+function addBillCompositionRow(item = {}) {
+  const row = document.createElement("section");
+  row.className = "prescription-item-card composition-row bill-composition-row";
+  row.dataset.billItemKind = "composition";
+  row.innerHTML = `
+    <div class="composition-row-header">
+      <div><strong>Composition</strong><small>Combine two or more medicines or herbs.</small></div>
+      <button type="button" class="remove-med" aria-label="Remove composition">×</button>
+    </div>
+    <label class="composition-name-field">Composition name *
+      <input data-composition-name required maxlength="150" placeholder="e.g. Herbal blend" value="${escapeHTML(item.name || "")}">
+    </label>
+    <div class="composition-ingredients-section">
+      <div class="composition-ingredients-heading">
+        <div><strong>Ingredients</strong><small>Add at least two and specify each quantity and unit.</small></div>
+        <button type="button" class="btn secondary small-btn add-composition-ingredient">＋ Add ingredient</button>
+      </div>
+      <div class="composition-ingredient-list"></div>
+    </div>
+    <div class="medicine-field composition-timing-field">
+      <span class="medicine-field-label">Shared daily timing</span>
+      <input data-composition-duration maxlength="100" placeholder="e.g. Morning + Night" value="${escapeHTML(item.duration || "")}">
+    </div>
+    <div class="medicine-field composition-instructions-field">
+      <label>Shared instructions
+        <input data-composition-instructions maxlength="300" placeholder="Optional instructions" value="${escapeHTML(item.instructions || "")}">
+      </label>
+    </div>
+    <div class="composition-field">Amount (INR) *
+      <input data-bill-price type="number" min="0" max="1000000000" step="0.01" required value="${escapeHTML(item.price ?? "")}" placeholder="0.00">
+    </div>
+  `;
+  billItemsHost.appendChild(row);
+  row.querySelector(".remove-med").addEventListener("click", () => row.remove());
+  row.querySelector(".add-composition-ingredient").addEventListener("click", () => addBillCompositionIngredient(row));
+  const ingredients = Array.isArray(item.ingredients) ? item.ingredients : [];
+  if (ingredients.length) ingredients.forEach(ingredient => addBillCompositionIngredient(row, ingredient));
+  else { addBillCompositionIngredient(row); addBillCompositionIngredient(row); }
+}
+
+function addBillCompositionIngredient(compositionRow, item = {}) {
+  const ingredient = document.createElement("div");
+  ingredient.className = "composition-ingredient-row";
+  ingredient.innerHTML = `
+    <div class="composition-field">
+      <label>Medicine or herb *
+        <div class="medicine-picker bill-medicine-picker">
+          <input data-ingredient-name required maxlength="150" placeholder="Search or enter an ingredient" autocomplete="off" value="${escapeHTML(item.name || "")}">
+          <div class="medicine-dropdown hidden">
+            <input class="medicine-search" type="search" placeholder="Search medicines…" aria-label="Search composition ingredients">
+            <div class="medicine-options"></div>
+          </div>
+        </div>
+      </label>
+    </div>
+    <div class="composition-field">
+      <label>Quantity *
+        <input data-ingredient-quantity required maxlength="40" placeholder="e.g. 5" value="${escapeHTML(item.quantity || "")}">
+      </label>
+    </div>
+    <div class="composition-field">
+      <span class="composition-field-label">Unit *</span>
+      <div class="bill-unit-picker ingredient-unit-picker">
+        <button type="button" class="unit-trigger" data-bill-unit-trigger aria-haspopup="true" aria-expanded="false">${escapeHTML(item.unit || "Unit")}</button>
+        <div class="unit-dropdown hidden">
+          <div class="unit-tabs" role="tablist" aria-label="Ingredient unit language">
+            <button type="button" class="unit-tab active" role="tab" aria-selected="true" data-category="hindi">Hindi</button>
+            <button type="button" class="unit-tab" role="tab" aria-selected="false" data-category="english">English</button>
+            <button type="button" class="unit-tab" role="tab" aria-selected="false" data-category="marathi">Marathi</button>
+          </div>
+          <div class="unit-options"></div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="remove-composition-ingredient" aria-label="Remove ingredient">×</button>
+  `;
+  initializeBillMedicinePicker(ingredient);
+  initializeBillUnitPicker(ingredient);
+  ingredient.querySelector(".remove-composition-ingredient").addEventListener("click", () => {
+    ingredient.remove();
+    updateBillCompositionIngredientControls(compositionRow);
+  });
+  compositionRow.querySelector(".composition-ingredient-list").appendChild(ingredient);
+  updateBillCompositionIngredientControls(compositionRow);
+}
+
+function updateBillCompositionIngredientControls(compositionRow) {
+  const ingredients = [...compositionRow.querySelectorAll(".composition-ingredient-row")];
+  ingredients.forEach(ingredient => ingredient.querySelector(".remove-composition-ingredient").classList.toggle("hidden", ingredients.length <= 2));
 }
 
 function parseBillItemDetails(value) {
@@ -336,20 +430,39 @@ function addPrescriptionItemRow(item = {}) {
 
 function readBillItems() {
   const items = [];
-  for (const row of billItemsHost.querySelectorAll(".bill-line-row")) {
+  for (const row of billItemsHost.querySelectorAll(".bill-line-row, .bill-composition-row")) {
+    const rawPrice = row.querySelector("[data-bill-price]").value;
+    const price = Number(rawPrice);
+    if (row.dataset.billItemKind === "composition") {
+      const name = row.querySelector("[data-composition-name]").value.trim();
+      const ingredientRows = [...row.querySelectorAll(".composition-ingredient-row")];
+      const ingredients = ingredientRows.map(ingredient => ({
+        name: ingredient.querySelector("[data-ingredient-name]").value.trim(),
+        quantity: ingredient.querySelector("[data-ingredient-quantity]").value.trim(),
+        unit: ingredient.querySelector("[data-bill-unit-trigger]").textContent.trim()
+      }));
+      if (!name || !rawPrice || !Number.isFinite(price) || price < 0 ||
+          ingredients.length < 2 ||
+          ingredients.some(ingredient => !ingredient.name || !ingredient.quantity || !ingredient.unit || ingredient.unit === "Unit")) {
+        return { error: "Complete the composition name, at least two ingredients, their quantities and units, and its amount." };
+      }
+      items.push({
+        kind: "composition", name, ingredients, price,
+        duration: row.querySelector("[data-composition-duration]").value.trim(),
+        instructions: row.querySelector("[data-composition-instructions]").value.trim()
+      });
+      continue;
+    }
+
     const name = row.querySelector("[data-bill-name]").value.trim();
     const detailsText = row.querySelector("[data-bill-details]").value.trim();
     const unit = row.querySelector("[data-bill-unit-trigger]").textContent.trim();
-    const details = unit && unit !== "Unit"
-      ? (detailsText ? `${detailsText} (${unit})` : unit)
-      : detailsText;
-    const rawPrice = row.querySelector("[data-bill-price]").value;
+    const details = unit && unit !== "Unit" ? (detailsText ? `${detailsText} (${unit})` : unit) : detailsText;
     if (!name && !details && !rawPrice) continue;
-    const price = Number(rawPrice);
     if (!name || !rawPrice || !Number.isFinite(price) || price < 0) {
       return { error: "Complete each bill item with a name and amount." };
     }
-    items.push({ name, details, price });
+    items.push({ kind: "medicine", name, details, price });
   }
   return { items };
 }
