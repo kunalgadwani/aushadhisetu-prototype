@@ -76,6 +76,15 @@ async function initializeBills() {
   }
 }
 
+
+async function loadBillMedicineCatalogue() {
+  const response = await fetch("/data/medicines.json");
+  if (!response.ok) throw new Error("Could not load the medicine catalogue.");
+  const medicines = await response.json();
+  if (!Array.isArray(medicines)) throw new Error("The medicine catalogue has an invalid format.");
+  allMedicines = medicines.filter(item => item && typeof item.name === "string" && item.name.trim());
+}
+
 function openNewBill() {
   resetBillForm();
   editingBillId = null;
@@ -147,12 +156,80 @@ function addBillItemRow(item = {}) {
   const row = document.createElement("div");
   row.className = "bill-line-row";
   row.innerHTML = `
-    <label>Item<input data-bill-name maxlength="150" value="${escapeHTML(item.name || "")}" placeholder="Medicine or service"></label>
+    <label>Item
+      <div class="medicine-picker bill-medicine-picker">
+        <input data-bill-name maxlength="150" autocomplete="off" value="${escapeHTML(item.name || "")}" placeholder="Search medicines or enter a service">
+        <div class="medicine-dropdown hidden">
+          <input class="medicine-search" type="search" placeholder="Search medicine name or category" aria-label="Search medicines">
+          <div class="medicine-options"></div>
+        </div>
+      </div>
+    </label>
     <label>Details<input data-bill-details maxlength="2000" value="${escapeHTML(item.details || "")}" placeholder="Optional details"></label>
     <label>Amount (INR)<input data-bill-price type="number" min="0" max="1000000000" step="0.01" value="${escapeHTML(item.price ?? "")}" placeholder="0.00"></label>
     <button class="prescription-action danger" type="button" data-remove-bill-item aria-label="Remove bill item">Remove</button>
   `;
   billItemsHost.appendChild(row);
+  initializeBillMedicinePicker(row);
+}
+
+function initializeBillMedicinePicker(row) {
+  const picker = row.querySelector(".bill-medicine-picker");
+  const field = picker.querySelector("[data-bill-name]");
+  const dropdown = picker.querySelector(".medicine-dropdown");
+  const search = picker.querySelector(".medicine-search");
+  const options = picker.querySelector(".medicine-options");
+
+  field.addEventListener("focus", () => openBillMedicineDropdown(picker));
+  field.addEventListener("click", () => openBillMedicineDropdown(picker));
+  field.addEventListener("input", () => {
+    openBillMedicineDropdown(picker);
+    search.value = field.value;
+    renderBillMedicineOptions(picker);
+  });
+  search.addEventListener("input", () => renderBillMedicineOptions(picker));
+  options.addEventListener("click", event => {
+    const option = event.target.closest(".medicine-option");
+    if (!option) return;
+    field.value = option.dataset.medicineName;
+    dropdown.classList.add("hidden");
+    field.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
+
+function openBillMedicineDropdown(picker) {
+  const dropdown = picker.querySelector(".medicine-dropdown");
+  const search = picker.querySelector(".medicine-search");
+  dropdown.classList.remove("hidden");
+  search.value = picker.querySelector("[data-bill-name]").value;
+  renderBillMedicineOptions(picker);
+}
+
+function renderBillMedicineOptions(picker) {
+  const search = picker.querySelector(".medicine-search");
+  const options = picker.querySelector(".medicine-options");
+  const query = search.value.trim().toLowerCase();
+  const matches = allMedicines.filter(medicine =>
+    medicine.name.toLowerCase().includes(query) ||
+    String(medicine.category || "").toLowerCase().includes(query)
+  ).slice(0, 50);
+
+  options.replaceChildren();
+  if (!matches.length) {
+    const empty = document.createElement("p");
+    empty.className = "medicine-empty";
+    empty.textContent = "No matching medicines. You can still enter a service name.";
+    options.appendChild(empty);
+    return;
+  }
+  matches.forEach(medicine => {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.className = "medicine-option";
+    option.dataset.medicineName = medicine.name;
+    option.textContent = medicine.category ? `${medicine.name} · ${medicine.category}` : medicine.name;
+    options.appendChild(option);
+  });
 }
 
 function addPrescriptionItemRow(item = {}) {
@@ -286,6 +363,14 @@ function renderBills() {
     `;
   }).join("") : '<div class="patient-empty-bills"><strong>No bills recorded yet</strong><p class="muted">Create a bill to see it here.</p></div>';
 }
+
+
+document.addEventListener("mousedown", event => {
+  if (!event.target.closest(".bill-medicine-picker")) {
+    document.querySelectorAll(".bill-medicine-picker .medicine-dropdown")
+      .forEach(dropdown => dropdown.classList.add("hidden"));
+  }
+});
 
 function formatBillCurrency(amount) {
   return new Intl.NumberFormat("en-IN", {
