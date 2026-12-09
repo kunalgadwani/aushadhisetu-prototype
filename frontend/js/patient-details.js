@@ -156,7 +156,8 @@ async function initPatientDetails() {
       document.title = `${patient.name} — AushadhiSetu`;
       return;
     }
-    const visits = await api(`/patients/${encodedId}/prescriptions`);
+    // Render the patient's core profile as soon as it is fetched. Loading visit,
+    // bill, or session history must never keep the profile stuck on its loading state.
     renderPatient(patient);
     const newSessionUrl = new URL("/panchakarma.html", location.origin);
     newSessionUrl.searchParams.set("patientId", patientId);
@@ -167,6 +168,7 @@ async function initPatientDetails() {
     document.getElementById("appointmentBookingPatient").textContent = patient.name;
     document.getElementById("bookNextAppointment").disabled = false;
     document.getElementById("openPariksha").disabled = false;
+    const visits = await api(`/patients/${encodedId}/prescriptions`);
     renderPatientVisits(visits);
     renderPatientBills(visits);
     document.title = `${patient.name} — AushadhiSetu`;
