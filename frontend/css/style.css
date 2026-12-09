@@ -546,6 +546,12 @@
 .bill-line-row label{display:grid;gap:6px;min-width:0;font-size:10px;font-weight:700}
 .bill-line-row input{width:100%;min-width:0;padding:9px 10px;border:1px solid #dfe7e1;border-radius:8px;background:#fff;color:var(--ink);font:500 12px 'DM Sans',sans-serif}
 .bill-line-row .prescription-action{white-space:nowrap}
+.bill-details-picker{display:flex;align-items:stretch;min-width:0}
+.bill-details-picker>[data-bill-details]{flex:1;width:1%;border-radius:8px 0 0 8px!important}
+.bill-unit-picker{position:relative;flex:none}
+.bill-unit-picker>.unit-trigger{height:100%;max-width:94px;border:1px solid #dfe7e1;border-left:0;border-radius:0 8px 8px 0;padding:9px 8px}
+.bill-unit-picker .unit-dropdown{left:auto;right:0;width:250px}
+@media(max-width:620px){.bill-line-row{grid-template-columns:1fr 1fr}.bill-line-row label:first-child,.bill-line-row label:nth-child(2){grid-column:span 2}.bill-line-row .prescription-action{justify-self:start}}
 .bill-advice-field{display:grid;gap:7px;margin-top:14px;font-size:11px;font-weight:700}
 .bill-advice-field textarea{width:100%;padding:10px 12px;border:1px solid #dfe7e1;border-radius:9px;background:#fcfefc;color:var(--ink);font:500 13px 'DM Sans',sans-serif}
 .bill-list-card{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
