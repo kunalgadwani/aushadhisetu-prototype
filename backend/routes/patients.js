@@ -306,7 +306,7 @@ function validatePastHistoryDetails(details) {
   const limits = {
     pastHistoryDisease: 200, pastHistory: 2000,
     familyHistoryDisease: 200, familyHistory: 2000,
-    notes: 2000, height: 50, weight: 50, bloodPressure: 50, spo2: 50, bloodGroup: 20
+    notes: 2000, height: 20, heightUnit: 10, weight: 20, bloodPressure: 30, spo2: 20, bloodGroup: 20
   };
   if (!details || typeof details !== "object" || Array.isArray(details) ||
       Object.keys(details).some(field => !Object.prototype.hasOwnProperty.call(limits, field))) return null;
@@ -316,6 +316,7 @@ function validatePastHistoryDetails(details) {
     if (typeof value !== "string" || value.length > maxLength) return null;
     validated[field] = value.trim();
   }
+  if (!["cm", "m", "ft"].includes(validated.heightUnit)) return null;
   return validated;
 }
 
@@ -334,6 +335,7 @@ router.get("/:id/past-history", async (req, res) => {
       familyHistory: saved.familyHistory ?? patient.familyHistory ?? "",
       notes: saved.notes ?? patient.notes ?? "",
       height: saved.height ?? "",
+      heightUnit: saved.heightUnit ?? "cm",
       weight: saved.weight ?? "",
       bloodPressure: saved.bloodPressure ?? "",
       spo2: saved.spo2 ?? "",
