@@ -203,6 +203,61 @@ router.post("/receptionists", auth, async (req, res) => {
   }
 });
 
+router.put("/receptionists/:id", auth, async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can manage receptionists." });
+  try {
+    const { receptionistId, name, age, gender, education = "", username, password } = req.body || {};
+    if (![receptionistId, name, gender, username, education].every(value => typeof value === "string") ||
+        typeof age !== "number" || !Number.isInteger(age) ||
+        (password !== undefined && typeof password !== "string")) {
+      return res.status(400).json({ message: "Enter valid receptionist details." });
+    }
+    if (!receptionistId.trim() || !/^[a-zA-Z0-9._-]{3,40}$/.test(receptionistId.trim()) ||
+        !name.trim() || name.trim().length > 100 || age < 16 || age > 100 ||
+        education.trim().length > 160 ||
+        !["female", "male", "non-binary", "prefer-not-to-say"].includes(gender) ||
+        !/^[a-zA-Z0-9._-]{3,32}$/.test(username.trim())) {
+      return res.status(400).json({ message: "Check the receptionist ID, name, age, gender, education and username." });
+    }
+    if (password !== undefined && password !== "" && (password.length < 8 || password.length > 128)) {
+      return res.status(400).json({ message: "A new password must contain 8–128 characters." });
+    }
+    const receptionist = await Receptionist.findOne({ _id: req.params.id, doctor: req.doctor._id });
+    if (!receptionist) return res.status(404).json({ message: "Receptionist not found." });
+    receptionist.receptionistId = receptionistId.trim().toUpperCase();
+    receptionist.name = name.trim();
+    receptionist.age = age;
+    receptionist.gender = gender;
+    receptionist.education = education.trim();
+    receptionist.username = username.trim().toLowerCase();
+    if (password) receptionist.passwordHash = await bcrypt.hash(password, 12);
+    await receptionist.save();
+    res.json(publicReceptionist(receptionist));
+  } catch (error) {
+    if (error.code === 11000) {
+      const field = duplicateKeyField(error);
+      return res.status(409).json({ message: field === "username" ? "That username is already in use." : "That receptionist ID is already in use." });
+    }
+    if (error.name === "CastError") return res.status(400).json({ message: "Invalid receptionist ID." });
+    if (error.name === "ValidationError") return res.status(400).json({ message: "Receptionist details are invalid." });
+    console.error("Receptionist update error:", error);
+    res.status(500).json({ message: "Could not update receptionist." });
+  }
+});
+
+router.delete("/receptionists/:id", auth, async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can manage receptionists." });
+  try {
+    const result = await Receptionist.deleteOne({ _id: req.params.id, doctor: req.doctor._id });
+    if (result.deletedCount !== 1) return res.status(404).json({ message: "Receptionist not found." });
+    res.json({ message: "Receptionist deleted." });
+  } catch (error) {
+    if (error.name === "CastError") return res.status(400).json({ message: "Invalid receptionist ID." });
+    console.error("Receptionist deletion error:", error);
+    res.status(500).json({ message: "Could not delete receptionist." });
+  }
+});
+
 router.put("/profile", auth, async (req, res) => {
   try {
     const {
