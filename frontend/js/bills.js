@@ -68,7 +68,7 @@ async function initializeBills() {
     patients.forEach(patient => {
       const option = document.createElement("option");
       option.value = patient._id;
-      option.textContent = `${patient.name} · ${patient.patientNumber}`;
+      option.textContent = localStorage.getItem("as_role") === "receptionist" ? patient.name : `${patient.name} · ${patient.patientNumber}`;
       patientSelect.appendChild(option);
     });
     allBills = bills;
