@@ -114,8 +114,9 @@ function openNewBill() {
 
 function configureReceptionistBillForm() {
   const isReceptionist = localStorage.getItem("as_role") === "receptionist";
-  document.querySelectorAll(".bill-diagnosis-field, .bill-diagnosis-fee-field, #billLinkOptions, #billPrescriptionFields")
-    .forEach(field => field.hidden = isReceptionist || field.id === "billLinkOptions" || field.id === "billPrescriptionFields");
+  document.querySelectorAll(".bill-diagnosis-field, .bill-diagnosis-fee-field, #billLinkOptions")
+    .forEach(field => field.hidden = isReceptionist);
+  document.getElementById("billPrescriptionFields").hidden = true;
   if (isReceptionist) {
     includeInVisitInput.checked = false;
     addPrescriptionInput.checked = false;
