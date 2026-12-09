@@ -10,7 +10,7 @@ const router = express.Router();
 router.use(auth);
 router.use((req, res, next) => {
   if (req.userRole !== "receptionist") return next();
-  if (req.method !== "GET" || /\\/(pariksha|prescriptions|sessions)(\\/|$)/.test(req.path)) {
+  if (req.method !== "GET" || ["/pariksha", "/prescriptions", "/sessions"].some(part => req.path.includes(part))) {
     return res.status(403).json({ message: "Receptionists can only view basic patient details." });
   }
   next();
