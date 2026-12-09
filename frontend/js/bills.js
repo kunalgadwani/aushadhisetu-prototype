@@ -91,7 +91,12 @@ function openNewBill() {
   document.getElementById("billFormTitle").textContent = "Create bill";
   document.getElementById("billFormDescription").textContent = "Record a bill on its own or include it with a visit.";
   document.getElementById("saveBillButton").textContent = "Save bill";
-  document.getElementById("billLinkOptions").hidden = false;
+  const receptionist = localStorage.getItem("as_role") === "receptionist";
+  document.getElementById("billLinkOptions").hidden = receptionist;
+  document.getElementById("billPrescriptionFields").hidden = receptionist;
+  document.getElementById("billFormDescription").textContent = receptionist
+    ? "Create a standalone bill without a consultation or prescription."
+    : "Record a bill on its own or include it with a visit.";
   document.getElementById("billRecordTypeNote").classList.add("hidden");
   addBillItemRow();
   billPanel.scrollIntoView({ behavior: "smooth", block: "start" });
