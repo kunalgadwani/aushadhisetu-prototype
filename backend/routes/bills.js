@@ -47,17 +47,11 @@ function normalizeBillItems(items) {
         unit: ingredient.unit.trim()
       })));
     }
-    if ([item.duration, item.instructions].some(value => value != null && typeof value !== "string") ||
-        (item.duration || "").length > 100 || (item.instructions || "").length > 300) {
-      return { error: "Composition timing or instructions are invalid." };
-    }
     normalized.push({
       kind,
       name: item.name.trim(),
       details: (item.details || "").trim(),
       ingredients,
-      duration: (item.duration || "").trim(),
-      instructions: (item.instructions || "").trim(),
       price: item.price
     });
   }
