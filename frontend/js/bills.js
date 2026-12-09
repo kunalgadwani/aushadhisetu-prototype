@@ -253,7 +253,7 @@ function addBillCompositionIngredient(compositionRow, item = {}) {
     <div class="composition-field">
       <label>Medicine or herb *
         <div class="medicine-picker bill-medicine-picker">
-          <input data-ingredient-name required maxlength="150" placeholder="Search or enter an ingredient" autocomplete="off" value="${escapeHTML(item.name || "")}">
+          <input data-bill-name data-ingredient-name required maxlength="150" placeholder="Search or enter an ingredient" autocomplete="off" value="${escapeHTML(item.name || "")}">
           <div class="medicine-dropdown hidden">
             <input class="medicine-search" type="search" placeholder="Search medicines…" aria-label="Search composition ingredients">
             <div class="medicine-options"></div>
