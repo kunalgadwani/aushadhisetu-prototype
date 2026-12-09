@@ -406,6 +406,44 @@ function addCompositionRow() {
       </div>
       <div class="composition-ingredient-list"></div>
     </div>
+    <div class="medicine-field composition-dose-field">
+      <span class="medicine-field-label">Dose</span>
+      <div class="dosage-picker">
+        <input name="compositionDosageQuantity" type="number" min="0" step="any" placeholder="Amount" aria-label="Composition dose amount">
+        <button type="button" class="unit-trigger" aria-label="Choose composition dose unit" aria-haspopup="true" aria-expanded="false">Unit</button>
+        <div class="unit-dropdown hidden">
+          <div class="unit-tabs" role="tablist" aria-label="Dose unit language">
+            ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
+          </div>
+          <div class="unit-options"></div>
+        </div>
+      </div>
+    </div>
+    <div class="medicine-field composition-take-with-field">
+      <span class="medicine-field-label">Take with</span>
+      <div class="take-with-picker dosage-picker">
+        <input name="compositionTakeWithAmount" type="text" maxlength="40" placeholder="Amount" aria-label="Composition take with amount">
+        <button type="button" class="unit-trigger" aria-label="Choose take with unit" aria-haspopup="true" aria-expanded="false">Unit</button>
+        <div class="unit-dropdown hidden">
+          <div class="unit-tabs" role="tablist" aria-label="Take with unit language">
+            ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
+          </div>
+          <div class="unit-options"></div>
+        </div>
+      </div>
+    </div>
+    <div class="medicine-field composition-anupan-field">
+      <span class="medicine-field-label">Anupan</span>
+      <div class="component-picker">
+        <button type="button" class="component-trigger" aria-label="Choose composition anupan" aria-haspopup="true" aria-expanded="false">Pick Anupan</button>
+        <div class="component-dropdown hidden">
+          <div class="unit-tabs" role="tablist" aria-label="Anupan language">
+            ${unitCategories.map((category, index) => `<button type="button" class="unit-tab${index === 0 ? " active" : ""}" role="tab" aria-selected="${index === 0}" data-category="${category}">${category[0].toUpperCase()}${category.slice(1)}</button>`).join("")}
+          </div>
+          <div class="component-options"></div>
+        </div>
+      </div>
+    </div>
     <div class="medicine-field composition-timing-field">
       <span class="medicine-field-label">Shared daily timing</span>
       <div class="duration-picker">
@@ -438,9 +476,31 @@ function addCompositionRow() {
   addCompositionIngredientRow(row);
   initializeDurationPicker(row);
   initializeInstructionsPicker(row);
+  initializeUnitPicker(row.querySelector(".composition-dose-field .dosage-picker"));
+  initializeUnitPicker(row.querySelector(".composition-take-with-field .take-with-picker"));
+  initializeCompositionAnupanPicker(row);
   medicineRowsElement.appendChild(row);
   updatePrescriptionItemsEmpty();
   return row;
+}
+
+function initializeCompositionAnupanPicker(row) {
+  const picker = row.querySelector(".composition-anupan-field .component-picker");
+  const trigger = picker.querySelector(".component-trigger");
+  const dropdown = picker.querySelector(".component-dropdown");
+  trigger.addEventListener("click", () => {
+    const isOpen = !dropdown.classList.contains("hidden");
+    closeUnitDropdowns();
+    closeDurationDropdowns();
+    closeInstructionsDropdowns();
+    closeComponentDropdowns(dropdown);
+    dropdown.classList.toggle("hidden", isOpen);
+    trigger.setAttribute("aria-expanded", String(!isOpen));
+    if (!isOpen) renderComponentOptions(dropdown, "hindi");
+  });
+  picker.querySelectorAll(".unit-tab").forEach(tab => {
+    tab.addEventListener("click", () => renderComponentOptions(dropdown, tab.dataset.category));
+  });
 }
 
 function addCompositionIngredientRow(compositionRow) {
@@ -1357,6 +1417,16 @@ function serializePrescriptionItem(row) {
         quantity: ingredient.querySelector('[name="ingredientQuantity"]').value,
         unit: ingredient.querySelector(".unit-trigger").textContent
       })),
+      dosage: [
+        row.querySelector('[name="compositionDosageQuantity"]').value,
+        row.querySelector(".composition-dose-field .unit-trigger").textContent === "Unit" ? "" : row.querySelector(".composition-dose-field .unit-trigger").textContent,
+        [
+          "take with",
+          row.querySelector('[name="compositionTakeWithAmount"]').value,
+          row.querySelector(".composition-take-with-field .unit-trigger").textContent === "Unit" ? "" : row.querySelector(".composition-take-with-field .unit-trigger").textContent
+        ].filter((part, index) => index === 0 || part).join(" "),
+        row.querySelector(".composition-anupan-field .component-picker").dataset.value || ""
+      ].filter(Boolean).join(" "),
       duration,
       instructions
     };
