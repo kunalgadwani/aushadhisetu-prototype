@@ -1,9 +1,5 @@
 let allPatients = [];
 let editingPatientId = null;
-const diseasePickerLanguages = ["english", "hindi", "marathi", "sanskrit"];
-let diseaseCatalogue = [];
-let englishDiseaseNames = new Map();
-const diseasePickers = [];
 const addPanel = document.getElementById("addPanel");
 const patientForm = document.getElementById("patientForm");
 const patientRows = document.getElementById("patientRows");
@@ -19,174 +15,6 @@ async function initPatients() {
   // Disease history is now recorded from the patient's Past history section.
   if (location.hash === "#add") openAddPatient();
   await loadPatients();
-}
-
-async function loadDiseaseCatalogue() {
-  const response = await fetch("/data/diseases.json");
-  if (!response.ok) throw new Error("Could not load disease options for patient history.");
-  const data = await response.json();
-  if (!Array.isArray(data)) throw new Error("Disease options are not in a valid list format.");
-  diseaseCatalogue = data.filter(entry =>
-    entry &&
-    typeof entry.name === "string" &&
-    Number.isInteger(entry.index) &&
-    entry.index >= 1 &&
-    entry.index <= 60 &&
-    diseasePickerLanguages.includes(entry.sub_category)
-  );
-  if (diseaseCatalogue.length !== 240) throw new Error("Disease options must include 60 indexed diseases in each language.");
-  for (const language of diseasePickerLanguages) {
-    const languageEntries = diseaseCatalogue.filter(entry => entry.sub_category === language);
-    if (languageEntries.length !== 60 || new Set(languageEntries.map(entry => entry.index)).size !== 60) {
-      throw new Error(`${language} disease options must have unique indexes from 1 to 60.`);
-    }
-  }
-  englishDiseaseNames = new Map(
-    diseaseCatalogue
-      .filter(entry => entry.sub_category === "english")
-      .map(entry => [entry.index, entry.name])
-  );
-  initializeDiseasePickers();
-}
-
-function initializeDiseasePickers() {
-  document.querySelectorAll("[data-disease-picker]").forEach(picker => {
-    const fieldName = picker.dataset.diseasePicker;
-    const control = {
-      fieldName,
-      field: patientForm.elements[fieldName],
-      toggle: picker.querySelector(".disease-picker-toggle"),
-      panel: picker.querySelector(".disease-picker-panel"),
-      search: picker.querySelector(".disease-picker-search"),
-      languageTabs: picker.querySelector(".disease-picker-languages"),
-      options: picker.querySelector(".disease-picker-options"),
-      activeLanguage: "english"
-    };
-    if (!control.field || !control.toggle || !control.panel || !control.search ||
-        !control.languageTabs || !control.options) {
-      throw new Error(`The ${fieldName} disease selector is incomplete.`);
-    }
-    control.search.placeholder = "Search English disease names…";
-
-    control.languageTabs.innerHTML = diseasePickerLanguages.map(language => `
-      <button type="button" class="catalog-category${language === control.activeLanguage ? " active" : ""}"
-        role="tab" aria-selected="${language === control.activeLanguage}" data-language="${language}">
-        ${language[0].toUpperCase()}${language.slice(1)}
-      </button>
-    `).join("");
-    control.languageTabs.addEventListener("click", event => {
-      const tab = event.target.closest("[data-language]");
-      if (!tab) return;
-      control.activeLanguage = tab.dataset.language;
-      const languageLabel = control.activeLanguage[0].toUpperCase() + control.activeLanguage.slice(1);
-      control.search.placeholder = control.activeLanguage === "english"
-        ? "Search English disease names…"
-        : `Search English or ${languageLabel} disease names…`;
-      control.languageTabs.querySelectorAll("[data-language]").forEach(button => {
-        const isActive = button === tab;
-        button.classList.toggle("active", isActive);
-        button.setAttribute("aria-selected", String(isActive));
-      });
-      renderDiseaseOptions(control);
-    });
-    control.search.addEventListener("input", () => renderDiseaseOptions(control));
-    control.toggle.addEventListener("click", () => {
-      const shouldOpen = control.panel.classList.contains("hidden");
-      closeDiseasePickers();
-      control.panel.classList.toggle("hidden", !shouldOpen);
-      control.toggle.setAttribute("aria-expanded", String(shouldOpen));
-      if (shouldOpen) {
-        renderDiseaseOptions(control);
-        control.search.focus();
-      }
-    });
-    control.options.addEventListener("click", event => {
-      const option = event.target.closest("[data-disease]");
-      if (!option) return;
-      control.field.value = option.dataset.disease;
-      control.toggle.textContent = option.dataset.disease
-        ? `#${option.dataset.index} · ${option.dataset.disease}`
-        : "Select disease";
-      control.search.value = "";
-      control.panel.classList.add("hidden");
-      control.toggle.setAttribute("aria-expanded", "false");
-    });
-
-    diseasePickers.push({ picker, ...control });
-    renderDiseaseOptions(control);
-  });
-  document.addEventListener("click", event => {
-    diseasePickers.forEach(control => {
-      if (!control.picker.contains(event.target)) {
-        control.panel.classList.add("hidden");
-        control.toggle.setAttribute("aria-expanded", "false");
-      }
-    });
-  });
-}
-
-function renderDiseaseOptions(control) {
-  const query = control.search.value.trim().toLocaleLowerCase();
-  const matchingDiseases = diseaseCatalogue.filter(entry =>
-    entry.sub_category === control.activeLanguage &&
-    (
-      entry.name.toLocaleLowerCase().includes(query) ||
-      englishDiseaseNames.get(entry.index).toLocaleLowerCase().includes(query) ||
-      String(entry.index) === query
-    )
-  );
-  control.options.replaceChildren();
-  if (control.field.value) {
-    const clearOption = document.createElement("button");
-    clearOption.type = "button";
-    clearOption.className = "disease-picker-option";
-    clearOption.setAttribute("role", "option");
-    clearOption.dataset.disease = "";
-    clearOption.textContent = "Clear selection";
-    control.options.appendChild(clearOption);
-  }
-  if (!matchingDiseases.length) {
-    const empty = document.createElement("p");
-    empty.className = "disease-picker-empty";
-    empty.textContent = "No matching diseases.";
-    control.options.appendChild(empty);
-    return;
-  }
-  matchingDiseases.forEach(entry => {
-    const option = document.createElement("button");
-    option.type = "button";
-    option.className = "disease-picker-option";
-    option.setAttribute("role", "option");
-    option.dataset.disease = entry.name;
-    option.dataset.index = entry.index;
-    option.textContent = `#${entry.index} · ${entry.name}`;
-    control.options.appendChild(option);
-  });
-}
-
-function closeDiseasePickers() {
-  diseasePickers.forEach(control => {
-    control.panel.classList.add("hidden");
-    control.toggle.setAttribute("aria-expanded", "false");
-  });
-}
-
-function setDiseasePickerValue(fieldName, value) {
-  const control = diseasePickers.find(picker => picker.fieldName === fieldName);
-  if (!control) return;
-  control.field.value = value || "";
-  const entry = diseaseCatalogue.find(item => item.name === value);
-  control.toggle.textContent = entry ? `#${entry.index} · ${value}` : value || "Select disease";
-}
-
-function resetDiseasePickers() {
-  diseasePickers.forEach(control => {
-    control.field.value = "";
-    control.toggle.textContent = "Select disease";
-    control.search.value = "";
-    control.panel.classList.add("hidden");
-    control.toggle.setAttribute("aria-expanded", "false");
-  });
 }
 
 function setPatientFormMode(editing) {
@@ -224,7 +52,6 @@ function openAddPatient() {
   editingPatientId = null;
   patientForm.reset();
   updateMenstrualHistoryField();
-  resetDiseasePickers();
   setPatientFormMode(false);
   addPanel.classList.remove("hidden");
 }
@@ -308,7 +135,6 @@ patientForm.addEventListener("submit", async event => {
     await api(path, { method: wasEditing ? "PUT" : "POST", body: JSON.stringify(values) });
     form.reset();
     updateMenstrualHistoryField();
-    resetDiseasePickers();
     editingPatientId = null;
     setPatientFormMode(false);
     addPanel.classList.add("hidden");
