@@ -31,9 +31,33 @@ function normalizeBillItems(items) {
         (item.details || "").length > 2000 || !validBillAmount(item.price)) {
       return { error: "Each bill item needs a name and a valid price." };
     }
+    const kind = item.kind === "composition" ? "composition" : "medicine";
+    const ingredients = [];
+    if (kind === "composition") {
+      if (!Array.isArray(item.ingredients) || item.ingredients.length < 2 || item.ingredients.length > 50 ||
+          item.ingredients.some(ingredient => !ingredient || typeof ingredient !== "object" ||
+            typeof ingredient.name !== "string" || !ingredient.name.trim() || ingredient.name.trim().length > 150 ||
+            typeof ingredient.quantity !== "string" || !ingredient.quantity.trim() || ingredient.quantity.length > 40 ||
+            typeof ingredient.unit !== "string" || !ingredient.unit.trim() || ingredient.unit.length > 100)) {
+        return { error: "Each composition needs at least two ingredients with a name, quantity, and unit." };
+      }
+      ingredients.push(...item.ingredients.map(ingredient => ({
+        name: ingredient.name.trim(),
+        quantity: ingredient.quantity.trim(),
+        unit: ingredient.unit.trim()
+      })));
+    }
+    if ([item.duration, item.instructions].some(value => value != null && typeof value !== "string") ||
+        (item.duration || "").length > 100 || (item.instructions || "").length > 300) {
+      return { error: "Composition timing or instructions are invalid." };
+    }
     normalized.push({
+      kind,
       name: item.name.trim(),
       details: (item.details || "").trim(),
+      ingredients,
+      duration: (item.duration || "").trim(),
+      instructions: (item.instructions || "").trim(),
       price: item.price
     });
   }
