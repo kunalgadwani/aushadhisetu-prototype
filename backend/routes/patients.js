@@ -304,6 +304,61 @@ router.get("/:id", async (req, res) => {
   }
 });
 
+function validatePastHistoryDetails(details) {
+  const allowedFields = ["pastHistory", "familyHistory", "height", "weight", "bloodPressure", "spo2", "bloodGroup"];
+  if (!details || typeof details !== "object" || Array.isArray(details) ||
+      Object.keys(details).some(field => !allowedFields.includes(field))) return null;
+  const validated = {};
+  for (const field of allowedFields) {
+    const value = details[field] ?? "";
+    const maxLength = field === "pastHistory" || field === "familyHistory" ? 2000 : 50;
+    if (typeof value !== "string" || value.length > maxLength) return null;
+    validated[field] = value.trim();
+  }
+  return validated;
+}
+
+router.get("/:id/past-history", async (req, res) => {
+  try {
+    const patient = await Patient.findOne({
+      _id: req.params.id,
+      clinicId: req.doctor.clinicId
+    }).select("pastHistoryDetails pastHistoryDisease pastHistory familyHistoryDisease familyHistory").lean();
+    if (!patient) return res.status(404).json({ message: "Patient not found." });
+    res.json(patient.pastHistoryDetails || {
+      pastHistory: [patient.pastHistoryDisease, patient.pastHistory].filter(Boolean).join(": "),
+      familyHistory: [patient.familyHistoryDisease, patient.familyHistory].filter(Boolean).join(": "),
+      height: "",
+      weight: "",
+      bloodPressure: "",
+      spo2: "",
+      bloodGroup: ""
+    });
+  } catch (error) {
+    if (error.name === "CastError") return res.status(400).json({ message: "Invalid patient ID." });
+    console.error("Patient past history load error:", error);
+    res.status(500).json({ message: "Could not load past history details." });
+  }
+});
+
+router.put("/:id/past-history", async (req, res) => {
+  const details = validatePastHistoryDetails(req.body);
+  if (!details) return res.status(400).json({ message: "Enter valid text for each past history and measurement field." });
+  try {
+    const patient = await Patient.findOneAndUpdate(
+      { _id: req.params.id, clinicId: req.doctor.clinicId },
+      { $set: { pastHistoryDetails: details } },
+      { new: true, runValidators: true }
+    ).select("pastHistoryDetails").lean();
+    if (!patient) return res.status(404).json({ message: "Patient not found." });
+    res.json(patient.pastHistoryDetails);
+  } catch (error) {
+    if (error.name === "CastError") return res.status(400).json({ message: "Invalid patient ID." });
+    console.error("Patient past history save error:", error);
+    res.status(500).json({ message: "Could not save past history details." });
+  }
+});
+
 router.get("/:id/pariksha", async (req, res) => {
   try {
     const patient = await Patient.findOne({
