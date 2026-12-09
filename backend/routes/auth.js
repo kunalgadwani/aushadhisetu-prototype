@@ -204,6 +204,72 @@ router.post("/receptionists", auth, async (req, res) => {
   }
 });
 
+
+router.put("/receptionists/:id", auth, async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can edit receptionists." });
+  try {
+    const { receptionistId = "", name, age, gender, education = "", username, password = "" } = req.body || {};
+    if (![name, gender, username].every(value => typeof value === "string" && value.trim()) ||
+        typeof age !== "number" || !Number.isInteger(age) ||
+        typeof receptionistId !== "string" || typeof education !== "string" || typeof password !== "string") {
+      return res.status(400).json({ message: "Complete the required receptionist details." });
+    }
+    if (name.trim().length > 100 || age < 16 || age > 100 || education.trim().length > 160) {
+      return res.status(400).json({ message: "Receptionist details exceed the allowed limits." });
+    }
+    if (!["female", "male", "non-binary", "prefer-not-to-say"].includes(gender)) {
+      return res.status(400).json({ message: "Choose a valid gender." });
+    }
+    if (!/^[a-zA-Z0-9._-]{3,32}$/.test(username.trim())) {
+      return res.status(400).json({ message: "Username must be 3–32 characters using letters, numbers, dots, underscores or hyphens." });
+    }
+    if (receptionistId.trim() && !/^[a-zA-Z0-9._-]{3,40}$/.test(receptionistId.trim())) {
+      return res.status(400).json({ message: "Receptionist ID must be 3–40 characters using letters, numbers, dots, underscores or hyphens." });
+    }
+    if (password && (password.length < 8 || password.length > 128)) {
+      return res.status(400).json({ message: "A new password must contain 8–128 characters." });
+    }
+    const receptionist = await Receptionist.findOne({ _id: req.params.id, doctor: req.doctor._id });
+    if (!receptionist) return res.status(404).json({ message: "Receptionist not found in your clinic." });
+    receptionist.receptionistId = receptionistId.trim().toUpperCase() || receptionist.receptionistId;
+    receptionist.name = name.trim();
+    receptionist.age = age;
+    receptionist.gender = gender;
+    receptionist.education = education.trim();
+    receptionist.username = username.trim().toLowerCase();
+    if (password) receptionist.passwordHash = await bcrypt.hash(password, 12);
+    try {
+      await receptionist.save();
+    } catch (error) {
+      if (error.code === 11000) {
+        const field = duplicateKeyField(error);
+        if (field === "username") return res.status(409).json({ message: "That username is already in use." });
+        if (field === "receptionistId") return res.status(409).json({ message: "That receptionist ID is already in use." });
+      }
+      throw error;
+    }
+    return res.json(publicReceptionist(receptionist));
+  } catch (error) {
+    if (error.name === "ValidationError") return res.status(400).json({ message: "Receptionist details are invalid." });
+    if (error.name === "CastError") return res.status(400).json({ message: "Invalid receptionist ID." });
+    console.error("Receptionist update error:", error);
+    res.status(500).json({ message: "Could not update receptionist." });
+  }
+});
+
+router.delete("/receptionists/:id", auth, async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can delete receptionists." });
+  try {
+    const receptionist = await Receptionist.findOneAndDelete({ _id: req.params.id, doctor: req.doctor._id });
+    if (!receptionist) return res.status(404).json({ message: "Receptionist not found in your clinic." });
+    res.json({ message: "Receptionist deleted successfully." });
+  } catch (error) {
+    if (error.name === "CastError") return res.status(400).json({ message: "Invalid receptionist ID." });
+    console.error("Receptionist deletion error:", error);
+    res.status(500).json({ message: "Could not delete receptionist." });
+  }
+});
+
 router.put("/profile", auth, async (req, res) => {
   if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can update the clinic profile." });
   try {
