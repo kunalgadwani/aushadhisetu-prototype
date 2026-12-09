@@ -765,3 +765,46 @@ details[open]>summary>.therapy-chevron{transform:rotate(45deg)}
 .patient-session-therapy-list li>div strong{font-size:11px}
 .patient-session-therapy-list li small{color:var(--muted);font-size:10px}
 .patient-session-therapy-list li>strong{flex:none}
+
+/* Ensure the therapy chooser has its own visible, usable vertical scrollbar */
+.therapy-picker-dialog {
+  box-sizing: border-box;
+  max-height: 82vh;
+}
+.therapy-picker-dialog[open] {
+  display: flex;
+  height: min(82vh, 760px);
+  max-height: 82vh;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+.therapy-picker-dialog > .therapy-picker-header,
+.therapy-picker-dialog > .search-input {
+  flex: 0 0 auto;
+}
+.therapy-picker-dialog > .therapy-picker-tree {
+  display: grid;
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: scroll !important;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: auto;
+  scrollbar-color: #789d79 #eef3ee;
+}
+.therapy-picker-dialog > .therapy-picker-tree::-webkit-scrollbar {
+  width: 14px;
+}
+.therapy-picker-dialog > .therapy-picker-tree::-webkit-scrollbar-track {
+  border-radius: 8px;
+  background: #eef3ee;
+}
+.therapy-picker-dialog > .therapy-picker-tree::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  border: 3px solid #eef3ee;
+  border-radius: 8px;
+  background: #789d79;
+}
