@@ -692,3 +692,35 @@ details[open]>summary>.therapy-chevron{transform:rotate(45deg)}
 /* Non-expandable categories directly under the two main Panchakarma sections */
 .therapy-category-leaf{font-weight:700;color:#315f40}
 .therapy-category-leaf .therapy-leaf-dot{background:#789d79}
+
+/* Panchakarma session booking */
+.panchakarma-tabs{display:flex;gap:8px;margin:-8px 0 20px;border-bottom:1px solid var(--line)}
+.panchakarma-tab{border:0;background:transparent;color:var(--muted);padding:11px 15px;font-weight:700;font-size:12px;border-bottom:2px solid transparent}
+.panchakarma-tab.active{color:var(--green);border-color:var(--green)}
+.panchakarma-date-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px}
+.panchakarma-date-grid label{display:grid;gap:7px;font-size:12px;font-weight:600}
+.panchakarma-date-grid input,.panchakarma-editor-table input{width:100%;min-width:105px;border:1px solid #dfe7e1;border-radius:8px;padding:9px;background:#fff;color:var(--ink)}
+.panchakarma-manual-toggle{display:flex;align-items:center;gap:9px;margin:16px 0;font-size:12px;font-weight:600}
+.panchakarma-manual-toggle input,.session-date-option input{accent-color:var(--green)}
+.session-date-picker{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.session-date-option{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:11px}
+.selected-session-patient{padding:10px 12px;background:#f5f8f4;border-radius:8px;font-size:12px;margin-top:10px}
+.panchakarma-editor-wrap{border:1px solid var(--line);border-radius:10px}
+.panchakarma-editor-table{min-width:900px}
+.panchakarma-editor-table th{background:#f7faf6}
+.panchakarma-editor-table td{padding:8px;border-bottom:1px solid #edf1ed}
+.panchakarma-editor-table input{min-width:100px;padding:8px;font-size:11px}
+.panchakarma-editor-table .session-date-cell{background:#f8fbf7;vertical-align:top;white-space:normal;min-width:125px}
+.session-therapy-cell,.session-time-cell{display:flex;align-items:center;gap:5px;min-width:180px}
+.session-plus{flex:none;width:28px;height:28px;border:0;border-radius:7px;background:var(--pale);color:var(--green);font-weight:800;font-size:18px;line-height:1}
+.session-remove{border:0;background:#fff0ed;color:#aa5145;border-radius:7px;width:27px;height:27px;font-size:17px}
+.panchakarma-total-preview{display:flex;justify-content:flex-end;gap:16px;align-items:center;padding:14px 4px;font-size:13px;color:var(--muted)}
+.panchakarma-total-preview strong{font:800 18px Manrope;color:var(--ink)}
+.panchakarma-session-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid #edf1ed}
+.panchakarma-session-card>div:first-child{display:grid;gap:4px;flex:1}
+.panchakarma-session-card>div:first-child strong{font-size:13px}
+.panchakarma-session-card small{color:var(--muted);font-size:10px}
+.panchakarma-print-table{white-space:normal}
+.panchakarma-print-table th,.panchakarma-print-table td{white-space:normal}
+@media(max-width:620px){.panchakarma-date-grid{grid-template-columns:1fr}.panchakarma-session-card{align-items:flex-start;flex-direction:column}.panchakarma-session-card .prescription-actions{width:100%}}
+@media print{.panchakarma-print-table{font-size:10px}.panchakarma-print-table th,.panchakarma-print-table td{padding:8px 5px}}
