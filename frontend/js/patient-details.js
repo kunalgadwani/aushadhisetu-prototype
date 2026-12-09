@@ -146,6 +146,16 @@ async function initPatientDetails() {
       document.getElementById("newSessionLink").hidden = true;
       document.getElementById("savePariksha").hidden = true;
     }
+    if (receptionist) {
+      document.getElementById("openPariksha").hidden = true;
+      document.getElementById("bookNextAppointment").hidden = true;
+      document.getElementById("newVisitLink").hidden = true;
+      document.getElementById("newSessionLink").hidden = true;
+      document.querySelector(".patient-record-panel")?.remove();
+      renderPatient(patient);
+      document.title = `${patient.name} — AushadhiSetu`;
+      return;
+    }
     const visits = await api(`/patients/${encodedId}/prescriptions`);
     renderPatient(patient);
     const newSessionUrl = new URL("/panchakarma.html", location.origin);
@@ -260,7 +270,13 @@ async function savePariksha(event) {
 }
 
 function renderPatient(patient) {
-  const fields = [
+  const receptionist = localStorage.getItem("as_role") === "receptionist";
+  const fields = receptionist ? [
+    ["Age", formatPatientAge(patient.age)],
+    ["Date of birth", formatDateOfBirth(patient.dateOfBirth) || "—"],
+    ["Gender", patient.gender || "—"],
+    ["Mobile number", patient.mobile || "—"]
+  ] : [
     ["Patient ID", patient.patientNumber || "—"],
     ["Date of birth", formatDateOfBirth(patient.dateOfBirth) || "—"],
     ["Age", formatPatientAge(patient.age)],
