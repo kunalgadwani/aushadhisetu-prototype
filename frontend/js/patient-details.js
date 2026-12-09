@@ -313,9 +313,15 @@ async function openPastHistoryForm() {
     const details = await api(`/patients/${encodeURIComponent(patientDetailsId)}/past-history`);
     setHistoryDiseaseValue("pastHistoryDisease", details?.pastHistoryDisease);
     setHistoryDiseaseValue("familyHistoryDisease", details?.familyHistoryDisease);
-    for (const field of ["pastHistory", "familyHistory", "notes", "height", "weight", "bloodPressure", "spo2", "bloodGroup"]) {
+    for (const field of ["pastHistory", "familyHistory", "notes", "weight", "bloodPressure", "spo2", "bloodGroup"]) {
       pastHistoryForm.elements[field].value = details?.[field] || "";
     }
+    const legacyHeight = String(details?.height || "").trim().match(/^([0-9]+(?:[.,][0-9]+)?)\s*(cm|m|meter(?:s)?|ft|feet|foot(?:s)?)?$/i);
+    pastHistoryForm.elements.height.value = legacyHeight ? legacyHeight[1].replace(",", ".") : (details?.height || "");
+    const legacyUnit = String(details?.heightUnit || legacyHeight?.[2] || "cm").toLowerCase();
+    pastHistoryForm.elements.heightUnit.value =
+      ["m", "meter", "meters", "meter(s)"].includes(legacyUnit) ? "m" :
+      ["ft", "feet", "foot", "feet/foot(s)"].includes(legacyUnit) ? "ft" : "cm";
   } catch (error) {
     showAlert(pastHistoryAlert, error.message);
   } finally {
@@ -329,7 +335,7 @@ async function savePastHistory(event) {
   submitButton.disabled = true;
   pastHistoryAlert.classList.add("hidden");
   const details = Object.fromEntries(
-    ["pastHistoryDisease", "pastHistory", "familyHistoryDisease", "familyHistory", "notes", "height", "weight", "bloodPressure", "spo2", "bloodGroup"]
+    ["pastHistoryDisease", "pastHistory", "familyHistoryDisease", "familyHistory", "notes", "height", "heightUnit", "weight", "bloodPressure", "spo2", "bloodGroup"]
       .map(field => [field, pastHistoryForm.elements[field].value.trim()])
   );
   try {
