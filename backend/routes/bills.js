@@ -92,10 +92,12 @@ function normalizeBillDetails(body) {
 
 router.get("/", async (req, res) => {
   try {
-    const records = await Prescription.find({
+    const billFilter = {
       clinicId: req.doctor.clinicId,
       "bill.billNumber": { $type: "string" }
-    }).populate({
+    };
+    if (req.userRole === "receptionist") billFilter.recordType = "bill";
+    const records = await Prescription.find(billFilter).populate({
       path: "patient",
       select: "name patientNumber",
       match: { clinicId: req.doctor.clinicId }
