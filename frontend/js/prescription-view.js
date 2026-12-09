@@ -140,7 +140,6 @@ function renderPrescription(prescription, doctor) {
       <p>${escapeHTML(prescription.advice || "—")}</p>
     </section>
     <footer class="prescription-signature">
-      <span>Patient / guardian signature</span>
       <div><span>Doctor's signature</span><strong>${escapeHTML(doctor.name || "Doctor name")}</strong></div>
     </footer>
   `;
