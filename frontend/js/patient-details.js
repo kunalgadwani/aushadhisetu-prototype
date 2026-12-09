@@ -5,6 +5,7 @@ const pastHistoryForm = document.getElementById("pastHistoryForm");
 const pastHistoryAlert = document.getElementById("pastHistoryAlert");
 const historyDiseaseLanguages = ["english", "hindi", "marathi", "sanskrit"];
 let historyDiseaseCatalogue = [];
+let currentPatientGender = "";
 let historyEnglishDiseaseNames = new Map();
 const historyDiseasePickers = [];
 const parikshaDialog = document.getElementById("parikshaDialog");
@@ -307,13 +308,14 @@ async function openPastHistoryForm() {
   pastHistoryAlert.classList.add("hidden");
   document.getElementById("savePastHistory").disabled = true;
   pastHistoryForm.reset();
+  document.getElementById("menstrualObstetricalHistoryField").classList.toggle("hidden", currentPatientGender !== "Female");
   pastHistoryDialog.showModal();
   try {
     await loadHistoryDiseaseCatalogue();
     const details = await api(`/patients/${encodeURIComponent(patientDetailsId)}/past-history`);
     setHistoryDiseaseValue("pastHistoryDisease", details?.pastHistoryDisease);
     setHistoryDiseaseValue("familyHistoryDisease", details?.familyHistoryDisease);
-    for (const field of ["pastHistory", "familyHistory", "notes", "weight", "bloodPressure", "spo2", "bloodGroup"]) {
+    for (const field of ["pastHistory", "familyHistory", "notes", "menstrualObstetricalHistory", "weight", "bloodPressure", "spo2", "bloodGroup"]) {
       pastHistoryForm.elements[field].value = details?.[field] || "";
     }
     const legacyHeight = String(details?.height || "").trim().match(/^([0-9]+(?:[.,][0-9]+)?)\s*(cm|m|meter(?:s)?|ft|feet|foot(?:s)?)?$/i);
@@ -335,7 +337,7 @@ async function savePastHistory(event) {
   submitButton.disabled = true;
   pastHistoryAlert.classList.add("hidden");
   const details = Object.fromEntries(
-    ["pastHistoryDisease", "pastHistory", "familyHistoryDisease", "familyHistory", "notes", "height", "heightUnit", "weight", "bloodPressure", "spo2", "bloodGroup"]
+    ["pastHistoryDisease", "pastHistory", "familyHistoryDisease", "familyHistory", "notes", "menstrualObstetricalHistory", "height", "heightUnit", "weight", "bloodPressure", "spo2", "bloodGroup"]
       .map(field => [field, pastHistoryForm.elements[field].value.trim()])
   );
   try {
@@ -431,13 +433,14 @@ async function savePariksha(event) {
 
 function renderPatient(patient) {
   const isReceptionist = localStorage.getItem("as_role") === "receptionist";
+  currentPatientGender = patient.gender || "";
+  document.getElementById("menstrualObstetricalHistoryField").classList.toggle("hidden", currentPatientGender !== "Female");
   document.getElementById("openPastHistory").classList.toggle("hidden", isReceptionist);
   const fields = [
     ["Patient ID", patient.patientNumber || "—"],
     ["Date of birth", formatDateOfBirth(patient.dateOfBirth) || "—"],
     ["Age", formatPatientAge(patient.age)],
     ["Gender", patient.gender || "—"],
-    ...(patient.gender === "Female" ? [["Menstrual/obstetrical history", patient.menstrualObstetricalHistory || "—"]] : []),
     ["Mobile", patient.mobile || "—"],
     ["Address", patient.address || "—"],
     ["Registered", patient.createdAt ? formatDate(patient.createdAt) : "—"]
