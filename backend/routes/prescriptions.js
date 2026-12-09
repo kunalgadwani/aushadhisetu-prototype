@@ -8,13 +8,9 @@ const testCatalogue = require("../../data/tests.json");
 
 const router = express.Router();
 router.use(auth);
-router.use((req, res, next) => {
-  if (req.userRole === "doctor" ||
-      (req.userRole === "receptionist" && req.method === "GET" && req.path !== "/")) {
-    return next();
-  }
-  return res.status(403).json({ message: "This section is available to doctors only." });
-});
+router.use((req, res, next) => req.userRole === "doctor"
+  ? next()
+  : res.status(403).json({ message: "Visit and prescription records are available to doctors only." }));
 const medicineUnits = new Set(unitCatalogue
   .filter(unit => ["hindi", "english", "marathi"].includes(unit.category) && unit.sub_category !== "with")
   .map(unit => unit.unit_name));
