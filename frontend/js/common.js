@@ -117,8 +117,7 @@ function applyReceptionistShell() {
   }
 
   const allowedPages = [
-    "/patients.html", "/patient-details.html", "/prescription-view.html",
-    "/prescription-bill.html", "/panchakarma.html", "/panchakarma-session-view.html", "/bills.html"
+    "/patients.html", "/patient-details.html", "/panchakarma.html", "/panchakarma-session-view.html", "/bills.html"
   ];
   if (location.pathname === "/dashboard.html" || location.pathname === "/") {
     window.location.replace("/patients.html");
