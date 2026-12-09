@@ -108,6 +108,7 @@ function openNewBill() {
   document.getElementById("saveBillButton").textContent = "Save bill";
   document.getElementById("billLinkOptions").hidden = false;
   document.getElementById("billRecordTypeNote").classList.add("hidden");
+  configureReceptionistBillForm();
   addBillItemRow();
   billPanel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
