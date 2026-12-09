@@ -75,7 +75,6 @@ function closePatientForm() {
   editingPatientId = null;
   patientForm.reset();
   updateMenstrualHistoryField();
-  resetDiseasePickers();
   setPatientFormMode(false);
   addPanel.classList.add("hidden");
 }
