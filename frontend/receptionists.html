@@ -31,7 +31,7 @@
       <div id="receptionistAlert" class="alert hidden" role="alert"></div>
       <section class="panel form-panel hidden" id="receptionistPanel">
         <div class="panel-head">
-          <div><h3>Add receptionist</h3><p class="muted">Create a receptionist account for your clinic.</p></div>
+          <div><h3 id="receptionistFormHeading">Add receptionist</h3><p class="muted">Create or update a receptionist account for your clinic.</p></div>
           <button class="icon-btn" id="closeReceptionistForm" type="button" aria-label="Close receptionist form">✕</button>
         </div>
         <form id="receptionistForm" class="form-grid">
@@ -49,7 +49,7 @@
           </label>
           <label>Education (optional)<input name="education" type="text" maxlength="160" placeholder="Education or qualification"></label>
           <label>Username *<input name="username" type="text" minlength="3" maxlength="32" pattern="[a-zA-Z0-9._-]{3,32}" required autocomplete="username"></label>
-          <label>Password *<input name="password" type="password" minlength="8" maxlength="128" required autocomplete="new-password"></label>
+          <label>Password *<input name="password" type="password" minlength="8" maxlength="128" required autocomplete="new-password"><small class="muted">When editing, leave blank to keep the current password.</small></label>
           <div class="span-2">
             <p class="muted">The receptionist can use these credentials with the Receptionist login option.</p>
             <button class="btn primary" id="saveReceptionist" type="submit">Add receptionist</button>
