@@ -106,6 +106,17 @@ document.querySelectorAll(".sidebar nav").forEach(nav => {
 });
 function requireLogin() {
   if (!token()) { window.location.href = "/"; return false; }
+  const role = localStorage.getItem("as_role") || "doctor";
+  if (role === "receptionist") {
+    const allowed = ["/patients.html", "/patient-details.html", "/panchakarma.html", "/bills.html"];
+    if (!allowed.includes(location.pathname)) {
+      window.location.replace("/patients.html");
+      return false;
+    }
+    document.querySelectorAll('.sidebar nav a').forEach(link => {
+      link.hidden = !["/patients.html", "/panchakarma.html", "/bills.html"].includes(link.getAttribute("href"));
+    });
+  }
   updateSidebarDoctor(savedDoctor());
   return true;
 }
