@@ -549,3 +549,20 @@ if (localStorage.getItem("as_role") === "receptionist") {
     link.replaceWith(profile);
   });
 }
+
+
+// Enforce the receptionist sidebar tab list with CSS so links added later
+// by page-specific scripts are hidden as well.
+if (localStorage.getItem("as_role") === "receptionist") {
+  document.documentElement.classList.add("receptionist-session");
+  if (!document.getElementById("receptionist-sidebar-visibility")) {
+    const style = document.createElement("style");
+    style.id = "receptionist-sidebar-visibility";
+    style.textContent = `
+      html.receptionist-session .sidebar .nav-link:not([href="/patients.html"]):not([href="/bills.html"]):not([href="/panchakarma.html"]):not([href="/reference.html?dataset=medicines"]) {
+        display: none !important;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+}
