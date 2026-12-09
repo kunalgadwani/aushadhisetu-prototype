@@ -112,6 +112,18 @@ function openNewBill() {
   billPanel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function configureReceptionistBillForm() {
+  const isReceptionist = localStorage.getItem("as_role") === "receptionist";
+  document.querySelectorAll(".bill-diagnosis-field, .bill-diagnosis-fee-field, #billLinkOptions, #billPrescriptionFields")
+    .forEach(field => field.hidden = isReceptionist || field.id === "billLinkOptions" || field.id === "billPrescriptionFields");
+  if (isReceptionist) {
+    includeInVisitInput.checked = false;
+    addPrescriptionInput.checked = false;
+    billForm.elements.diagnosis.value = "";
+    billForm.elements.diagnosisFee.value = "0";
+  }
+}
+
 function openBillEditor(bill) {
   resetBillForm();
   editingBillId = bill._id;
@@ -158,7 +170,7 @@ function resetBillForm() {
 }
 
 function updateBillOptions() {
-  const included = includeInVisitInput.checked;
+  const included = localStorage.getItem("as_role") !== "receptionist" && includeInVisitInput.checked;
   const addPrescriptionOption = document.getElementById("addPrescriptionOption");
   addPrescriptionOption.hidden = !included || Boolean(editingBillId);
   document.getElementById("billPrescriptionFields").hidden =
@@ -481,7 +493,7 @@ async function saveBill(event) {
     showAlert("billAlert", billItems.error);
     return;
   }
-  const diagnosisFee = Number(billForm.elements.diagnosisFee.value);
+  const isReceptionist = localStorage.getItem("as_role") === "receptionist";\n  const diagnosisFee = isReceptionist ? 0 : Number(billForm.elements.diagnosisFee.value);
   if (!billItems.items.length && diagnosisFee === 0) {
     showAlert("billAlert", "Add at least one bill item or a fee.");
     return;
@@ -489,7 +501,7 @@ async function saveBill(event) {
 
   const payload = {
     visitDate: billForm.elements.visitDate.value,
-    diagnosis: billForm.elements.diagnosis.value.trim(),
+    diagnosis: isReceptionist ? "" : billForm.elements.diagnosis.value.trim(),
     diagnosisFee,
     medicineItems: billItems.items
   };
