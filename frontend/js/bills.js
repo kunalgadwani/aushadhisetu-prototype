@@ -225,15 +225,6 @@ function addBillCompositionRow(item = {}) {
       </div>
       <div class="composition-ingredient-list"></div>
     </div>
-    <div class="medicine-field composition-timing-field">
-      <span class="medicine-field-label">Shared daily timing</span>
-      <input data-composition-duration maxlength="100" placeholder="e.g. Morning + Night" value="${escapeHTML(item.duration || "")}">
-    </div>
-    <div class="medicine-field composition-instructions-field">
-      <label>Shared instructions
-        <input data-composition-instructions maxlength="300" placeholder="Optional instructions" value="${escapeHTML(item.instructions || "")}">
-      </label>
-    </div>
     <div class="composition-field">Amount (INR) *
       <input data-bill-price type="number" min="0" max="1000000000" step="0.01" required value="${escapeHTML(item.price ?? "")}" placeholder="0.00">
     </div>
@@ -447,9 +438,7 @@ function readBillItems() {
         return { error: "Complete the composition name, at least two ingredients, their quantities and units, and its amount." };
       }
       items.push({
-        kind: "composition", name, ingredients, price,
-        duration: row.querySelector("[data-composition-duration]").value.trim(),
-        instructions: row.querySelector("[data-composition-instructions]").value.trim()
+        kind: "composition", name, ingredients, price
       });
       continue;
     }
