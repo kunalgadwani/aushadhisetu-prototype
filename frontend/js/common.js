@@ -102,10 +102,31 @@ document.querySelectorAll(".sidebar nav").forEach(nav => {
     nav.querySelectorAll(".nav-link").forEach(link => link.classList.remove("active"));
     receptionistsLink.classList.add("active");
   }
-  if (localStorage.getItem("as_role") === "receptionist") receptionistsLink.hidden = true;
+  const isReceptionist = localStorage.getItem("as_role") === "receptionist";
+  receptionistsLink.hidden = isReceptionist;
+  if (isReceptionist) {
+    nav.querySelectorAll('a[href="/dashboard.html"], a[href="/prescriptions.html"]').forEach(link => link.hidden = true);
+    const medicinesLink = document.createElement("a");
+    medicinesLink.className = "nav-link";
+    medicinesLink.href = "/reference.html?dataset=medicines";
+    medicinesLink.innerHTML = '✚ <span>Medicines</span>';
+    panchakarmaLink.insertAdjacentElement("afterend", medicinesLink);
+    if (location.pathname === "/reference.html") medicinesLink.classList.add("active");
+  }
 });
 function requireLogin() {
   if (!token()) { window.location.href = "/"; return false; }
+  const isReceptionist = localStorage.getItem("as_role") === "receptionist";
+  const allowedPaths = ["/patients.html", "/bills.html", "/panchakarma.html", "/reference.html", "/prescription-bill.html"];
+  if (isReceptionist && !allowedPaths.includes(location.pathname)) {
+    window.location.href = "/patients.html";
+    return false;
+  }
+  if (isReceptionist && location.pathname === "/reference.html" &&
+      new URLSearchParams(location.search).get("dataset") !== "medicines") {
+    window.location.href = "/reference.html?dataset=medicines";
+    return false;
+  }
   updateSidebarDoctor(savedDoctor());
   return true;
 }
