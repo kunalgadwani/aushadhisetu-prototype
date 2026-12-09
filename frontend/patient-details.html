@@ -100,11 +100,35 @@
         </div>
         <label>Relevant notes<textarea name="notes" rows="2" maxlength="2000" placeholder="Relevant clinical notes"></textarea></label>
         <div class="form-grid">
-          <label>Height<input name="height" type="text" maxlength="50" placeholder="e.g. 170 cm"></label>
-          <label>Weight<input name="weight" type="text" maxlength="50" placeholder="e.g. 65 kg"></label>
-          <label>Blood pressure<input name="bloodPressure" type="text" maxlength="50" placeholder="e.g. 120/80 mmHg"></label>
-          <label>SpO2 level<input name="spo2" type="text" maxlength="50" placeholder="e.g. 98%"></label>
-          <label>Blood group<input name="bloodGroup" type="text" maxlength="20" placeholder="e.g. B+"></label>
+          <label>Height
+            <span class="measurement-input-group height-input-group">
+              <input name="height" type="text" inputmode="decimal" maxlength="20" placeholder="Enter height" aria-label="Height value">
+              <select name="heightUnit" aria-label="Height unit">
+                <option value="cm">cm</option>
+                <option value="m">meter(s)</option>
+                <option value="ft">feet/foot(s)</option>
+              </select>
+            </span>
+          </label>
+          <label>Weight
+            <span class="measurement-input-group">
+              <input name="weight" type="text" inputmode="decimal" maxlength="20" placeholder="Enter weight" aria-label="Weight value">
+              <span class="measurement-unit">kg</span>
+            </span>
+          </label>
+          <label>Blood pressure
+            <span class="measurement-input-group">
+              <input name="bloodPressure" type="text" inputmode="decimal" maxlength="30" placeholder="e.g. 120/80" aria-label="Blood pressure value">
+              <span class="measurement-unit">mmHg</span>
+            </span>
+          </label>
+          <label>SpO2 level
+            <span class="measurement-input-group">
+              <input name="spo2" type="text" inputmode="decimal" maxlength="20" placeholder="Enter SpO2" aria-label="SpO2 value">
+              <span class="measurement-unit">%</span>
+            </span>
+          </label>
+          <label>Blood group<input name="bloodGroup" type="text" maxlength="20" placeholder="e.g. B+" autocomplete="off"></label>
         </div>
       </div>
       <footer class="appointment-dialog-actions">
