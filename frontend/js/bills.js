@@ -132,7 +132,7 @@ function openBillEditor(bill) {
       ? "This bill is attached to a visit with a prescription. Edit the prescription in the Prescriptions tab."
       : "This bill is attached to a visit without a prescription.";
   typeNote.classList.remove("hidden");
-  (bill.bill.medicineItems || []).forEach(item => addBillItemRow(item));
+  (bill.bill.medicineItems || []).forEach(item => item.kind === "composition" ? addBillCompositionRow(item) : addBillItemRow(item));
   if (!bill.bill.medicineItems?.length) addBillItemRow();
   updateBillOptions();
   billPanel.scrollIntoView({ behavior: "smooth", block: "start" });
