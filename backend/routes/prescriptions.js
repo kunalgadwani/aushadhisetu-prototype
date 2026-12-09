@@ -8,7 +8,6 @@ const testCatalogue = require("../../data/tests.json");
 
 const router = express.Router();
 router.use(auth);
-router.use((req, res, next) => req.userRole === "doctor" ? next() : res.status(403).json({ message: "Prescriptions are managed by the doctor." }));
 const medicineUnits = new Set(unitCatalogue
   .filter(unit => ["hindi", "english", "marathi"].includes(unit.category) && unit.sub_category !== "with")
   .map(unit => unit.unit_name));
@@ -116,6 +115,7 @@ function validBillAmount(amount) {
 }
 
 router.get("/", async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Prescription records are available to the doctor only." });
   try {
     const items = await Prescription.find({
       clinicId: req.doctor.clinicId,
@@ -143,6 +143,10 @@ router.get("/:id", async (req, res) => {
     if (!prescription || !prescription.patient) {
       return res.status(404).json({ message: "Prescription not found." });
     }
+    if (req.userRole === "receptionist") {
+      if (!prescription.bill?.billNumber) return res.status(403).json({ message: "Receptionists can print bills only, not view prescription records." });
+      return res.json({ patient: prescription.patient, bill: prescription.bill, visitDate: prescription.visitDate, recordType: prescription.recordType });
+    }
     res.json(prescription);
   } catch (error) {
     if (error.name === "CastError") return res.status(400).json({ message: "Invalid prescription ID." });
@@ -152,6 +156,7 @@ router.get("/:id", async (req, res) => {
 });
 
 router.post("/:id/bill", async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can create or change prescription records." });
   try {
     const prescription = await Prescription.findOne({
       _id: req.params.id,
@@ -236,6 +241,7 @@ router.post("/:id/bill", async (req, res) => {
 });
 
 router.post("/", async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can create or change prescription records." });
   try {
     const { patientId, diagnosis, symptomDescription, symptomAssessments, complaints, medicines, prescribedTests, advice, visitDate } = req.body;
     if (!patientId) return res.status(400).json({ message: "Select a patient." });
@@ -272,6 +278,7 @@ router.post("/", async (req, res) => {
 });
 
 router.put("/:id", async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can create or change prescription records." });
   try {
     const { patientId, diagnosis, symptomDescription, symptomAssessments, complaints, medicines, prescribedTests, advice } = req.body || {};
     if (!patientId) return res.status(400).json({ message: "Select a patient." });
@@ -340,6 +347,7 @@ router.put("/:id", async (req, res) => {
 });
 
 router.delete("/:id", async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can create or change prescription records." });
   try {
     const prescription = await Prescription.findOneAndDelete({
       _id: req.params.id,
