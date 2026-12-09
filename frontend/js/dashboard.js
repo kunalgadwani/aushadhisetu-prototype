@@ -56,44 +56,17 @@ function formatAppointmentDate(value, options = { day: "numeric", month: "long",
   return new Intl.DateTimeFormat("en-IN", options).format(appointmentDateParts(value));
 }
 
-function renderWaitingPatients(appointments) {
+function renderWaitingPatients() {
   const host = document.getElementById("waitingPatients");
   const count = document.getElementById("waitingPatientCount");
-  const today = localDateString();
-  const todaysVisits = appointments.filter(appointment =>
-    appointment.scheduledDate === today && appointment.patient
-  );
-  const uniquePatients = new Map();
-  todaysVisits.forEach(appointment => {
-    const patient = appointment.patient;
-    const patientId = patient._id || patient;
-    if (!uniquePatients.has(String(patientId))) {
-      uniquePatients.set(String(patientId), {
-        patient,
-        visitType: appointment.source === "panchakarma"
-          ? "Panchakarma session"
-          : appointment.type === "session" ? "Session" : "Appointment"
-      });
-    }
-  });
-  const waitingPatients = [...uniquePatients.entries()];
-  count.textContent = waitingPatients.length;
-  if (!waitingPatients.length) {
-    host.innerHTML = '<div class="upcoming-empty" role="status"><span class="upcoming-empty-icon" aria-hidden="true">◷</span><strong>No waiting patients</strong><p>Patients with appointments or sessions scheduled for today will appear here.</p></div>';
-    return;
+  if (count) count.textContent = "0";
+  if (host) {
+    host.innerHTML = '<div class="upcoming-empty" role="status"><span class="upcoming-empty-icon" aria-hidden="true">◷</span><strong>No patients waiting</strong><p>Patients will appear here when the waiting-room check-in feature is added.</p></div>';
   }
-  host.innerHTML = waitingPatients.map(([patientId, entry]) => {
-    const patient = entry.patient;
-    const patientName = patient.name || "Patient";
-    return `<a class="person-row waiting-patient-row" href="/patient-details.html?id=${encodeURIComponent(patientId)}">
-      <span class="person-main"><span class="avatar">${escapeHTML(patientName.charAt(0).toUpperCase())}</span><span><strong>${escapeHTML(patientName)}</strong><small>${escapeHTML(entry.visitType)}</small></span></span>
-      <span class="waiting-patient-status">Waiting</span>
-    </a>`;
-  }).join("");
 }
 
 function renderDashboardAppointments(appointments) {
-  renderWaitingPatients(appointments);
+  renderWaitingPatients();
   const host = document.getElementById("upcomingAppointments");
   const sortedAppointments = [...appointments].sort((first, second) =>
     first.scheduledDate.localeCompare(second.scheduledDate)
