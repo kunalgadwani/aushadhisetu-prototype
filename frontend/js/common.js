@@ -185,6 +185,12 @@ function applyReceptionistShell() {
     topbar.replaceChildren(dateLabel, clinicLabel, idLabel);
   }
 
+  if (location.pathname === "/patients.html") {
+    const addPatientButton = document.getElementById("showAdd");
+    const directoryHeader = document.getElementById("patientRows")?.closest(".panel")?.querySelector(".panel-head");
+    if (addPatientButton && directoryHeader) directoryHeader.appendChild(addPatientButton);
+  }
+
   return true;
 }
 
