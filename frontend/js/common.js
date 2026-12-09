@@ -186,9 +186,18 @@ function applyReceptionistShell() {
   }
 
   if (location.pathname === "/patients.html") {
-    const addPatientButton = document.getElementById("showAdd");
     const directoryHeader = document.getElementById("patientRows")?.closest(".panel")?.querySelector(".panel-head");
-    if (addPatientButton && directoryHeader) directoryHeader.appendChild(addPatientButton);
+    if (directoryHeader) {
+      let addPatientButton = document.getElementById("showAdd");
+      if (!addPatientButton) {
+        addPatientButton = document.createElement("button");
+        addPatientButton.type = "button";
+        addPatientButton.id = "showAdd";
+        addPatientButton.className = "btn primary";
+        addPatientButton.textContent = "＋ Add patient";
+      }
+      directoryHeader.appendChild(addPatientButton);
+    }
   }
 
   return true;
