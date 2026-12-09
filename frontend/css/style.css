@@ -864,3 +864,21 @@ details[open]>summary>.therapy-chevron{transform:rotate(45deg)}
 .receptionist-action.view:hover{background:#dfeaf5;border-color:#bfd2e5}
 .table-wrap .receptionist-action{min-width:78px;padding:8px 11px}
 @media(max-width:760px){.table-wrap .patient-actions{gap:6px}.table-wrap .receptionist-action{min-width:72px;padding:8px 9px}}
+
+/* Bill composition editor */
+.bill-composition-row{grid-column:1/-1;width:100%;box-sizing:border-box}
+.bill-composition-row .composition-name-field input,
+.bill-composition-row .composition-field input,
+.bill-composition-row [data-composition-duration],
+.bill-composition-row [data-composition-instructions]{width:100%;box-sizing:border-box}
+.bill-composition-row .composition-field label{display:flex;flex-direction:column;gap:6px}
+.bill-composition-row .composition-field input{height:39px;padding:8px 10px;font-size:12px}
+.bill-composition-row .bill-medicine-picker{width:100%}
+.bill-composition-row .bill-unit-picker{position:relative}
+.bill-composition-row .bill-unit-picker>.unit-trigger{width:100%;height:39px;max-width:none;padding:8px 10px;border:1px solid #dfe7e1;border-radius:9px;background:#fff;text-align:left}
+.bill-composition-row .bill-unit-picker .unit-dropdown{width:min(250px,calc(100vw - 80px))}
+.bill-composition-row .remove-composition-ingredient{align-self:end}
+.bill-composition-row .composition-timing-field,
+.bill-composition-row .composition-instructions-field{min-width:0}
+.bill-composition-row [data-composition-duration],
+.bill-composition-row [data-composition-instructions]{height:39px;padding:8px 10px;font-size:12px}
