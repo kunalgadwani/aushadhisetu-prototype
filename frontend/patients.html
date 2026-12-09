@@ -5,7 +5,7 @@
 <form id="patientForm" class="form-grid">
   <label>Patient name *<input name="name" required maxlength="100" placeholder="Full name"></label>
   <label>Patient ID<input name="patientNumber" maxlength="50" placeholder="Leave blank to auto-generate"><small class="muted" id="patientIdHint">Leave blank to assign an ID automatically.</small></label>
-  <label>Date of birth<input name="dateOfBirth" type="text" inputmode="numeric" maxlength="10" pattern="(?:0[1-9]|[12][0-9]|3[01])/(?:0[1-9]|1[0-2])/[0-9]{4}" placeholder="DD/MM/YYYY" title="Enter the date as DD/MM/YYYY"></label>
+  <label>Date of birth<input name="dateOfBirth" type="date" autocomplete="bday"></label>
   <label>Gender<select name="gender"><option value="">Select gender</option><option>Female</option><option>Male</option><option>Other</option></select></label>
   <label>Mobile number<input name="mobile" placeholder="Mobile number"></label>
   <label class="span-2">Address<textarea name="address" rows="2" maxlength="500" placeholder="Patient address"></textarea></label>
