@@ -40,7 +40,7 @@ function renderPanchakarmaSession(session, doctor) {
       <div class="prescription-patient-grid">
         <p><strong>Patient name</strong><span>${escapeHTML(patient.name || "—")}</span></p>
         <p><strong>Patient ID</strong><span>${escapeHTML(patient.patientNumber || "—")}</span></p>
-        <p><strong>Age / Gender</strong><span>${escapeHTML(patient.age ?? "—")} / ${escapeHTML(patient.gender || "—")}</span></p>
+        <p><strong>Age / Gender</strong><span>${escapeHTML(patient.age ?? "—")} / ${escapeHTML(patient.gender || "—")}</span></p><p><strong>Date of birth</strong><span>${escapeHTML(formatDateOfBirth(patient.dateOfBirth) || "—")}</span></p>
         <p><strong>Mobile</strong><span>${escapeHTML(patient.mobile || "—")}</span></p>
         <p class="prescription-patient-wide"><strong>Address</strong><span>${escapeHTML(patient.address || "—")}</span></p>
       </div>
@@ -48,7 +48,7 @@ function renderPanchakarmaSession(session, doctor) {
     <section class="prescription-print-section"><h3>Therapy schedule</h3>
       <table class="prescription-medicine-table panchakarma-print-table">
         <thead><tr><th>Date</th><th>Therapy name</th><th>Time</th><th>Therapist ID</th><th>Charges</th></tr></thead>
-        <tbody>${rows.map(row => `<tr><td>${row.first ? escapeHTML(formatDate(row.date)) : ""}</td><td>${escapeHTML(row.therapy.therapyName)}</td><td>${escapeHTML(row.therapy.time)}</td><td>${escapeHTML(row.therapy.therapistId || "—")}</td><td>${formatSessionCurrency(row.therapy.charges)}</td></tr>`).join("")}</tbody>
+        <tbody>${rows.map(row => `<tr><td${row.first ? ` rowspan="${row.count}"` : ""}>${row.first ? escapeHTML(formatDate(row.date)) : ""}</td><td>${escapeHTML(row.therapy.therapyName)}</td><td>${escapeHTML(row.therapy.time)}</td><td>${escapeHTML(row.therapy.therapistId || "—")}</td><td>${formatSessionCurrency(row.therapy.charges)}</td></tr>`).join("")}</tbody>
       </table>
       <div class="bill-total-box"><p class="bill-grand-total"><span>Total session charges</span><strong>${formatSessionCurrency(total)}</strong></p></div>
     </section>
