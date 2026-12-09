@@ -817,3 +817,11 @@ details[open]>summary>.therapy-chevron{transform:rotate(45deg)}
 .measurement-input-group select{flex:none;width:auto;max-width:125px;border:1px solid #dfe7e1;border-radius:9px;padding:10px 9px;background:#fff;color:var(--ink);font-size:12px}
 .height-input-group select{min-width:100px}
 @media(max-width:480px){.measurement-input-group{gap:5px}.measurement-input-group select{max-width:112px;padding:9px 6px;font-size:11px}.measurement-unit{min-width:45px;padding:0 8px}}
+
+
+/* Dashboard waiting-patient list */
+.waiting-list{display:grid;gap:0}
+.waiting-patient-row{color:var(--ink);text-decoration:none}
+.waiting-patient-row:first-child{border-top:1px solid #f0f3f0}
+.waiting-patient-row:hover{background:#f8fbf8}
+.waiting-patient-status{flex:none;padding:5px 9px;border-radius:999px;background:#edf6ef;color:#317c50;font-size:9px;font-weight:700}
