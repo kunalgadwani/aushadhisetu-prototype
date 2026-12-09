@@ -6,6 +6,7 @@ const auth = require("../middleware/auth");
 
 const router = express.Router();
 router.use(auth);
+router.use((req, res, next) => req.userRole === "doctor" ? next() : res.status(403).json({ message: "Appointments are managed by the doctor." }));
 
 function clinicToday() {
   const parts = new Intl.DateTimeFormat("en", {
