@@ -1,0 +1,50 @@
+/* Reliable scrolling for the Book Session therapy picker */
+.therapy-picker-dialog[open] {
+  display: flex;
+  height: min(82vh, 760px);
+  max-height: 82vh;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.therapy-picker-dialog > .therapy-picker-header,
+.therapy-picker-dialog > .search-input {
+  flex: 0 0 auto;
+}
+
+.therapy-picker-dialog > .therapy-picker-tree {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: auto;
+  scrollbar-color: #789d79 #eef3ee;
+}
+
+.therapy-picker-dialog > .therapy-picker-tree > * {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.therapy-picker-dialog > .therapy-picker-tree::-webkit-scrollbar {
+  width: 14px;
+}
+
+.therapy-picker-dialog > .therapy-picker-tree::-webkit-scrollbar-track {
+  border-radius: 8px;
+  background: #eef3ee;
+}
+
+.therapy-picker-dialog > .therapy-picker-tree::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  border: 3px solid #eef3ee;
+  border-radius: 8px;
+  background: #789d79;
+}
