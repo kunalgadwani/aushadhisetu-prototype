@@ -10,7 +10,6 @@ patientRows.addEventListener("click", handlePatientAction);
 if (requireLogin()) initPatients();
 
 async function initPatients() {
-  patientForm.elements.dateOfBirth.addEventListener("input", formatDateOfBirthInput);
   // Disease history is now recorded from the patient's Past history section.
   if (location.hash === "#add") openAddPatient();
   await loadPatients();
@@ -28,24 +27,6 @@ function setPatientFormMode(editing) {
   patientForm.querySelector('button[type="submit"]').textContent = editing ? "Update patient" : "Save patient";
 }
 
-function formatDateOfBirthInput(event) {
-  const input = event.currentTarget;
-  const digits = input.value.replace(/\D/g, "").slice(0, 8);
-  let formatted = digits;
-  if (digits.length >= 2) {
-    formatted = `${digits.slice(0, 2)}/`;
-  }
-  if (digits.length >= 3) {
-    formatted += `${digits.slice(2, 4)}`;
-  }
-  if (digits.length >= 4) {
-    formatted += "/";
-  }
-  if (digits.length > 4) {
-    formatted += digits.slice(4);
-  }
-  input.value = formatted;
-}
 
 function openAddPatient() {
   editingPatientId = null;
@@ -58,7 +39,7 @@ function openEditPatient(patient) {
   editingPatientId = patient._id;
   patientForm.elements.name.value = patient.name || "";
   patientForm.elements.patientNumber.value = patient.patientNumber || "";
-  patientForm.elements.dateOfBirth.value = formatDateOfBirth(patient.dateOfBirth);
+  patientForm.elements.dateOfBirth.value = patient.dateOfBirth ? new Date(patient.dateOfBirth).toISOString().slice(0, 10) : "";
   patientForm.elements.gender.value = patient.gender || "";
 
   patientForm.elements.mobile.value = patient.mobile || "";
@@ -120,6 +101,10 @@ patientForm.addEventListener("submit", async event => {
   button.disabled = true; button.textContent = "Saving…";
   try {
     const values = Object.fromEntries(new FormData(form));
+    if (values.dateOfBirth) {
+      const [year, month, day] = values.dateOfBirth.split("-");
+      values.dateOfBirth = `${day}/${month}/${year}`;
+    }
     const wasEditing = Boolean(editingPatientId);
     const path = wasEditing ? `/patients/${encodeURIComponent(editingPatientId)}` : "/patients";
     await api(path, { method: wasEditing ? "PUT" : "POST", body: JSON.stringify(values) });
