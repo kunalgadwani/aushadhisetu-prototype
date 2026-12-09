@@ -126,6 +126,7 @@ router.post("/register", async (req, res) => {
 });
 
 router.get("/profile", auth, (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Doctor profile is private." });
   res.json(publicDoctor(req.doctor));
 });
 
@@ -204,6 +205,7 @@ router.post("/receptionists", auth, async (req, res) => {
 });
 
 router.put("/profile", auth, async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can update the clinic profile." });
   try {
     const {
       name, email, mobile, qualification, specialization, clinicName,
@@ -258,6 +260,7 @@ router.put("/profile", auth, async (req, res) => {
 });
 
 router.delete("/account", auth, async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can delete the clinic account." });
   try {
     const { password, confirmation } = req.body || {};
     if (typeof password !== "string" || !password ||
@@ -290,6 +293,7 @@ router.delete("/account", auth, async (req, res) => {
 });
 
 router.put("/clinic-profile", auth, async (req, res) => {
+  if (req.userRole !== "doctor") return res.status(403).json({ message: "Only the doctor can update clinic details." });
   try {
     const {
       clinicName, clinicAddress, clinicHours = "", registrationNumber = ""
