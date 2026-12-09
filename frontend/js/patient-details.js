@@ -1,5 +1,8 @@
 const patientDetailsReturnUrl = `${location.pathname}${location.search}`;
 const patientDetailsId = new URLSearchParams(location.search).get("id");
+const pastHistoryDialog = document.getElementById("pastHistoryDialog");
+const pastHistoryForm = document.getElementById("pastHistoryForm");
+const pastHistoryAlert = document.getElementById("pastHistoryAlert");
 const parikshaDialog = document.getElementById("parikshaDialog");
 const parikshaForm = document.getElementById("parikshaForm");
 const parikshaSections = document.getElementById("parikshaSections");
@@ -25,6 +28,11 @@ document.getElementById("bookNextAppointment").addEventListener("click", () => {
   appointmentBookingDialog.showModal();
 });
 
+document.getElementById("openPastHistory").addEventListener("click", openPastHistoryForm);
+document.querySelectorAll("[data-close-past-history]").forEach(button => {
+  button.addEventListener("click", () => pastHistoryDialog.close());
+});
+pastHistoryForm.addEventListener("submit", savePastHistory);
 document.getElementById("openPariksha").addEventListener("click", openParikshaChart);
 document.querySelectorAll("[data-close-pariksha]").forEach(button => {
   button.addEventListener("click", () => parikshaDialog.close());
@@ -119,6 +127,7 @@ async function initPatientDetails() {
   const patientId = patientDetailsId;
   if (!patientId) {
     document.getElementById("openPariksha").classList.add("hidden");
+    document.getElementById("openPastHistory").classList.add("hidden");
     document.getElementById("bookNextAppointment").classList.add("hidden");
     document.getElementById("newVisitLink").classList.add("hidden");
     document.getElementById("newSessionLink").classList.add("hidden");
@@ -150,6 +159,7 @@ async function initPatientDetails() {
     document.getElementById("appointmentBookingPatient").textContent = patient.name;
     document.getElementById("bookNextAppointment").disabled = false;
     document.getElementById("openPariksha").disabled = false;
+    document.getElementById("openPastHistory").disabled = false;
     renderPatientVisits(visits);
     renderPatientBills(visits);
     document.title = `${patient.name} — AushadhiSetu`;
@@ -168,6 +178,46 @@ async function initPatientDetails() {
     document.getElementById("newSessionLink").classList.add("hidden");
   }
 
+}
+
+async function openPastHistoryForm() {
+  pastHistoryAlert.classList.add("hidden");
+  document.getElementById("savePastHistory").disabled = true;
+  pastHistoryForm.reset();
+  pastHistoryDialog.showModal();
+  try {
+    const details = await api(`/patients/${encodeURIComponent(patientDetailsId)}/past-history`);
+    for (const field of ["pastHistory", "familyHistory", "height", "weight", "bloodPressure", "spo2", "bloodGroup"]) {
+      pastHistoryForm.elements[field].value = details?.[field] || "";
+    }
+  } catch (error) {
+    showAlert(pastHistoryAlert, error.message);
+  } finally {
+    document.getElementById("savePastHistory").disabled = false;
+  }
+}
+
+async function savePastHistory(event) {
+  event.preventDefault();
+  const submitButton = document.getElementById("savePastHistory");
+  submitButton.disabled = true;
+  pastHistoryAlert.classList.add("hidden");
+  const details = Object.fromEntries(
+    ["pastHistory", "familyHistory", "height", "weight", "bloodPressure", "spo2", "bloodGroup"]
+      .map(field => [field, pastHistoryForm.elements[field].value.trim()])
+  );
+  try {
+    await api(`/patients/${encodeURIComponent(patientDetailsId)}/past-history`, {
+      method: "PUT",
+      body: JSON.stringify(details)
+    });
+    pastHistoryDialog.close();
+    showAlert("alert", "Past history and patient measurements saved successfully.", "success");
+  } catch (error) {
+    showAlert(pastHistoryAlert, error.message);
+  } finally {
+    submitButton.disabled = false;
+  }
 }
 
 async function openParikshaChart() {
@@ -256,12 +306,8 @@ function renderPatient(patient) {
     ["Gender", patient.gender || "—"],
     ...(patient.gender === "Female" ? [["Menstrual/obstetrical history", patient.menstrualObstetricalHistory || "—"]] : []),
     ["Mobile", patient.mobile || "—"],
-    ["Address", patient.address || "—"],
-    ...(!isReceptionist ? [
-      ["Past history", formatPatientHistory(patient.pastHistoryDisease, patient.pastHistory)],
-      ["Family history", formatPatientHistory(patient.familyHistoryDisease, patient.familyHistory)]
-    ] : []),
-    ["Registered", patient.createdAt ? formatDate(patient.createdAt) : "—"],
+      ["Address", patient.address || "—"],
+      ["Registered", patient.createdAt ? formatDate(patient.createdAt) : "—"],
     ...(!isReceptionist ? [["Relevant notes", patient.notes || "—"]] : [])
   ];
 
@@ -271,7 +317,7 @@ function renderPatient(patient) {
       <div><p class="eyebrow">PATIENT PROFILE</p><h2>${escapeHTML(patient.name || "Patient")}</h2><p class="muted">Registered in your clinic</p></div>
     </div>
     <div class="patient-info-grid">
-      ${fields.map(([label, value]) => `<div class="patient-info-item${["Address", "Past history", "Family history", "Menstrual/obstetrical history", "Relevant notes"].includes(label) ? " patient-info-wide" : ""}"><small>${escapeHTML(label)}</small><span>${escapeHTML(value)}</span></div>`).join("")}
+      ${fields.map(([label, value]) => `<div class="patient-info-item${["Address", "Menstrual/obstetrical history", "Relevant notes"].includes(label) ? " patient-info-wide" : ""}"><small>${escapeHTML(label)}</small><span>${escapeHTML(value)}</span></div>`).join("")}
     </div>
   `;
 }
