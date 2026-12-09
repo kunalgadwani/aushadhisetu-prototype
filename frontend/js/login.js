@@ -3,7 +3,7 @@ const loginHeading = document.getElementById("loginHeading");
 const doctorIdentityLabel = document.getElementById("loginIdentityLabel");
 const receptionistIdentityLabel = document.getElementById("receptionistIdentityLabel");
 let loginRole = "doctor";
-if (token()) window.location.href = "/dashboard.html";
+if (token()) window.location.href = localStorage.getItem("as_role") === "receptionist" ? "/patients.html" : "/dashboard.html";
 
 document.querySelectorAll("[data-login-role]").forEach(button => {
   button.addEventListener("click", () => {
@@ -33,7 +33,7 @@ form.addEventListener("submit", async event => {
     const values = Object.fromEntries(new FormData(form));
     const path = loginRole === "receptionist" ? "/auth/receptionist-login" : "/auth/login";
     setSession(await api(path, { method: "POST", body: JSON.stringify(values) }));
-    window.location.href = "/dashboard.html";
+    window.location.href = localStorage.getItem("as_role") === "receptionist" ? "/patients.html" : "/dashboard.html";
   } catch (error) {
     showAlert("alert", error.message);
   } finally {
