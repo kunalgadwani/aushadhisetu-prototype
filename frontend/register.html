@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Create account — AushadhiSetu</title><link rel="icon" type="image/png" href="/favicon.png?v=2"><link rel="shortcut icon" href="/favicon.ico?v=2"><link rel="stylesheet" href="/css/style.css"></head>
+<title>Create account — AushadhiSetu</title><link rel="icon" type="image/png" href="/favicon.png?v=2"><link rel="shortcut icon" href="/favicon.ico?v=2"><link rel="stylesheet" href="/css/style.css"><style>
+.legal-consent{padding:15px 16px;border:1px solid #dce8dc;border-radius:12px;background:linear-gradient(135deg,#f7faf6,#f1f6ef)}
+.legal-consent-label{display:flex;align-items:flex-start;gap:11px;font-size:12px;line-height:1.65;font-weight:600;color:#344b3a;cursor:pointer}
+.legal-consent-label input{width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:#2e7049;cursor:pointer}
+.legal-consent-label a{color:#286440;text-decoration:underline;text-underline-offset:3px;font-weight:800}
+.legal-consent-note{margin:8px 0 0 29px;color:#718074;font-size:10px;line-height:1.5}
+#registerForm button[type=submit]:disabled{opacity:.55;cursor:not-allowed;transform:none}
+</style></head>
 <body class="auth-page"><main class="auth-shell register-shell">
 <section class="auth-brand"><div class="brand-mark"><img class="brand-icon" src="/favicon.png" alt=""></div><p class="eyebrow">GET STARTED</p><h1>Your clinic, organised.</h1><p class="muted-light">Create your doctor profile and get a unique clinic ID.</p><div class="brand-note">Built for a simpler Ayurvedic practice.</div></section>
 <section class="auth-card"><p class="eyebrow">DOCTOR ONBOARDING</p><h2>Create account</h2><p class="muted">Fields marked * are required.</p>
@@ -16,6 +23,13 @@
 <label>Qualification<input name="qualification" placeholder="BAMS, MD (Ayurveda)"></label>
 <label class="span-2">Specialization<input name="specialization" placeholder="e.g. Panchakarma"></label>
 <label class="span-2">Password *<input name="password" type="password" minlength="8" required placeholder="At least 8 characters"></label>
+<div class="span-2 legal-consent">
+<label class="legal-consent-label"><input id="legalAcceptance" name="legalAcceptance" type="checkbox" value="true" required>
+<span>I have read and agree to the <a href="/terms.html" target="_blank" rel="noopener noreferrer">Terms and Conditions</a> and acknowledge the <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. I confirm that I am authorised to create this doctor account and will use the Platform lawfully.</span></label>
+<p class="legal-consent-note">Both documents open in a new tab. You must check this box before creating your account.</p>
+</div>
+<input type="hidden" name="termsVersion" value="2026-12-10">
+<input type="hidden" name="privacyVersion" value="2026-12-10">
 <button class="btn primary full span-2" type="submit">Create account <span>→</span></button>
 </form><p class="auth-foot">Already registered? <a href="/">Sign in</a></p>
 </section></main><script src="/js/common.js"></script><script src="/js/register.js"></script></body></html>
