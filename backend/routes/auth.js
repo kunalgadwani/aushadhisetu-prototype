@@ -8,6 +8,8 @@ const Prescription = require("../models/Prescription");
 const auth = require("../middleware/auth");
 
 const router = express.Router();
+const CURRENT_TERMS_VERSION = "2026-12-10";
+const CURRENT_PRIVACY_VERSION = "2026-12-10";
 
 async function findSmallestAvailableClinicId() {
   const doctors = await Doctor.find({}, { clinicId: 1, _id: 0 }).lean();
@@ -69,7 +71,8 @@ router.post("/register", async (req, res) => {
   try {
     const {
       name, email, mobile, qualification, specialization, clinicName,
-      clinicAddress, clinicHours = "", registrationNumber = "", password
+      clinicAddress, clinicHours = "", registrationNumber = "", password,
+      legalAcceptance, termsVersion, privacyVersion
     } = req.body;
     if (![name, email, mobile, clinicName, clinicAddress, password].every(v => typeof v === "string" && v.trim())) {
       return res.status(400).json({ message: "Please complete all required fields." });
@@ -83,6 +86,9 @@ router.post("/register", async (req, res) => {
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       return res.status(400).json({ message: "Enter a valid email address." });
+    }
+    if (legalAcceptance !== true || termsVersion !== CURRENT_TERMS_VERSION || privacyVersion !== CURRENT_PRIVACY_VERSION) {
+      return res.status(400).json({ message: "You must accept the current Terms and Conditions and acknowledge the current Privacy Policy before creating a doctor account." });
     }
     if (password.length < 8) {
       return res.status(400).json({ message: "Password must contain at least 8 characters." });
@@ -101,6 +107,11 @@ router.post("/register", async (req, res) => {
       clinicAddress: clinicAddress.trim(),
       clinicHours: clinicHours.trim(),
       registrationNumber: registrationNumber.trim(),
+      legalAcceptance: {
+        termsVersion: CURRENT_TERMS_VERSION,
+        privacyVersion: CURRENT_PRIVACY_VERSION,
+        acceptedAt: new Date()
+      },
       passwordHash: await bcrypt.hash(password, 12)
     };
 
