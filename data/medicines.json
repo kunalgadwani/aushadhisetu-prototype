@@ -1,2708 +1,1806 @@
 [
   {
     "name": "Aamalakaasavam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 245.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Aaragwadhaadiaasavam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 155.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Abhayaarishtam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 130.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Amrutaarishtam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 140.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Ashokaaritshtam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 135.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Ashwagandhaarishtam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 220.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Aravindasavam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 155.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Ayaskriti",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 165.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Balaarishtam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 145.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Chandanaasavam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 130.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Chitrakaasavam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 185.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Dantiarishtam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 130.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Dashamoolaarishtam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 165.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Dashamoolajeerakaadiarishtam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 190.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Dhanuantaraarishtam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 175.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Draakshaarishtam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 175.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Duraalabhaarishtam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 170.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Jeerakaarishtam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 190.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Kanakaasavam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 140.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Khadiraarishtam",
-    "category": "Asavas & Arishtas",
-    "unit": "450 ML",
-    "price": 185.0
+    "category": "Asavas & Arishtas"
   },
   {
     "name": "Kokilaaksharasam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 175.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Kumaariaasavam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 165.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Kutajaarishtam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 150.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Lakshmanaarishtam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 155.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Lodhraasavam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 180.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Lohaasavam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 155.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Madhookaasavam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 235.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Moolakaasavam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 240.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Mustaarishtam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 145.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Nimbaamrutaasavam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 185.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Paarthaarishtam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 155.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Patolaarishtam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 165.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Pippaliaasavam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 140.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Pooteekaasavam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 150.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Pooteekaranjaasavam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 200.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Punarnavaasavam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 140.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Roheetakaasavam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 125.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Saaraswataarishtam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "100 ML",
-    "price": 375.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Saptachchadarasam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "200 ml",
-    "price": 120.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Shaaribaadiaasavam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 165.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Sudarshanaarishtam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 190.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Usheeraasavam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 170.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Vaashaarishtam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 200.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Varanaadiarishtam",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "450 ML",
-    "price": 160.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Abra Bhasmam",
-    "category": "Bhasmas",
-    "unit": "100 mg",
-    "price": 180.0
+    "category": "Bhasmas"
   },
   {
     "name": "Annabhedi Sindooram",
-    "category": "Bhasmas",
-    "unit": "200 mg",
-    "price": 180.0
+    "category": "Bhasmas"
   },
   {
     "name": "Gandhaka Rasayanam",
-    "category": "Bhasmas",
-    "unit": "250 mg",
-    "price": 180.0
+    "category": "Bhasmas"
   },
   {
     "name": "Loha Bhasmam",
-    "category": "Bhasmas",
-    "unit": "250 mg",
-    "price": 200.0
+    "category": "Bhasmas"
   },
   {
     "name": "Pravala Bhasmam",
-    "category": "Bhasmas",
-    "unit": "100 mg",
-    "price": 180.0
+    "category": "Bhasmas"
   },
   {
     "name": "Rasa Sindooram",
-    "category": "Bhasmas",
-    "unit": "50 mg",
-    "price": 480.0
+    "category": "Bhasmas"
   },
   {
     "name": "Sanku Bhasmam",
-    "category": "Bhasmas",
-    "unit": "200 mg",
-    "price": 180.0
+    "category": "Bhasmas"
   },
   {
     "name": "Hreeberakshaaram",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "50 g",
-    "price": 220.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Ilaneer Kuzhampu",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "5 g",
-    "price": 55.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Indraluptamashi",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "10 g",
-    "price": 125.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Kaliaanakshaaram",
-    "category": "Ksharas & Rasakriyas",
-    "unit": "50 g",
-    "price": 230.0
+    "category": "Ksharas & Rasakriyas"
   },
   {
     "name": "Aparajithachoornam",
-    "category": "Powders",
-    "unit": "50g",
-    "price": 95.0
+    "category": "Powders"
   },
   {
     "name": "Ashtachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 100.0
+    "category": "Powders"
   },
   {
     "name": "Ashwagandhaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 110.0
+    "category": "Powders"
   },
   {
     "name": "Avalgujabeejaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 110.0
+    "category": "Powders"
   },
   {
     "name": "Avipattichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 85.0
+    "category": "Powders"
   },
   {
     "name": "Choornaraajan",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 100.0
+    "category": "Powders"
   },
   {
     "name": "Daadimaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 120.0
+    "category": "Powders"
   },
   {
     "name": "Daadimaashtakachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 80.0
+    "category": "Powders"
   },
   {
     "name": "Dhaatreenishaadichoornam",
-    "category": "Powders",
-    "unit": "250 g",
-    "price": 325.0
+    "category": "Powders"
   },
   {
     "name": "Dwiruttarachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 95.0
+    "category": "Powders"
   },
   {
     "name": "Elaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 130.0
+    "category": "Powders"
   },
   {
     "name": "Gokshurachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 95.0
+    "category": "Powders"
   },
   {
     "name": "Gruhadhoomaadilepachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 65.0
+    "category": "Powders"
   },
   {
     "name": "Gruhadhoomaadiudwartanachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 85.0
+    "category": "Powders"
   },
   {
     "name": "Gulgulupanchapalachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 130.0
+    "category": "Powders"
   },
   {
     "name": "Guloochipatraadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 70.0
+    "category": "Powders"
   },
   {
     "name": "Haridraakhandam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 85.0
+    "category": "Powders"
   },
   {
     "name": "Hinguvachaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 90.0
+    "category": "Powders"
   },
   {
     "name": "Hutabhugaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 95.0
+    "category": "Powders"
   },
   {
     "name": "Induppukaanachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 95.0
+    "category": "Powders"
   },
   {
     "name": "Jataamayaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 80.0
+    "category": "Powders"
   },
   {
     "name": "Kaalakachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 90.0
+    "category": "Powders"
   },
   {
     "name": "Kachchooraadichoornam",
-    "category": "Powders",
-    "unit": "10 g",
-    "price": 115.0
+    "category": "Powders"
   },
   {
     "name": "Karpooraadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 105.0
+    "category": "Powders"
   },
   {
     "name": "Kolakulathaadichoornam",
-    "category": "Powders",
-    "unit": "100 g",
-    "price": 100.0
+    "category": "Powders"
   },
   {
     "name": "Kottamchukkaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 60.0
+    "category": "Powders"
   },
   {
     "name": "Lodhraadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 85.0
+    "category": "Powders"
   },
   {
     "name": "Naagaraadi Choornam",
-    "category": "Powders",
-    "unit": "50g",
-    "price": 115.0
+    "category": "Powders"
   },
   {
     "name": "Nalpamaradi Choornam",
-    "category": "Powders",
-    "unit": "50g",
-    "price": 120.0
+    "category": "Powders"
   },
   {
     "name": "Nimbaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 80.0
+    "category": "Powders"
   },
   {
     "name": "Panchakolachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 110.0
+    "category": "Powders"
   },
   {
     "name": "Pulikuzhambu",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 100.0
+    "category": "Powders"
   },
   {
     "name": "Pushiaanugachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 160.0
+    "category": "Powders"
   },
   {
     "name": "Raasnaadichoornam",
-    "category": "Powders",
-    "unit": "10 g",
-    "price": 30.0
+    "category": "Powders"
   },
   {
     "name": "Raasnaadi Choornam 1 Jar",
-    "category": "Powders",
-    "unit": "25 Nos",
-    "price": 700.0
+    "category": "Powders"
   },
   {
     "name": "Rajaniaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 90.0
+    "category": "Powders"
   },
   {
     "name": "Raktachandanachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 90.0
+    "category": "Powders"
   },
   {
     "name": "Sarasijamakarandaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 100.0
+    "category": "Powders"
   },
   {
     "name": "Saaraswata choornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 90.0
+    "category": "Powders"
   },
   {
     "name": "Shaddaranachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 190.0
+    "category": "Powders"
   },
   {
     "name": "Shatahwaadi Choornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 110.0
+    "category": "Powders"
   },
   {
     "name": "Sukhavirechanachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 135.0
+    "category": "Powders"
   },
   {
     "name": "Dantadhaavanachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 80.0
+    "category": "Powders"
   },
   {
     "name": "SNA-Daahashamani",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 55.0
+    "category": "Powders"
   },
   {
     "name": "Mukhakaantichoornam",
-    "category": "Powders",
-    "unit": "40 g",
-    "price": 200.0
+    "category": "Powders"
   },
   {
     "name": "Taaleesapatraadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 85.0
+    "category": "Powders"
   },
   {
     "name": "Taaleesapatrasitaavatakam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 65.0
+    "category": "Powders"
   },
   {
     "name": "Triphalaa choornam (Varaa choornam)",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 80.0
+    "category": "Powders"
   },
   {
     "name": "Triphalaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 80.0
+    "category": "Powders"
   },
   {
     "name": "Twagelaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 95.0
+    "category": "Powders"
   },
   {
     "name": "Upanahachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 60.0
+    "category": "Powders"
   },
   {
     "name": "Vidaariaadi Choornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 85.0
+    "category": "Powders"
   },
   {
     "name": "Vaishwaanarachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 85.0
+    "category": "Powders"
   },
   {
     "name": "Vilangaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 120.0
+    "category": "Powders"
   },
   {
     "name": "Vilangatandulaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 95.0
+    "category": "Powders"
   },
   {
     "name": "Vioshaadivatakam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 65.0
+    "category": "Powders"
   },
   {
     "name": "Yavaaniaadichoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 95.0
+    "category": "Powders"
   },
   {
     "name": "Yogaraajachoornam",
-    "category": "Powders",
-    "unit": "50 g",
-    "price": 120.0
+    "category": "Powders"
   },
   {
     "name": "Aaragwadhamahaatiktakaghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 270.0
+    "category": "Ghees"
   },
   {
     "name": "Amrutapraasham",
-    "category": "Ghees",
-    "unit": "200 g",
-    "price": 250.0
+    "category": "Ghees"
   },
   {
     "name": "Ashoka Ghrutham",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 250.0
+    "category": "Ghees"
   },
   {
     "name": "Brahmeeghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 275.0
+    "category": "Ghees"
   },
   {
     "name": "Daadeemaadighrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 275.0
+    "category": "Ghees"
   },
   {
     "name": "Dhaatriaadighrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 280.0
+    "category": "Ghees"
   },
   {
     "name": "Doorvaaghrutam",
-    "category": "Ghees",
-    "unit": "50 g",
-    "price": 115.0
+    "category": "Ghees"
   },
   {
     "name": "Gulgulutiktakaghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 350.0
+    "category": "Ghees"
   },
   {
     "name": "Hapushaadighrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 275.0
+    "category": "Ghees"
   },
   {
     "name": "Indukaantaghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 275.0
+    "category": "Ghees"
   },
   {
     "name": "Jaatiaadighrutam",
-    "category": "Ghees",
-    "unit": "50 g",
-    "price": 110.0
+    "category": "Ghees"
   },
   {
     "name": "Jeevantiaadi Ghrutam",
-    "category": "Ghees",
-    "unit": "10g",
-    "price": 95.0
+    "category": "Ghees"
   },
   {
     "name": "Kaliaanakaghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 280.0
+    "category": "Ghees"
   },
   {
     "name": "Mahaabhootaraavaghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 330.0
+    "category": "Ghees"
   },
   {
     "name": "Mahaakaliaanakaghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 330.0
+    "category": "Ghees"
   },
   {
     "name": "Mahaaraasnaadighrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 265.0
+    "category": "Ghees"
   },
   {
     "name": "Mahaasneham",
-    "category": "Ghees",
-    "unit": "50 g",
-    "price": 115.0
+    "category": "Ghees"
   },
   {
     "name": "Mahaatiktakaghrutam",
-    "category": "Ghees",
-    "unit": "50 g",
-    "price": 120.0
+    "category": "Ghees"
   },
   {
     "name": "Mahapaisachikagrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 330.0
+    "category": "Ghees"
   },
   {
     "name": "Mahalpanchagaviaghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 325.0
+    "category": "Ghees"
   },
   {
     "name": "Mishrakasneham",
-    "category": "Ghees",
-    "unit": "50 g",
-    "price": 120.0
+    "category": "Ghees"
   },
   {
     "name": "Naarasimharasaayanam",
-    "category": "Ghees",
-    "unit": "200 g",
-    "price": 180.0
+    "category": "Ghees"
   },
   {
     "name": "Panchagaviaghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 290.0
+    "category": "Ghees"
   },
   {
     "name": "Phalasarpiss",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 310.0
+    "category": "Ghees"
   },
   {
     "name": "Raasnaadighrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 320.0
+    "category": "Ghees"
   },
   {
     "name": "Rasaghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 330.0
+    "category": "Ghees"
   },
   {
     "name": "Saaraswataghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 265.0
+    "category": "Ghees"
   },
   {
     "name": "Shalpalaghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 265.0
+    "category": "Ghees"
   },
   {
     "name": "Shataavareeghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 310.0
+    "category": "Ghees"
   },
   {
     "name": "Sukhaprasootighrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 360.0
+    "category": "Ghees"
   },
   {
     "name": "Sukumaaraghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 350.0
+    "category": "Ghees"
   },
   {
     "name": "Tiktakaghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 320.0
+    "category": "Ghees"
   },
   {
     "name": "Traiphala ghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 270.0
+    "category": "Ghees"
   },
   {
     "name": "Vajrakaghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 275.0
+    "category": "Ghees"
   },
   {
     "name": "Varanaadighrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 250.0
+    "category": "Ghees"
   },
   {
     "name": "Vastiaamayaantakaghrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 500.0
+    "category": "Ghees"
   },
   {
     "name": "Veerataraadighrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 275.0
+    "category": "Ghees"
   },
   {
     "name": "Vidaariaadighrutam",
-    "category": "Ghees",
-    "unit": "150 g",
-    "price": 275.0
+    "category": "Ghees"
   },
   {
     "name": "Aaragwadhaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 180.0
+    "category": "Kashayams"
   },
   {
     "name": "Aaragwadhaamrutaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 190.0
+    "category": "Kashayams"
   },
   {
     "name": "Amrutavrishapatolaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 225.0
+    "category": "Kashayams"
   },
   {
     "name": "Amrutottaram",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 165.0
+    "category": "Kashayams"
   },
   {
     "name": "Ardhavilwam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 190.0
+    "category": "Kashayams"
   },
   {
     "name": "Ashtavargam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 185.0
+    "category": "Kashayams"
   },
   {
     "name": "Balaaguloochiaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 155.0
+    "category": "Kashayams"
   },
   {
     "name": "Balaajeerakaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 175.0
+    "category": "Kashayams"
   },
   {
     "name": "Balashataavariaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 160.0
+    "category": "Kashayams"
   },
   {
     "name": "Bhaarngiaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 180.0
+    "category": "Kashayams"
   },
   {
     "name": "Bhadradaarvaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 185.0
+    "category": "Kashayams"
   },
   {
     "name": "Bruhatiaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 170.0
+    "category": "Kashayams"
   },
   {
     "name": "Chiruvilwam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 225.0
+    "category": "Kashayams"
   },
   {
     "name": "Chitrakaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 340.0
+    "category": "Kashayams"
   },
   {
     "name": "Dashamoolakatutrayam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 200.0
+    "category": "Kashayams"
   },
   {
     "name": "Dashamoolam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 180.0
+    "category": "Kashayams"
   },
   {
     "name": "Dashamoolaraasnaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 230.0
+    "category": "Kashayams"
   },
   {
     "name": "Deepiakarasam",
-    "category": "Kashayams",
-    "unit": "100 ml",
-    "price": 110.0
+    "category": "Kashayams"
   },
   {
     "name": "Dhaaniaamlam",
-    "category": "Kashayams",
-    "unit": "450 ml",
-    "price": 90.0
+    "category": "Kashayams"
   },
   {
     "name": "Dhaanuantaram",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 215.0
+    "category": "Kashayams"
   },
   {
     "name": "Dhanadanayanaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 220.0
+    "category": "Kashayams"
   },
   {
     "name": "Draakshaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 220.0
+    "category": "Kashayams"
   },
   {
     "name": "Dusparshakaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 235.0
+    "category": "Kashayams"
   },
   {
     "name": "Elaakanaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 205.0
+    "category": "Kashayams"
   },
   {
     "name": "Gandharvahastaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 175.0
+    "category": "Kashayams"
   },
   {
     "name": "Garbharakshini",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 185.0
+    "category": "Kashayams"
   },
   {
     "name": "Gulgulutiktakam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 270.0
+    "category": "Kashayams"
   },
   {
     "name": "Guloochiaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 235.0
+    "category": "Kashayams"
   },
   {
     "name": "Indukaantam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 175.0
+    "category": "Kashayams"
   },
   {
     "name": "Kaalashaakaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 170.0
+    "category": "Kashayams"
   },
   {
     "name": "Kaidariaadi Kashayam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 200.0
+    "category": "Kashayams"
   },
   {
     "name": "Kanaashataahwaadi",
-    "category": "Kashayams",
-    "unit": "200ml",
-    "price": 195.0
+    "category": "Kashayams"
   },
   {
     "name": "Katakakhadiraadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 165.0
+    "category": "Kashayams"
   },
   {
     "name": "Mahaamanjishtaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 235.0
+    "category": "Kashayams"
   },
   {
     "name": "Mahaaraasnaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 265.0
+    "category": "Kashayams"
   },
   {
     "name": "Mahaatiktakam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 275.0
+    "category": "Kashayams"
   },
   {
     "name": "Manjishtaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 230.0
+    "category": "Kashayams"
   },
   {
     "name": "Mrudweekaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 220.0
+    "category": "Kashayams"
   },
   {
     "name": "Musaleekhadiraadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 155.0
+    "category": "Kashayams"
   },
   {
     "name": "Nayopaayam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Kashayams"
   },
   {
     "name": "Neeleetulasiaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 265.0
+    "category": "Kashayams"
   },
   {
     "name": "Nimbaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 175.0
+    "category": "Kashayams"
   },
   {
     "name": "Nishaakatakaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 180.0
+    "category": "Kashayams"
   },
   {
     "name": "Nishottamaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 185.0
+    "category": "Kashayams"
   },
   {
     "name": "Panchahbhadram",
-    "category": "Kashayams",
-    "unit": "200ml",
-    "price": 170.0
+    "category": "Kashayams"
   },
   {
     "name": "Panchakolam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 230.0
+    "category": "Kashayams"
   },
   {
     "name": "Panchatiktakam Kashayam",
-    "category": "Kashayams",
-    "unit": "200ml",
-    "price": 205.0
+    "category": "Kashayams"
   },
   {
     "name": "Pathyaakshadhaatriaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 180.0
+    "category": "Kashayams"
   },
   {
     "name": "Pathyapunarnavaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 180.0
+    "category": "Kashayams"
   },
   {
     "name": "Patolakaturohiniaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 270.0
+    "category": "Kashayams"
   },
   {
     "name": "Patolamoolaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 200.0
+    "category": "Kashayams"
   },
   {
     "name": "Prasaariniaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 180.0
+    "category": "Kashayams"
   },
   {
     "name": "Punarnavaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 175.0
+    "category": "Kashayams"
   },
   {
     "name": "Raasnaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 270.0
+    "category": "Kashayams"
   },
   {
     "name": "Raasnaasaptakam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 175.0
+    "category": "Kashayams"
   },
   {
     "name": "Raasnapanchakam Kashayam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Kashayams"
   },
   {
     "name": "Rasonaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Kashayams"
   },
   {
     "name": "Sahacharaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 175.0
+    "category": "Kashayams"
   },
   {
     "name": "Saptasaaram",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 200.0
+    "category": "Kashayams"
   },
   {
     "name": "Shataavariaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 210.0
+    "category": "Kashayams"
   },
   {
     "name": "Shonitaamrutam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 180.0
+    "category": "Kashayams"
   },
   {
     "name": "Sukumaaram",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 205.0
+    "category": "Kashayams"
   },
   {
     "name": "Tiktakam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Kashayams"
   },
   {
     "name": "Traayantiaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 235.0
+    "category": "Kashayams"
   },
   {
     "name": "Trijaatakaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 295.0
+    "category": "Kashayams"
   },
   {
     "name": "Trinapanchamoolam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 200.0
+    "category": "Kashayams"
   },
   {
     "name": "Vaashaaguloochiaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 170.0
+    "category": "Kashayams"
   },
   {
     "name": "Vajrakam",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 170.0
+    "category": "Kashayams"
   },
   {
     "name": "Valiyaraasnaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Kashayams"
   },
   {
     "name": "Varaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 160.0
+    "category": "Kashayams"
   },
   {
     "name": "Varanaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 160.0
+    "category": "Kashayams"
   },
   {
     "name": "Viaaghriaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 180.0
+    "category": "Kashayams"
   },
   {
     "name": "Vidaariaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 185.0
+    "category": "Kashayams"
   },
   {
     "name": "Vilangakrishnaadi",
-    "category": "Kashayams",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Kashayams"
   },
   {
     "name": "Agastiarasaayanam",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 175.0
+    "category": "Tablets"
   },
   {
     "name": "Ajamaamsarasaayanam",
-    "category": "Tablets",
-    "unit": "300 g",
-    "price": 290.0
+    "category": "Tablets"
   },
   {
     "name": "Ashwagandhaadileham",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 190.0
+    "category": "Tablets"
   },
   {
     "name": "Baahushaalagulam",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 190.0
+    "category": "Tablets"
   },
   {
     "name": "Braahmarasaayanam",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 185.0
+    "category": "Tablets"
   },
   {
     "name": "Chiavanapraasham",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 150.0
+    "category": "Tablets"
   },
   {
     "name": "Dantheehareethaki",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 310.0
+    "category": "Tablets"
   },
   {
     "name": "Dashamoolahareetaki",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 180.0
+    "category": "Tablets"
   },
   {
     "name": "Dashamoolarasaayanam",
-    "category": "Tablets",
-    "unit": "50 g",
-    "price": 85.0
+    "category": "Tablets"
   },
   {
     "name": "Draakshaadileham",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 280.0
+    "category": "Tablets"
   },
   {
     "name": "Gomootrahareetaki",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 250.0
+    "category": "Tablets"
   },
   {
     "name": "Hrudiavirechanam",
-    "category": "Tablets",
-    "unit": "100 g",
-    "price": 95.0
+    "category": "Tablets"
   },
   {
     "name": "Kaliaanagulam",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 170.0
+    "category": "Tablets"
   },
   {
     "name": "Kooshmaandarasaayanam",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 200.0
+    "category": "Tablets"
   },
   {
     "name": "Kutajatwagaadileham",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 210.0
+    "category": "Tablets"
   },
   {
     "name": "Maanibhadram",
-    "category": "Tablets",
-    "unit": "100 g",
-    "price": 90.0
+    "category": "Tablets"
   },
   {
     "name": "Maarkavarasaayanam",
-    "category": "Tablets",
-    "unit": "200 g",
-    "price": 275.0
+    "category": "Tablets"
   },
   {
     "name": "Madhusnuheerasaayanam",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 260.0
+    "category": "Tablets"
   },
   {
     "name": "Mrudweekaadileham",
-    "category": "Tablets",
-    "unit": "100 g",
-    "price": 100.0
+    "category": "Tablets"
   },
   {
     "name": "Panchajeerakagudam",
-    "category": "Tablets",
-    "unit": "450 g",
-    "price": 450.0
+    "category": "Tablets"
   },
   {
     "name": "Rituranjini Leham",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 385.0
+    "category": "Tablets"
   },
   {
     "name": "Shataavareegulam",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 215.0
+    "category": "Tablets"
   },
   {
     "name": "Shataavareevaajeekaranam",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 270.0
+    "category": "Tablets"
   },
   {
     "name": "Shwaaseejeevanam",
-    "category": "Tablets",
-    "unit": "100 g",
-    "price": 145.0
+    "category": "Tablets"
   },
   {
     "name": "Sooranaadileham",
-    "category": "Tablets",
-    "unit": "100 g",
-    "price": 110.0
+    "category": "Tablets"
   },
   {
     "name": "Sukumaaraleham",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 300.0
+    "category": "Tablets"
   },
   {
     "name": "Taaleesapatraadileham",
-    "category": "Tablets",
-    "unit": "50 g",
-    "price": 70.0
+    "category": "Tablets"
   },
   {
     "name": "Taamboolaleham",
-    "category": "Tablets",
-    "unit": "50 g",
-    "price": 80.0
+    "category": "Tablets"
   },
   {
     "name": "Tenginpookulaadigudam",
-    "category": "Tablets",
-    "unit": "450 g",
-    "price": 340.0
+    "category": "Tablets"
   },
   {
     "name": "Truvrut Leham",
-    "category": "Tablets",
-    "unit": "100g",
-    "price": 95.0
+    "category": "Tablets"
   },
   {
     "name": "Vidariaadi leham",
-    "category": "Tablets",
-    "unit": "250 g",
-    "price": 200.0
+    "category": "Tablets"
   },
   {
     "name": "Vilwaadileham",
-    "category": "Tablets",
-    "unit": "100 g",
-    "price": 95.0
+    "category": "Tablets"
   },
   {
     "name": "Aarukaalaadi Oil",
-    "category": "Oils",
-    "unit": "200 ml",
-    "price": 205.0
+    "category": "Oils"
   },
   {
     "name": "Amrutaadi Oil",
-    "category": "Oils",
-    "unit": "200 ml",
-    "price": 215.0
+    "category": "Oils"
   },
   {
     "name": "Amrutakiranam Oil",
-    "category": "Oils",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Oils"
   },
   {
     "name": "Anutailam",
-    "category": "Tailam",
-    "unit": "10 ml",
-    "price": 105.0
+    "category": "Tailam"
   },
   {
     "name": "Arimedaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 225.0
+    "category": "Tailam"
   },
   {
     "name": "Arimedastailam",
-    "category": "Tailam",
-    "unit": "30 ml",
-    "price": 70.0
+    "category": "Tailam"
   },
   {
     "name": "Asanailaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 290.0
+    "category": "Tailam"
   },
   {
     "name": "Asanailaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 270.0
+    "category": "Tailam"
   },
   {
     "name": "Asanamanjishtaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 255.0
+    "category": "Tailam"
   },
   {
     "name": "Asanavilwaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 230.0
+    "category": "Tailam"
   },
   {
     "name": "Asanavilwaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 200.0
+    "category": "Tailam"
   },
   {
     "name": "Ashtapatraadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200ml",
-    "price": 250.0
+    "category": "Tailam"
   },
   {
     "name": "Balaatailam",
-    "category": "Tailam",
-    "unit": "10ml",
-    "price": 125.0
+    "category": "Tailam"
   },
   {
     "name": "Balaadhaatriaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 305.0
+    "category": "Tailam"
   },
   {
     "name": "Balaaguloochiaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 230.0
+    "category": "Tailam"
   },
   {
     "name": "Balaaguloochiaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 215.0
+    "category": "Tailam"
   },
   {
     "name": "Balaamrutaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Tailam"
   },
   {
     "name": "Balaahataadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 250.0
+    "category": "Tailam"
   },
   {
     "name": "Balaahataadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 220.0
+    "category": "Tailam"
   },
   {
     "name": "Balaashwagandhaadi Oil",
-    "category": "Tailam",
-    "unit": "100ml",
-    "price": 140.0
+    "category": "Tailam"
   },
   {
     "name": "Balaashwagandhaadi Kuzhampu",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 270.0
+    "category": "Tailam"
   },
   {
     "name": "Bhrungaamalakaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 270.0
+    "category": "Tailam"
   },
   {
     "name": "Bhujagalataadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 250.0
+    "category": "Tailam"
   },
   {
     "name": "Bhujagalataadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 215.0
+    "category": "Tailam"
   },
   {
     "name": "Chemparatiaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 150.0
+    "category": "Tailam"
   },
   {
     "name": "Chinchaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 220.0
+    "category": "Tailam"
   },
   {
     "name": "Chinchaadi Kuzhampu",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 220.0
+    "category": "Tailam"
   },
   {
     "name": "Dadrunaashinitailam",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 260.0
+    "category": "Tailam"
   },
   {
     "name": "Dashamoolatailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Tailam"
   },
   {
     "name": "Dashapushpatailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 420.0
+    "category": "Tailam"
   },
   {
     "name": "Devadaarutailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 260.0
+    "category": "Tailam"
   },
   {
     "name": "Devadaarvaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 300.0
+    "category": "Tailam"
   },
   {
     "name": "Dhaanuantaram Tailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 265.0
+    "category": "Tailam"
   },
   {
     "name": "Dhaanuantaram Mezhupakam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 280.0
+    "category": "Tailam"
   },
   {
     "name": "Dhaanuantaram Kuzhampu",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Tailam"
   },
   {
     "name": "Dhaanuantaram 3 times",
-    "category": "Tailam",
-    "unit": "30 ml",
-    "price": 70.0
+    "category": "Tailam"
   },
   {
     "name": "Dhaanuantaram 7 times",
-    "category": "Tailam",
-    "unit": "10 ml",
-    "price": 60.0
+    "category": "Tailam"
   },
   {
     "name": "Dhurdhoorapatraadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 160.0
+    "category": "Tailam"
   },
   {
     "name": "Dineshailaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 280.0
+    "category": "Tailam"
   },
   {
     "name": "Dineshailaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 245.0
+    "category": "Tailam"
   },
   {
     "name": "Dineshavaliaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 280.0
+    "category": "Tailam"
   },
   {
     "name": "Dineshavaliaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Tailam"
   },
   {
     "name": "Elaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 170.0
+    "category": "Tailam"
   },
   {
     "name": "Elaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 265.0
+    "category": "Tailam"
   },
   {
     "name": "Erandasheegruaadi Oil",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 170.0
+    "category": "Tailam"
   },
   {
     "name": "Earandasukumaram",
-    "category": "Tailam",
-    "unit": "100ml",
-    "price": 230.0
+    "category": "Tailam"
   },
   {
     "name": "Gandharvahastatailam",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 150.0
+    "category": "Tailam"
   },
   {
     "name": "Hingutrigunam",
-    "category": "Tailam",
-    "unit": "100 g",
-    "price": 220.0
+    "category": "Tailam"
   },
   {
     "name": "Jaatiaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Tailam"
   },
   {
     "name": "Jeevantiaadiyamakam",
-    "category": "Tailam",
-    "unit": "50 g",
-    "price": 110.0
+    "category": "Tailam"
   },
   {
     "name": "Kaaraskaraadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 270.0
+    "category": "Tailam"
   },
   {
     "name": "Kaarpaasaasthiaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 215.0
+    "category": "Tailam"
   },
   {
     "name": "Kaarpaasaasthiaadi Kuzhampu",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 210.0
+    "category": "Tailam"
   },
   {
     "name": "Kanjuniaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 250.0
+    "category": "Tailam"
   },
   {
     "name": "Kanjuniaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Tailam"
   },
   {
     "name": "Karpooraadi Oil",
-    "category": "Tailam",
-    "unit": "100ml",
-    "price": 120.0
+    "category": "Tailam"
   },
   {
     "name": "Ketakeemoolaadi Tailam",
-    "category": "Tailam",
-    "unit": "200ml",
-    "price": 240.0
+    "category": "Tailam"
   },
   {
     "name": "Ketakeemoolaadi Kuzhampu",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 250.0
+    "category": "Tailam"
   },
   {
     "name": "Khajithapindatailam",
-    "category": "Tailam",
-    "unit": "100g",
-    "price": 220.0
+    "category": "Tailam"
   },
   {
     "name": "Kottamchukkaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 220.0
+    "category": "Tailam"
   },
   {
     "name": "Kottamchukkaadi Kuzhampu",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 225.0
+    "category": "Tailam"
   },
   {
     "name": "Ksheerabala 3 times",
-    "category": "Tailam",
-    "unit": "30 ml",
-    "price": 70.0
+    "category": "Tailam"
   },
   {
     "name": "Ksheerabala 7 times",
-    "category": "Tailam",
-    "unit": "10 ml",
-    "price": 60.0
+    "category": "Tailam"
   },
   {
     "name": "Ksheerabala 14 times",
-    "category": "Tailam",
-    "unit": "10 ml",
-    "price": 70.0
+    "category": "Tailam"
   },
   {
     "name": "Ksheerabala 21 times",
-    "category": "Tailam",
-    "unit": "10 ml",
-    "price": 80.0
+    "category": "Tailam"
   },
   {
     "name": "Ksheerabala 101 times",
-    "category": "Tailam",
-    "unit": "10 g",
-    "price": 170.0
+    "category": "Tailam"
   },
   {
     "name": "Ksheerabalaatailam",
-    "category": "Tailam",
-    "unit": "100ml",
-    "price": 130.0
+    "category": "Tailam"
   },
   {
     "name": "Kumkumaaditailam",
-    "category": "Tailam",
-    "unit": "10 ml",
-    "price": 625.0
+    "category": "Tailam"
   },
   {
     "name": "Kundalakanthi Oil",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 220.0
+    "category": "Tailam"
   },
   {
     "name": "Laakshaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 280.0
+    "category": "Tailam"
   },
   {
     "name": "Laakshaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Tailam"
   },
   {
     "name": "Laseekaamrutam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 390.0
+    "category": "Tailam"
   },
   {
     "name": "Maalatiaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 150.0
+    "category": "Tailam"
   },
   {
     "name": "Maashatailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 230.0
+    "category": "Tailam"
   },
   {
     "name": "Madhukaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 335.0
+    "category": "Tailam"
   },
   {
     "name": "Madhuyashtiaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 290.0
+    "category": "Tailam"
   },
   {
     "name": "Madhuyashtiaadi Mezhupakam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 310.0
+    "category": "Tailam"
   },
   {
     "name": "Mahaabalaatailam",
-    "category": "Tailam",
-    "unit": "10 ml",
-    "price": 110.0
+    "category": "Tailam"
   },
   {
     "name": "Mahaamaashatailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 345.0
+    "category": "Tailam"
   },
   {
     "name": "Mahanarayanatailam",
-    "category": "Tailam",
-    "unit": "100ml",
-    "price": 170.0
+    "category": "Tailam"
   },
   {
     "name": "Marichaaditailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 360.0
+    "category": "Tailam"
   },
   {
     "name": "Murivenna",
-    "category": "Tailam",
-    "unit": "100ml",
-    "price": 130.0
+    "category": "Tailam"
   },
   {
     "name": "Mustaaditailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 275.0
+    "category": "Tailam"
   },
   {
     "name": "Naalpaamaraadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 150.0
+    "category": "Tailam"
   },
   {
     "name": "Naalpaamaraadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 235.0
+    "category": "Tailam"
   },
   {
     "name": "Naaraayanatailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 350.0
+    "category": "Tailam"
   },
   {
     "name": "Neeleebhrungaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 190.0
+    "category": "Tailam"
   },
   {
     "name": "Neeleebhrungaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 310.0
+    "category": "Tailam"
   },
   {
     "name": "Neelidalaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 300.0
+    "category": "Tailam"
   },
   {
     "name": "Nimbaamrutaadi Castor Oil",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 180.0
+    "category": "Tailam"
   },
   {
     "name": "Nimbaamrutaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 310.0
+    "category": "Tailam"
   },
   {
     "name": "Nirgundiaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 280.0
+    "category": "Tailam"
   },
   {
     "name": "Nishosheeraadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 330.0
+    "category": "Tailam"
   },
   {
     "name": "Nishosheeraadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 300.0
+    "category": "Tailam"
   },
   {
     "name": "Paarantiaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 330.0
+    "category": "Tailam"
   },
   {
     "name": "Panchamoolaadiyamakam",
-    "category": "Tailam",
-    "unit": "100 g",
-    "price": 250.0
+    "category": "Tailam"
   },
   {
     "name": "Panchasneham",
-    "category": "Tailam",
-    "unit": "200g",
-    "price": 315.0
+    "category": "Tailam"
   },
   {
     "name": "Parinatakeriaaditailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 245.0
+    "category": "Tailam"
   },
   {
     "name": "Patolaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 300.0
+    "category": "Tailam"
   },
   {
     "name": "Pindatailam",
-    "category": "Tailam",
-    "unit": "100ml",
-    "price": 120.0
+    "category": "Tailam"
   },
   {
     "name": "Pippaliaadianuaasanatailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 215.0
+    "category": "Tailam"
   },
   {
     "name": "Prabhanjanam Tailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Tailam"
   },
   {
     "name": "Prabhanjanam Kuzhampu",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 235.0
+    "category": "Tailam"
   },
   {
     "name": "Prapaundareekaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 310.0
+    "category": "Tailam"
   },
   {
     "name": "Prasaarineetailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 250.0
+    "category": "Tailam"
   },
   {
     "name": "Raasnaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 225.0
+    "category": "Tailam"
   },
   {
     "name": "Sahacharaadi 3 times",
-    "category": "Tailam",
-    "unit": "30 ml",
-    "price": 95.0
+    "category": "Tailam"
   },
   {
     "name": "Sahacharaadi 7 times",
-    "category": "Tailam",
-    "unit": "10 ml",
-    "price": 60.0
+    "category": "Tailam"
   },
   {
     "name": "Sahacharaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 255.0
+    "category": "Tailam"
   },
   {
     "name": "Sahacharaadi Mezhupakam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 250.0
+    "category": "Tailam"
   },
   {
     "name": "Sahacharaadi Kuzhampu",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 255.0
+    "category": "Tailam"
   },
   {
     "name": "Shirovirechanam",
-    "category": "Tailam",
-    "unit": "30 ml",
-    "price": 110.0
+    "category": "Tailam"
   },
   {
     "name": "Shudhabala Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 225.0
+    "category": "Tailam"
   },
   {
     "name": "Shudhadoorvaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 280.0
+    "category": "Tailam"
   },
   {
     "name": "Sinduvaarairandam",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 115.0
+    "category": "Tailam"
   },
   {
     "name": "Tekaraajaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 280.0
+    "category": "Tailam"
   },
   {
     "name": "Tekaraajatailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 280.0
+    "category": "Tailam"
   },
   {
     "name": "Triphalaadi Coconut Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 280.0
+    "category": "Tailam"
   },
   {
     "name": "Triphalaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Tailam"
   },
   {
     "name": "Tulaseetailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 240.0
+    "category": "Tailam"
   },
   {
     "name": "Tungadrumaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 385.0
+    "category": "Tailam"
   },
   {
     "name": "Undurutailam",
-    "category": "Tailam",
-    "unit": "50 ml",
-    "price": 310.0
+    "category": "Tailam"
   },
   {
     "name": "Vaatamardanam Kuzhampu",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 230.0
+    "category": "Tailam"
   },
   {
     "name": "Vachaalashunatailam",
-    "category": "Tailam",
-    "unit": "100ml",
-    "price": 150.0
+    "category": "Tailam"
   },
   {
     "name": "Vajrakatailam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 250.0
+    "category": "Tailam"
   },
   {
     "name": "Valiya Chandanaadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 420.0
+    "category": "Tailam"
   },
   {
     "name": "Vidaariaadiyamakam",
-    "category": "Tailam",
-    "unit": "100 g",
-    "price": 190.0
+    "category": "Tailam"
   },
   {
     "name": "Vilwampaachottiaadi Oil",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 160.0
+    "category": "Tailam"
   },
   {
     "name": "Vilwamkaaraskaraadi Oil",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 280.0
+    "category": "Tailam"
   },
   {
     "name": "Chandraprabha",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 210.0
+    "category": "Tailam"
   },
   {
     "name": "Chukkumtippaliaadi",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 190.0
+    "category": "Tailam"
   },
   {
     "name": "Dashaamgam",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 530.0
+    "category": "Tailam"
   },
   {
     "name": "Doosheevishaari",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 230.0
+    "category": "Tailam"
   },
   {
     "name": "Gopeechandanaadi",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 350.0
+    "category": "Tailam"
   },
   {
     "name": "Gorochanaadi",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 720.0
+    "category": "Tailam"
   },
   {
     "name": "Grahaniantakam",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 250.0
+    "category": "Tailam"
   },
   {
     "name": "Hinguvachaadi",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 230.0
+    "category": "Tailam"
   },
   {
     "name": "Kanchanaragulgulu",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 420.0
+    "category": "Tailam"
   },
   {
     "name": "Kaishoragulgulu",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 280.0
+    "category": "Tailam"
   },
   {
     "name": "Kankayanam",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 260.0
+    "category": "Tailam"
   },
   {
     "name": "Kastooriaadi",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 385.0
+    "category": "Tailam"
   },
   {
     "name": "Khadiragulika",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 520.0
+    "category": "Tailam"
   },
   {
     "name": "Kompanchaadi",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 220.0
+    "category": "Tailam"
   },
   {
     "name": "Kutajaphaanitam",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 300.0
+    "category": "Tailam"
   },
   {
     "name": "Maanasamitram",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 1325.0
+    "category": "Tailam"
   },
   {
     "name": "Mandooravatakam",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 275.0
+    "category": "Tailam"
   },
   {
     "name": "Mukkaadi",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 225.0
+    "category": "Tailam"
   },
   {
     "name": "Navaayasam",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 325.0
+    "category": "Tailam"
   },
   {
     "name": "Navagulgulu",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 410.0
+    "category": "Tailam"
   },
   {
     "name": "Shadhdharanam",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 325.0
+    "category": "Tailam"
   },
   {
     "name": "Shwaasaanandam",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 215.0
+    "category": "Tailam"
   },
   {
     "name": "Sooriaprabha",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 200.0
+    "category": "Tailam"
   },
   {
     "name": "Swapnasudha",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 430.0
+    "category": "Tailam"
   },
   {
     "name": "Vachaadi",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 330.0
+    "category": "Tailam"
   },
   {
     "name": "Valmeekavati",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 340.0
+    "category": "Tailam"
   },
   {
     "name": "Vettumaaran",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 210.0
+    "category": "Tailam"
   },
   {
     "name": "Vilwaadi",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 290.0
+    "category": "Tailam"
   },
   {
     "name": "Yogaraajagulgulu",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 245.0
+    "category": "Tailam"
   },
   {
     "name": "Ashwagandha Tablet (500 mg)",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 180.0
+    "category": "Tailam"
   },
   {
     "name": "Bhudhaatri Syrup",
-    "category": "Tailam",
-    "unit": "100ml",
-    "price": 130.0
+    "category": "Tailam"
   },
   {
     "name": "Brahmee Tailam",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 170.0
+    "category": "Tailam"
   },
   {
     "name": "Brahmi Tablet (500 mg)",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 180.0
+    "category": "Tailam"
   },
   {
     "name": "Herbal Drink",
-    "category": "Tailam",
-    "unit": "100g",
-    "price": 265.0
+    "category": "Tailam"
   },
   {
     "name": "Immunotone",
-    "category": "Tailam",
-    "unit": "200ml",
-    "price": 240.0
+    "category": "Tailam"
   },
   {
     "name": "Laxon Capsule",
-    "category": "Tailam",
-    "unit": "10 Nos",
-    "price": 100.0
+    "category": "Tailam"
   },
   {
     "name": "Laxon Syrup",
-    "category": "Tailam",
-    "unit": "50ml",
-    "price": 85.0
+    "category": "Tailam"
   },
   {
     "name": "Marma Lepam",
-    "category": "Tailam",
-    "unit": "20 g",
-    "price": 90.0
+    "category": "Tailam"
   },
   {
     "name": "Mehagni",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 360.0
+    "category": "Tailam"
   },
   {
     "name": "Musthanol",
-    "category": "Tailam",
-    "unit": "100ml",
-    "price": 130.0
+    "category": "Tailam"
   },
   {
     "name": "Pachanol",
-    "category": "Tailam",
-    "unit": "100ml",
-    "price": 130.0
+    "category": "Tailam"
   },
   {
     "name": "Phalarasayanam",
-    "category": "Tailam",
-    "unit": "150g",
-    "price": 240.0
+    "category": "Tailam"
   },
   {
     "name": "Prurinil",
-    "category": "Tailam",
-    "unit": "20 g",
-    "price": 150.0
+    "category": "Tailam"
   },
   {
     "name": "Rituranjini Syrup",
-    "category": "Tailam",
-    "unit": "200ml",
-    "price": 220.0
+    "category": "Tailam"
   },
   {
     "name": "Sirasthoda gulika lepam",
-    "category": "Tailam",
-    "unit": "20 g",
-    "price": 100.0
+    "category": "Tailam"
   },
   {
     "name": "Smooth Cough Syrup",
-    "category": "Tailam",
-    "unit": "100 ml",
-    "price": 140.0
+    "category": "Tailam"
   },
   {
     "name": "Sooth Lint",
-    "category": "Tailam",
-    "unit": "30 ml",
-    "price": 140.0
+    "category": "Tailam"
   },
   {
     "name": "Sooth Lint Roll",
-    "category": "Tailam",
-    "unit": "30 ml",
-    "price": 130.0
+    "category": "Tailam"
   },
   {
     "name": "Sooth Roll",
-    "category": "Tailam",
-    "unit": "9ml",
-    "price": 100.0
+    "category": "Tailam"
   },
   {
     "name": "Sooth Rub",
-    "category": "Tailam",
-    "unit": "20 g",
-    "price": 130.0
+    "category": "Tailam"
   },
   {
     "name": "Triphala Tablet (500 mg)",
-    "category": "Tailam",
-    "unit": "50 Nos",
-    "price": 180.0
+    "category": "Tailam"
   },
   {
     "name": "Weltone",
-    "category": "Tailam",
-    "unit": "200ml",
-    "price": 240.0
+    "category": "Tailam"
   },
   {
     "name": "Aadaarikaadi Kashayam",
-    "category": "Tailam",
-    "unit": "200ml",
-    "price": 275.0
+    "category": "Tailam"
   },
   {
     "name": "Balaakulathaadi Kashayam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 245.0
+    "category": "Tailam"
   },
   {
     "name": "Balaasaireyakaadi Kashayam",
-    "category": "Tailam",
-    "unit": "200 ml",
-    "price": 350.0
+    "category": "Tailam"
   },
   {
     "name": "Chandanaadi Kashayam",
-    "category": "Tailam",
-    "unit": "200ml",
-    "price": 340.0
+    "category": "Tailam"
   },
   {
     "name": "Chuvannakuzhambu",
-    "category": "Tailam",
-    "unit": "10g",
-    "price": 480.0
+    "category": "Tailam"
   },
   {
     "name": "Elaajamojarasaayanam",
-    "category": "Tailam",
-    "unit": "250 g",
-    "price": 350.0
+    "category": "Tailam"
   },
   {
     "name": "Gayatriaadi Kashayam",
-    "category": "Tailam",
-    "unit": "200ml",
-    "price": 275.0
+    "category": "Tailam"
   },
   {
     "name": "Hamsapatiaadi Kashayam",
-    "category": "Tailam",
-    "unit": "200ml",
-    "price": 340.0
+    "category": "Tailam"
   },
   {
     "name": "Kalyanakam Kashayam",
-    "category": "Tailam",
-    "unit": "200ml",
-    "price": 310.0
+    "category": "Tailam"
   },
   {
     "name": "Pathyaapaadaghrutam",
-    "category": "Tailam",
-    "unit": "150 g",
-    "price": 320.0
+    "category": "Tailam"
   },
   {
     "name": "Raasnashundiaadi Kashayam",
-    "category": "Tailam",
-    "unit": "200ml",
-    "price": 295.0
+    "category": "Tailam"
   },
   {
     "name": "Vaaruneetailam",
-    "category": "Tailam",
-    "unit": "100ml",
-    "price": 230.0
+    "category": "Tailam"
   },
   {
     "name": "Pure Honey",
-    "category": "Tailam",
-    "unit": "50 g",
-    "price": 50.0
+    "category": "Tailam"
   }
 ]
