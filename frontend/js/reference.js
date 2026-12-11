@@ -32,6 +32,11 @@ async function initCatalogue() {
     if (!response.ok) throw new Error(`Could not load ${catalogue.title.toLowerCase()}.`);
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error(`The ${catalogue.title.toLowerCase()} data is not a list.`);
+    if (catalogue.file === "medicines") {
+      const clinicMedicines = await api("/medicines");
+      if (!Array.isArray(clinicMedicines)) throw new Error("Clinic medicines are not in a valid list format.");
+      data.push(...clinicMedicines.map(({ name, category }) => ({ name, category })));
+    }
     if (catalogue.file === "symptoms") {
       entries = data.map(entry => ({
         ...entry,
