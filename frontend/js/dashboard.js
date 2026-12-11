@@ -1,6 +1,9 @@
 initializeWeekCalendar(document.querySelector(".dashboard-calendar"));
 initializeDashboardAppointments();
-if (requireLogin()) loadDashboard();
+if (requireLogin()) {
+  loadDashboard();
+  startWaitingRoomRealtime();
+}
 
 let dashboardAppointments = new Map();
 let activeDashboardAppointment = null;
@@ -223,4 +226,28 @@ async function loadDashboard() {
   } catch (error) {
     showAlert("appointmentAlert", error.message);
   }
+}
+
+
+function startWaitingRoomRealtime() {
+  if (localStorage.getItem("as_role") === "receptionist" || typeof window.io !== "function") return;
+
+  const socket = window.io({
+    auth: { token: token() }
+  });
+
+  async function refreshWaitingPatients() {
+    try {
+      const patients = await api("/dashboard/waiting-patients");
+      renderWaitingPatients(patients);
+    } catch (error) {
+      console.error("Could not refresh waiting patients:", error.message);
+    }
+  }
+
+  socket.on("connect", refreshWaitingPatients);
+  socket.on("waiting-patients:updated", refreshWaitingPatients);
+  socket.on("connect_error", error => {
+    console.error("Waiting-room live connection failed:", error.message);
+  });
 }
