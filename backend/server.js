@@ -1,10 +1,17 @@
 require("dotenv").config();
 const path = require("path");
 const express = require("express");
+const http = require("http");
+const { Server } = require("socket.io");
+const initializeSocket = require("./socket");
 const helmet = require("helmet");
 const connectDB = require("./config/db");
 
 const app = express();
+const server = http.createServer(app);
+const io = new Server(server);
+initializeSocket(io);
+app.set("io", io);
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "100kb" }));
 app.use(express.static(path.join(__dirname, "../frontend")));
@@ -23,7 +30,7 @@ app.get("/", (req, res) => res.sendFile(path.join(__dirname, "../frontend/index.
 
 const port = process.env.PORT || 5000;
 connectDB()
-  .then(() => app.listen(port, () => console.log(`AushadhiSetu prototype running at http://localhost:${port}`)))
+  .then(() => server.listen(port, () => console.log(`AushadhiSetu prototype running at http://localhost:${port}`)))
   .catch(error => {
     console.error("Startup failed:", error.message);
     process.exit(1);
