@@ -807,38 +807,40 @@ function initializeMedicinePicker(picker) {
     renderMedicineOptions(dropdown, searchInput.value, nameInput));
 
   const addPanel = dropdown.querySelector(".clinic-medicine-add");
-  const addInput = addPanel.querySelector("input");
-  const addButton = addPanel.querySelector("button");
-  addButton.addEventListener("click", async () => {
-    const name = addInput.value.trim();
-    if (!name) {
-      addInput.focus();
-      return;
-    }
-    addButton.disabled = true;
-    addButton.textContent = "Saving…";
-    try {
-      const savedMedicine = await api("/medicines", {
-        method: "POST",
-        body: JSON.stringify({ name })
-      });
-      const existingIndex = allMedicines.findIndex(item =>
-        item.name.toLocaleLowerCase() === savedMedicine.name.toLocaleLowerCase()
-      );
-      if (existingIndex >= 0) allMedicines[existingIndex] = savedMedicine;
-      else allMedicines.push(savedMedicine);
-      allMedicines.sort((first, second) => first.name.localeCompare(second.name));
-      nameInput.value = savedMedicine.name;
-      nameInput.dataset.skipPickerFocus = "true";
-      dropdown.classList.add("hidden");
-      showAlert("alert", "Medicine added to your clinic's medicine list.", "success");
-    } catch (error) {
-      showAlert("alert", error.message);
-    } finally {
-      addButton.disabled = false;
-      addButton.textContent = "Add medicine";
-    }
-  });
+  if (addPanel) {
+    const addInput = addPanel.querySelector("input");
+    const addButton = addPanel.querySelector("button");
+    addButton.addEventListener("click", async () => {
+      const name = addInput.value.trim();
+      if (!name) {
+        addInput.focus();
+        return;
+      }
+      addButton.disabled = true;
+      addButton.textContent = "Saving…";
+      try {
+        const savedMedicine = await api("/medicines", {
+          method: "POST",
+          body: JSON.stringify({ name })
+        });
+        const existingIndex = allMedicines.findIndex(item =>
+          item.name.toLocaleLowerCase() === savedMedicine.name.toLocaleLowerCase()
+        );
+        if (existingIndex >= 0) allMedicines[existingIndex] = savedMedicine;
+        else allMedicines.push(savedMedicine);
+        allMedicines.sort((first, second) => first.name.localeCompare(second.name));
+        nameInput.value = savedMedicine.name;
+        nameInput.dataset.skipPickerFocus = "true";
+        dropdown.classList.add("hidden");
+        showAlert("alert", "Medicine added to your clinic's medicine list.", "success");
+      } catch (error) {
+        showAlert("alert", error.message);
+      } finally {
+        addButton.disabled = false;
+        addButton.textContent = "Add medicine";
+      }
+    });
+  }
 }
 
 function openMedicineDropdown(dropdown, searchInput, nameInput, query = "") {
@@ -863,9 +865,11 @@ function renderMedicineOptions(dropdown, query, nameInput) {
 
   const options = dropdown.querySelector(".medicine-options");
   const addPanel = dropdown.querySelector(".clinic-medicine-add");
-  const addInput = addPanel.querySelector("input");
-  addPanel.classList.toggle("hidden", Boolean(matches.length) || !normalizedQuery);
-  if (!matches.length && normalizedQuery) addInput.value = query.trim();
+  if (addPanel) {
+    const addInput = addPanel.querySelector("input");
+    addPanel.classList.toggle("hidden", Boolean(matches.length) || !normalizedQuery);
+    if (!matches.length && normalizedQuery) addInput.value = query.trim();
+  }
   options.innerHTML = matches.length
     ? matches.map(medicine => `
       <button type="button" class="medicine-option" data-medicine-name="${escapeHTML(medicine.name || "")}">
