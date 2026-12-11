@@ -316,6 +316,15 @@ router.patch("/:id/waiting", async (req, res) => {
       { new: true }
     ).select("_id name patientNumber isWaiting");
     if (!patient) return res.status(404).json({ message: "Patient not found." });
+    const io = req.app.get("io");
+    if (io) {
+      io.to(`clinic:${req.doctor.clinicId}`).emit("waiting-patients:updated", {
+        _id: patient._id,
+        name: patient.name,
+        patientNumber: patient.patientNumber,
+        isWaiting: patient.isWaiting
+      });
+    }
     res.json(patient);
   } catch (error) {
     if (error.name === "CastError") return res.status(400).json({ message: "Invalid patient ID." });
