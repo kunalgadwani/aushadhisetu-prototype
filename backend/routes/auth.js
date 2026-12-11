@@ -5,6 +5,7 @@ const Doctor = require("../models/Doctor");
 const Receptionist = require("../models/Receptionist");
 const Patient = require("../models/Patient");
 const Prescription = require("../models/Prescription");
+const Medicine = require("../models/Medicine");
 const auth = require("../middleware/auth");
 
 const router = express.Router();
@@ -342,6 +343,7 @@ router.delete("/account", auth, async (req, res) => {
 
     // Keep the account available for a retry if any part of the cascade fails.
     await Prescription.deleteMany({ clinicId: doctor.clinicId });
+    await Medicine.deleteMany({ clinicId: doctor.clinicId });
     await Patient.deleteMany({ clinicId: doctor.clinicId });
     await Receptionist.deleteMany({ doctor: doctor._id });
     const result = await Doctor.deleteOne({ _id: doctor._id, clinicId: doctor.clinicId });
