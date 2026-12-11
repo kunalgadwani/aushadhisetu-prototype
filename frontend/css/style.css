@@ -882,3 +882,12 @@ details[open]>summary>.therapy-chevron{transform:rotate(45deg)}
 .bill-composition-row .composition-instructions-field{min-width:0}
 .bill-composition-row [data-composition-duration],
 .bill-composition-row [data-composition-instructions]{height:39px;padding:8px 10px;font-size:12px}
+
+/* Clinic-specific medicine additions in the prescription picker */
+.clinic-medicine-add{margin:10px 0 2px;padding:12px;border:1px dashed #cbdccf;border-radius:10px;background:#f7faf7}
+.clinic-medicine-add p{margin:0 0 8px;color:#315b3e;font-size:12px;font-weight:700}
+.clinic-medicine-add-controls{display:flex;align-items:center;gap:8px}
+.clinic-medicine-add-controls input{flex:1;min-width:0;padding:9px 10px;border:1px solid #dce6dd;border-radius:7px;background:#fff;font:inherit;font-size:13px}
+.clinic-medicine-add-controls .btn{white-space:nowrap}
+.clinic-medicine-add small{display:block;margin-top:7px;color:#718176;font-size:11px}
+@media(max-width:520px){.clinic-medicine-add-controls{align-items:stretch;flex-direction:column}.clinic-medicine-add-controls .btn{width:100%}}
