@@ -24,6 +24,7 @@ app.use("/api/appointments", require("./routes/appointments"));
 app.use("/api/panchakarma-sessions", require("./routes/panchakarmaSessions"));
 app.use("/api/bills", require("./routes/bills"));
 app.use("/api/prescriptions", require("./routes/prescriptions"));
+app.use("/api/medicines", require("./routes/medicines"));
 app.use("/api/dashboard", require("./routes/dashboard"));
 
 app.get("/", (req, res) => res.sendFile(path.join(__dirname, "../frontend/index.html")));
