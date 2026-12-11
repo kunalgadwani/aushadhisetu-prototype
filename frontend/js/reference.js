@@ -71,7 +71,7 @@ async function initCatalogue() {
         }
         catalogNote.classList.remove("hidden");
       }
-      columns = catalogue.file === "diseases" ? ["index", "name"] : ["name"];
+      columns = catalogue.file === "diseases" ? ["index", "name"] : catalogue.file === "medicines" ? ["name", "category"] : ["name"];
       document.getElementById("catalogSearch").placeholder = `Search ${catalogue.file}…`;
       activeSubcategory = tabCategories.includes(activeSubcategory)
         ? activeSubcategory
