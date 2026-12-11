@@ -15,15 +15,16 @@
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.18.0",
-    "omniroute": "^3.8.54"
+    "omniroute": "^3.8.54",
+    "socket.io": "^4.8.3"
   },
   "devDependencies": {
     "nodemon": "^3.1.10"
   },
   "overrides": {
-  "next": "16.4.5",
-  "monaco-editor": "0.58.0",
-  "dompurify": "3.5.0",
-  "katex": "0.18.10"
+    "next": "16.4.5",
+    "monaco-editor": "0.58.0",
+    "dompurify": "3.5.0",
+    "katex": "0.18.10"
   }
 }
